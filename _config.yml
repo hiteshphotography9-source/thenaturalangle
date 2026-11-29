@@ -1,0 +1,6 @@
+# Keep large unreferenced working files out of the published site (smaller Pages artifact)
+exclude:
+  - content-archive
+  - scripts
+  - .claude
+  - README.md
