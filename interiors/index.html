@@ -364,6 +364,14 @@ footer a{color:var(--teal-l);font-weight:700;text-decoration:none}
 .quote figcaption{font-size:14px;color:var(--muted)}
 .quote figcaption b{display:block;color:var(--fg);font-size:15px}
 @media (max-width:900px){.quotes{grid-template-columns:1fr}}
+
+/* video work */
+.vrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 14px;margin-top:28px;-webkit-overflow-scrolling:touch}
+.vcard{flex:0 0 min(250px,64vw);scroll-snap-align:start;margin:0}
+.vcard video{width:100%;aspect-ratio:9/16;display:block;object-fit:cover;border-radius:16px;background:var(--ink);box-shadow:0 8px 24px rgba(10,26,36,.14)}
+.vcard figcaption{font-size:14px;font-weight:700;color:var(--ink);margin-top:10px}
+.vcta{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.vcta p{margin:0;color:var(--muted);font-size:15px}
 </style>
 
 </head>
@@ -559,6 +567,28 @@ footer a{color:var(--teal-l);font-weight:700;text-decoration:none}
       </div>
       <div class="grid" id="grid"></div>
       <div class="more-wrap" id="more-wrap" hidden><button class="btn btn-ghost" id="more-btn">Show all photos</button></div>
+    </div>
+  </section>
+
+  <!-- VIDEO WORK -->
+  <section id="videos">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Video work</span>
+        <h2 class="mt">Short reels hotels <span class="hl">post and book from.</span></h2>
+      </div>
+      <div class="vrow" id="vrow">
+        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-1.jpg" aria-label="Hotel interior reel: Suites"><source src="social/reel2-1.mp4" type="video/mp4"></video><figcaption>Suites</figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-2.jpg" aria-label="Hotel interior reel: Lobby and reception"><source src="social/reel2-2.mp4" type="video/mp4"></video><figcaption>Lobby and reception</figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-3.jpg" aria-label="Hotel interior reel: Deluxe rooms"><source src="social/reel2-3.mp4" type="video/mp4"></video><figcaption>Deluxe rooms</figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-4.jpg" aria-label="Hotel interior reel: Art and walls"><source src="social/reel2-4.mp4" type="video/mp4"></video><figcaption>Art and walls</figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-5.jpg" aria-label="Hotel interior reel: Compact rooms"><source src="social/reel2-5.mp4" type="video/mp4"></video><figcaption>Compact rooms</figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-7.jpg" aria-label="Hotel interior reel: Corridors and lifts"><source src="social/reel2-7.mp4" type="video/mp4"></video><figcaption>Corridors and lifts</figcaption></figure>
+      </div>
+      <div class="vcta">
+        <a class="btn btn-cta" href="https://www.instagram.com/hiteshchawla.interiors/" target="_blank" rel="noopener">Watch more on Instagram</a>
+        <p>New hotel and interior reels every day at @hiteshchawla.interiors</p>
+      </div>
     </div>
   </section>
 
@@ -842,6 +872,8 @@ form.addEventListener('input',build);form.addEventListener('submit',e=>e.prevent
     document.querySelectorAll('.reveal').forEach(el=>rv.observe(el));
   }
 })();
+
+document.querySelectorAll('#vrow video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('#vrow video').forEach(o=>{if(o!==v)o.pause()})));
 
 // ===== tracking hooks: paste IDs to switch on =====
 const FB_PIXEL_ID='4619491964991167';   // Meta Pixel ID from Meta Events Manager
