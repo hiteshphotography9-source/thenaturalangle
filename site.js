@@ -49,10 +49,11 @@
     b.innerHTML='<span class="eq"><i></i><i></i><i></i></span><span class="lb">FOREST SOUNDS</span>';
     b.setAttribute('aria-pressed','false'); b.setAttribute('aria-label','Play forest ambience');
     document.body.appendChild(b);
-    var a=new Audio('assets/audio/forest.mp3'); a.loop=true; a.volume=0; a.preload='none';
+    var a=new Audio(); a.loop=true; a.volume=0; a.preload='none';
+    function ensure(){ if(!a.getAttribute('src')) a.src='assets/audio/forest.mp3'; }
     var fade; function to(v,done){clearInterval(fade);fade=setInterval(function(){var d=v-a.volume;if(Math.abs(d)<.02){a.volume=v;clearInterval(fade);done&&done();}else a.volume=Math.max(0,Math.min(1,a.volume+d*.15));},60);}
     function set(on){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);try{localStorage.setItem('tna_amb',on?'1':'0');}catch(e){}}
-    function play(){ try{var t=+sessionStorage.getItem('tna_amb_t'); if(t) a.currentTime=t;}catch(e){} a.play().then(function(){set(true);to(.35);b.classList.remove('wait');b.querySelector('.lb').textContent='FOREST SOUNDS';}).catch(function(){}); }
+    function play(){ ensure(); try{var t=+sessionStorage.getItem('tna_amb_t'); if(t) a.currentTime=t;}catch(e){} a.play().then(function(){set(true);to(.35);b.classList.remove('wait');b.querySelector('.lb').textContent='FOREST SOUNDS';}).catch(function(){}); }
     function stop(){ set(false); b.classList.remove('wait'); b.querySelector('.lb').textContent='FOREST SOUNDS'; to(0,function(){a.pause();}); }
     b.addEventListener('click',function(){ b.classList.contains('on')?stop():play(); });
     // On by default. Browsers only allow sound after a visitor's first tap or key press,
@@ -62,8 +63,12 @@
       b.classList.add('wait'); b.querySelector('.lb').textContent='TAP FOR FOREST SOUNDS';
       var evs=['pointerdown','keydown','touchstart'];
       var go=function(e){ if(e&&e.target&&e.target.closest&&e.target.closest('#amb'))return; evs.forEach(function(t){document.removeEventListener(t,go,true);}); if(!b.classList.contains('on'))play(); };
-      a.preload='auto';
-      a.play().then(function(){set(true);to(.35);b.classList.remove('wait');}).catch(function(){evs.forEach(function(t){document.addEventListener(t,go,true);});});
+      // listen for the first tap or key press straight away; try to autoplay only after the page has loaded,
+      // so the 1 MB audio file never competes with the hero image and text
+      evs.forEach(function(t){document.addEventListener(t,go,true);});
+      var tryAuto=function(){ if(b.classList.contains('on'))return; ensure(); a.preload='auto';
+        a.play().then(function(){set(true);to(.35);b.classList.remove('wait');evs.forEach(function(t){document.removeEventListener(t,go,true);});}).catch(function(){}); };
+      if(document.readyState==='complete')setTimeout(tryAuto,2500); else addEventListener('load',function(){setTimeout(tryAuto,2500);});
     }
     addEventListener('pagehide',function(){try{sessionStorage.setItem('tna_amb_t',a.currentTime||0);}catch(e){}});
   });
