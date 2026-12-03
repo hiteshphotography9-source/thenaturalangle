@@ -11,13 +11,14 @@ if(document.readyState==='complete')setTimeout(go,1500);else addEventListener('l
 <title>Winter Birding with Me: A 1:1 Dawn Field Walk in Delhi NCR | The Natural Angle</title>
 <meta name="description" content="A 3.5 hour, one-to-one bird photography walk with Hitesh Chawla at Sultanpur, Okhla or Chandu Budhera. 7:00 to 10:30 AM, Mon, Wed, Fri and Sun. ₹1,500 per walk: ₹750 advance now, ₹750 after the walk.">
 <link rel="canonical" href="https://thenaturalangle.com/DawnFieldWalk.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="The Natural Angle"><meta property="og:title" content="Winter Birding with Me: A 1:1 Dawn Field Walk in Delhi NCR"><meta property="og:description" content="3.5 hours at dawn, just you and me. Live camera settings and feedback on your own camera."><meta property="og:image" content="https://thenaturalangle.com/assets/img/dawn-card-1280.webp"><meta property="og:url" content="https://thenaturalangle.com/DawnFieldWalk.html"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="The Natural Angle"><meta property="og:title" content="Winter Birding with Me: A 1:1 Dawn Field Walk in Delhi NCR"><meta property="og:description" content="Winter birding in Delhi NCR, 1:1 with Hitesh Chawla. 3.5 hours at dawn, live camera settings and feedback on your own camera. ₹1,500 per walk."><meta property="og:image" content="https://thenaturalangle.com/assets/img/dawn-card-1280.webp"><meta property="og:url" content="https://thenaturalangle.com/DawnFieldWalk.html"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E0F0D"><link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <link rel="preload" as="image" href="assets/img/dawn-flamingos-1200.webp" fetchpriority="high">
 <link rel="stylesheet" href="home.css?v=14">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Dawn Field Walk with Hitesh","serviceType":"One-to-one bird photography walk","provider":{"@type":"Person","name":"Hitesh Chawla","url":"https://thenaturalangle.com/"},"areaServed":"Delhi NCR","offers":{"@type":"Offer","price":"1500","priceCurrency":"INR","url":"https://superprofile.bio/bookings/naturalangle?sessionId=6b0ecc75d6f14c00072a7c58"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I'm a beginner. Is this for me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We set your camera together, live, for birds in motion, and I give you feedback on your frames before we finish."}}, {"@type": "Question", "name": "Which camera do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Your own camera. A long lens helps if you have one."}}, {"@type": "Question", "name": "What does it cost in total?", "acceptedAnswer": {"@type": "Answer", "text": "₹1,500 per walk. You pay ₹750 online to book your date and ₹750 after the walk. Entry tickets and travel are paid by you."}}, {"@type": "Question", "name": "What if it rains or the park is closed?", "acceptedAnswer": {"@type": "Answer", "text": "You get a free reschedule. If you don't turn up, the advance isn't refunded."}}]}</script>
 <style>
 /* Dawn Field Walk page: builds on home.css */
 .dw-hero{position:relative;padding-top:76px;background:radial-gradient(120% 80% at 80% 0%,#1B2B22 0%,#0E0F0D 62%)}
@@ -65,6 +66,30 @@ a.dw-spot:hover{box-shadow:inset 0 0 0 1.5px var(--gold)}
 a.dw-spot.on{box-shadow:inset 0 0 0 3px var(--gold);background:#2A3A2C;transform:scale(.98)}
 a.dw-spot.on i{color:var(--fg)}
 .dw-note{color:var(--mut);margin-top:16px;font-size:17px}
+.dw-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#2A2E26;border-radius:16px;overflow:hidden;margin-top:26px}
+.dw-stats div{background:#121410;padding:16px 14px}
+.dw-stats b{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(24px,4vw,34px);color:var(--gold);line-height:1.1}
+.dw-stats span{display:block;margin-top:6px;font-size:14px;line-height:1.35;color:#D6D0C4}
+.dw-lead{font-size:clamp(18px,2vw,21px);line-height:1.55;color:#E6E0D4;max-width:58ch;margin-top:18px}
+.dw-src{font-family:var(--mono);font-size:12px;color:var(--mut);margin-top:12px;letter-spacing:.02em}
+.dw-for{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+.dw-for li{padding:16px 18px 16px 46px;border-radius:14px;background:var(--green);box-shadow:inset 0 0 0 1px #2E4636;font-size:18px;position:relative}
+.dw-for li::before{content:"";position:absolute;left:18px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.dw-me{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.dw-me img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.dw-cred{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.dw-cred span{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:#181A16;box-shadow:inset 0 0 0 1px #2C302A;color:#D8D2C6;font-size:16px}
+.dw-cred b{color:var(--gold);font-weight:500;margin-right:6px;font-family:var(--mono)}
+.dw-more{color:var(--gold);text-decoration:none;font-weight:600;display:inline-block;margin-top:16px}
+.dw-faq{margin-top:26px;display:grid;gap:10px}
+.dw-faq details{border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(237,232,223,.06);padding:0 18px}
+.dw-faq summary{cursor:pointer;list-style:none;padding:18px 28px 18px 0;font-weight:600;font-size:18px;position:relative}
+.dw-faq summary::-webkit-details-marker{display:none}
+.dw-faq summary::after{content:"+";position:absolute;right:0;top:14px;font-family:var(--mono);font-size:22px;color:var(--gold)}
+.dw-faq details[open] summary::after{content:"\2212"}
+.dw-faq p{padding:0 0 18px;color:#D6D0C4;font-size:17px;line-height:1.55}
+@media (min-width:980px){.dw-me{max-width:460px}}
+
 .dw-pay{display:grid;gap:12px;margin-top:26px}
 .dw-step{display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(237,232,223,.06)}
 .dw-step b{font-family:var(--mono);font-weight:500;font-size:30px;color:var(--gold);white-space:nowrap}
@@ -129,6 +154,25 @@ body.dw{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 </dl>
 </div></div></section>
 
+<section class="dw-sec" id="why"><div class="wrap">
+<span class="kick">Why winter, why Delhi</span>
+<h2 class="rv">Delhi is a birding city. <span class="hl">Winter</span> proves it.</h2>
+<p class="dw-lead rv">From November to February, ducks, geese and waders fly in and settle on Delhi NCR's wetlands. Most people drive past them on the way to work.</p>
+<div class="dw-stats rv">
+<div><b>~250</b><span>bird species on record at Sultanpur</span></div>
+<div><b>300+</b><span>species recorded at Okhla</span></div>
+<div><b>Nov to Feb</b><span>peak winter season</span></div>
+</div>
+<p class="dw-src">Counts: Haryana Forest Department (Sultanpur) and published Okhla bird records.</p>
+<p class="dw-lead rv">The birds are close, but good mornings aren't random. Which gate, which water, how long to wait. That's what this walk gives you.</p>
+<h3 class="rv" style="margin-top:40px;font-size:clamp(26px,3vw,34px)">Who it's for</h3>
+<ul class="dw-for rv">
+<li>New camera, still shooting on Auto</li>
+<li>You've been shooting a while, but your birds come out blurry</li>
+<li>Anyone who wants one slow, quiet morning with birds</li>
+</ul>
+</div></section>
+
 <section class="dw-sec"><div class="wrap dw-two">
 <figure class="dw-fig vf rv" style="margin:0"><img loading="lazy" src="assets/img/dawn-babbler-1000.webp" srcset="assets/img/dawn-babbler-640.webp 640w, assets/img/dawn-babbler-1000.webp 1000w" sizes="(min-width:980px) 40vw, 100vw" alt="Babbler perched on a leafy branch"><figcaption>Shot by Hitesh</figcaption></figure>
 <div>
@@ -161,6 +205,17 @@ body.dw{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 <script>document.querySelectorAll('a.dw-spot').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();document.querySelectorAll('a.dw-spot.on').forEach(function(x){x.classList.remove('on')});a.classList.add('on');setTimeout(function(){location.href=a.href},350)})});</script>
 </div></section>
 
+<section class="dw-sec" id="hitesh"><div class="wrap dw-two">
+<figure class="dw-me vf rv" style="margin:0"><img loading="lazy" src="assets/img/d7ebb67d47051c0d0103d825c476c9a0.webp" alt="Hitesh Chawla in the field with his camera"></figure>
+<div>
+<span class="kick">Who you'll walk with</span>
+<h2 class="rv">Hitesh Chawla, <span class="hl">The Natural Angle</span></h2>
+<p class="dw-lead rv">I picked up a DSLR in 2012. Fourteen years and 50+ Indian locations later, I lead photography tours across nine reserves, from Bharatpur to Dudhwa, and share field lessons as @thenaturalangle. On this walk, the focus is your camera and your frames.</p>
+<div class="dw-cred rv"><span><b>14</b>years in the field</span><span><b>50+</b>Indian locations</span><span><b>9</b>reserves I lead tours in</span></div>
+<a class="dw-more" href="About.html">More about me &rarr;</a>
+<div class="dw-cta" style="margin-top:24px"><a class="btn gold lg" id="book-me" href="https://superprofile.bio/bookings/naturalangle?sessionId=6b0ecc75d6f14c00072a7c58">Book your dawn</a></div>
+</div></div></section>
+
 <section class="dw-sec"><div class="wrap dw-two flip">
 <div>
 <span class="kick">Price</span>
@@ -181,6 +236,19 @@ body.dw{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 <div class="dw-bring rv"><span>Camera</span><span>Long lens, if you have one</span><span>Water</span><span>Light clothes in earth tones</span></div>
 <p class="dw-note">The booking form asks your camera, your level and what you want to learn most.</p>
 </div>
+</div></section>
+
+<section class="dw-sec" id="faq"><div class="wrap">
+<span class="kick">Questions</span>
+<h2 class="rv">Before you <span class="hl">book</span>.</h2>
+<div class="dw-faq rv">
+<details><summary>I'm a beginner. Is this for me?</summary><p>Yes. We set your camera together, live, for birds in motion, and I give you feedback on your frames before we finish.</p></details>
+<details><summary>Which camera do I need?</summary><p>Your own camera. A long lens helps if you have one.</p></details>
+<details><summary>What does it cost in total?</summary><p>₹1,500 per walk. You pay ₹750 online to book your date and ₹750 to me after the walk. Entry tickets and travel are paid by you.</p></details>
+<details><summary>How do I pick the spot?</summary><p>Choose Sultanpur, Okhla, Chandu Budhera or "No preference" in the booking form. I confirm the final spot and the meeting gate on WhatsApp after you book.</p></details>
+<details><summary>What if it rains or the park is closed?</summary><p>You get a free reschedule. If you don't turn up, the advance isn't refunded.</p></details>
+</div>
+<p class="dw-note">Something else? <a class="dw-more" style="margin:0" href="https://wa.me/919899114998?text=Hi%20Hitesh%2C%20I%20have%20a%20question%20about%20the%20Dawn%20Field%20Walk.%20(via%20website)">Ask me on WhatsApp</a></p>
 </div></section>
 
 <section class="dw-end"><div class="wrap rv">
