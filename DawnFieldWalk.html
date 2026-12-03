@@ -59,6 +59,11 @@ if(document.readyState==='complete')setTimeout(go,1500);else addEventListener('l
 .dw-spot span{font-family:var(--lab);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#BFE0C8}
 .dw-spot.any{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(237,232,223,.2)}
 .dw-spot.any b{color:var(--mut)}
+a.dw-spot{color:inherit;text-decoration:none;cursor:pointer;transition:box-shadow .2s,background .2s,transform .2s}
+.dw-spot i{font-style:normal;font-family:var(--lab);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+a.dw-spot:hover{box-shadow:inset 0 0 0 1.5px var(--gold)}
+a.dw-spot.on{box-shadow:inset 0 0 0 3px var(--gold);background:#2A3A2C;transform:scale(.98)}
+a.dw-spot.on i{color:var(--fg)}
 .dw-note{color:var(--mut);margin-top:16px;font-size:17px}
 .dw-pay{display:grid;gap:12px;margin-top:26px}
 .dw-step{display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(237,232,223,.06)}
@@ -147,12 +152,13 @@ body.dw{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 <span class="kick">Where</span>
 <h2 class="rv">Pick your <span class="hl">spot</span> when you book.</h2>
 <div class="dw-spots rv">
-<div class="dw-spot"><span>Option 1</span><b>Sultanpur</b></div>
-<div class="dw-spot"><span>Option 2</span><b>Okhla</b></div>
-<div class="dw-spot"><span>Option 3</span><b>Chandu Budhera</b></div>
-<div class="dw-spot any"><span>Or</span><b>You decide, Hitesh</b></div>
+<a class="dw-spot" id="spot-sultanpur" href="https://superprofile.bio/bookings/naturalangle?sessionId=6b0ecc75d6f14c00072a7c58"><span>Option 1</span><b>Sultanpur</b><i>Book this spot &rarr;</i></a>
+<a class="dw-spot" id="spot-okhla" href="https://superprofile.bio/bookings/naturalangle?sessionId=6b0ecc75d6f14c00072a7c58"><span>Option 2</span><b>Okhla</b><i>Book this spot &rarr;</i></a>
+<a class="dw-spot" id="spot-chandu" href="https://superprofile.bio/bookings/naturalangle?sessionId=6b0ecc75d6f14c00072a7c58"><span>Option 3</span><b>Chandu Budhera</b><i>Book this spot &rarr;</i></a>
+<a class="dw-spot any" id="spot-any" href="https://superprofile.bio/bookings/naturalangle?sessionId=6b0ecc75d6f14c00072a7c58"><span>Or</span><b>You decide, Hitesh</b><i>Book &rarr;</i></a>
 </div>
-<p class="dw-note">I confirm the final spot and the meeting gate on WhatsApp after you book.</p>
+<p class="dw-note">Tap a spot to open the booking page, then pick the same spot in the booking form. I confirm the final spot and the meeting gate on WhatsApp after you book.</p>
+<script>document.querySelectorAll('a.dw-spot').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();document.querySelectorAll('a.dw-spot.on').forEach(function(x){x.classList.remove('on')});a.classList.add('on');setTimeout(function(){location.href=a.href},350)})});</script>
 </div></section>
 
 <section class="dw-sec"><div class="wrap dw-two flip">
