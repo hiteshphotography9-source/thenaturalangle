@@ -66,3 +66,11 @@ One strong photo, full-bleed, two-line title bottom-left ("Warm wood. One clean 
 - Name a hotel without being asked.
 - Publish without the user's approval of that exact content.
 - Spend vidIQ credits on analysis tools without checking `vidiq_balance`; credits are shared with the website's Instagram feed refresh (5 per run).
+
+## Photo selection rubric (best-only, booking-driven)
+Use only frames a guest would book from. Before building a batch, make a labeled contact sheet and view it.
+- Hero (cover, single post, reel first frame): a clear subject (bed wall, pool, lit facade, lobby, lit table), straight verticals, warm or balanced light, no visible AC unit, wires, clutter or empty flat ground filling more than a third of the frame.
+- Reject: flat lawns and empty plazas, dull or blown skies, cropped lamp shades, steel chairs and window ACs in frame, oversaturated aerials, under 1600 px wide sources for heroes.
+- Prefer: lit headboards, backlit mirrors, lit pools, dusk facades with lights on, styled tables, symmetrical lobbies.
+- If a theme has fewer than 3 strong frames, drop the theme or swap in a stronger one; never fill a slot with a weak photo.
+- Do not repeat a photo inside the same day (cover, frames, thumbs, post).
