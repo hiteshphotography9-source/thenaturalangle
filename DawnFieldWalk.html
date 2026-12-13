@@ -17,7 +17,7 @@ if(document.readyState==='complete')setTimeout(go,1500);else addEventListener('l
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <link rel="preload" as="image" href="assets/img/dawn-flamingos-1200.webp" fetchpriority="high">
 <link rel="stylesheet" href="home.css?v=14">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Dawn Field Walk with Hitesh","serviceType":"One-to-one bird photography walk","provider":{"@type":"Person","name":"Hitesh Chawla","url":"https://thenaturalangle.com/"},"areaServed":"Delhi NCR","offers":{"@type":"Offer","price":"1500","priceCurrency":"INR","url":"https://superprofile.bio/bookings/naturalangle?sessionId=6b0ecc75d6f14c00072a7c58"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Dawn Field Walk with Hitesh","serviceType":"One-to-one bird photography walk","provider":{"@type":"Person","name":"Hitesh Chawla","url":"https://thenaturalangle.com/"},"areaServed":"Delhi NCR","offers":{"@type":"Offer","price":"1500","priceCurrency":"INR","url":"https://superprofile.bio/bookings/naturalangle?sessionId=6b0ecc75d6f14c00072a7c58"},"review":[{"@type":"Review","author":{"@type":"Person","name":"Atul"},"reviewBody":"Every photography walk with him has been a rewarding experience. Each time I have accompanied him, I have come back with some great shots and valuable learning."}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I'm a beginner. Is this for me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We set your camera together, live, for birds in motion, and I give you feedback on your frames before we finish."}}, {"@type": "Question", "name": "Which camera do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Your own camera. A long lens helps if you have one."}}, {"@type": "Question", "name": "What does it cost in total?", "acceptedAnswer": {"@type": "Answer", "text": "₹1,500 per walk. You pay ₹750 online to book your date and ₹750 after the walk. Entry tickets and travel are paid by you."}}, {"@type": "Question", "name": "What if it rains or the park is closed?", "acceptedAnswer": {"@type": "Answer", "text": "You get a free reschedule. If you don't turn up, the advance isn't refunded."}}]}</script>
 <style>
 /* Dawn Field Walk page: builds on home.css */
@@ -125,6 +125,10 @@ body.dw{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
  .dw-two.flip{grid-template-columns:1.15fr .85fr}
  .dw-end{margin-top:120px;padding:90px 0}
 }
+.dw-review{max-width:860px;margin-top:26px;padding:32px}
+.dw-review blockquote{font-size:clamp(19px,2.1vw,23px)}
+.dw-review blockquote p{margin:0 0 14px}
+.dw-review blockquote p:last-child{margin:0}
 </style>
 </head><body id="top" class="dw">
 <!-- Google Tag Manager (noscript) -->
@@ -133,7 +137,7 @@ body.dw{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 <div class="prog" aria-hidden="true"></div>
 <header class="hd" id="hd"><div class="wrap hdi">
 <a class="logo" href="/" aria-label="The Natural Angle home"><span class="lg"><img src="assets/logo-sm.jpg" alt=""></span><span>The Natural Angle</span></a>
-<nav class="tn" aria-label="Main"><a class="on" href="/#tours">Tours</a><a href="/#watch">Watch</a><a href="/#learn">Learn</a><a href="/#ebooks">Ebooks</a><a href="/interiors/">Hotels</a></nav>
+<nav class="tn" aria-label="Main"><a class="on" href="/#tours">Tours</a><a href="/#watch">Watch</a><a href="/#learn">Learn</a><a href="/#ebooks">Ebooks</a><a href="/interiors/">Interiors</a></nav>
 <a class="btn gold sm hwa" href="https://wa.me/919899114998?text=Hi%20Hitesh%2C%20I%20have%20a%20question%20about%20the%20Dawn%20Field%20Walk.%20(via%20website)">WhatsApp</a></div></header>
 
 <section class="dw-hero"><div class="wrap dw-hgrid">
@@ -215,6 +219,13 @@ body.dw{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 <a class="dw-more" href="About.html">More about me &rarr;</a>
 <div class="dw-cta" style="margin-top:24px"><a class="btn gold lg" id="book-me" href="https://superprofile.bio/bookings/naturalangle?sessionId=6b0ecc75d6f14c00072a7c58">Book your dawn</a></div>
 </div></div></section>
+
+<section class="dw-sec" id="reviews"><div class="wrap">
+<span class="kick">From a walk guest</span>
+<h2 class="rv">What a <span class="hl">1-on-1 walk</span> feels like.</h2>
+<figure class="tq dw-review rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H8c0 2 1 3 3 3v3c-4 0-6-2-6-6V7zm9 0h4v4h-3c0 2 1 3 3 3v3c-4 0-6-2-6-6V7z"/></svg><blockquote><p>Hitesh is a genuinely friendly person with tremendous knowledge and experience in wildlife photography. I have known him for years, and every photography walk with him has been a rewarding experience. Each time I have accompanied him, <mark>I have come back with some great shots and valuable learning</mark>.</p><p>What makes him stand out is his in-depth knowledge, not just of camera settings and photography techniques but also of <mark>bird behaviour and habits</mark>. His ability to spot birds and understand their behaviour adds immense value to every photography walk. His one-on-one personalised approach makes the experience even more enjoyable.</p><p>Above all, he is a gem of a person. I would highly recommend Hitesh to anyone interested in birding or wildlife photography. You will certainly learn a lot and have a wonderful experience!</p></blockquote><figcaption>Atul, Noida · 1-on-1 bird walk</figcaption></figure>
+<div class="dw-cta" style="margin-top:24px"><a class="btn gold lg" id="book-review" href="https://superprofile.bio/bookings/naturalangle?sessionId=6b0ecc75d6f14c00072a7c58">Book your dawn</a></div>
+</div></section>
 
 <section class="dw-sec"><div class="wrap dw-two flip">
 <div>
