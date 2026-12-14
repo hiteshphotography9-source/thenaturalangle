@@ -349,6 +349,11 @@ footer a{color:#D8D1C2}
 .svc-cta{display:flex;gap:26px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:54px}
 @media(max-width:980px){.cards{grid-template-columns:1fr 1fr}.card,.card.wide{grid-column:span 1}.card.wide .ph{aspect-ratio:16/10}}
 @media(max-width:600px){.cards{grid-template-columns:1fr}.card .bd{padding:22px 22px 24px}}
+.nav a,.brand small{white-space:nowrap}
+.brand small{letter-spacing:.18em}
+.fab{opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .5s,transform .5s var(--ease)}
+.fab.on{opacity:1;pointer-events:auto;transform:none}
+@media(max-width:1180px){.brand small{letter-spacing:.14em}}
 </style>
 </head>
 <body class="no-js">
@@ -711,8 +716,8 @@ const PHOTOS=[
  ["residence-living","office","Residence · Living room","Living room with cream sofas, red cushions and TV unit"]
 ];
 // header + phone bar
-const hd=document.getElementById('hd'),mbar=document.getElementById('mbar'),bandImg=document.getElementById('band-img'),band=bandImg.parentElement;let tk=false;
-function onScroll(){tk=false;const y=scrollY;hd.classList.toggle('solid',y>60);mbar.classList.toggle('on',y>innerHeight*.6);
+const fab=document.querySelector('.fab'),hd=document.getElementById('hd'),mbar=document.getElementById('mbar'),bandImg=document.getElementById('band-img'),band=bandImg.parentElement;let tk=false;
+function onScroll(){tk=false;const y=scrollY;hd.classList.toggle('solid',y>60);mbar.classList.toggle('on',y>innerHeight*.6);fab.classList.toggle('on',y>innerHeight*.6);
   if(!reduce){const r=band.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height/2-innerHeight/2)/innerHeight;bandImg.style.transform=`translate3d(0,${p*-60}px,0)`}}}
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 // drawer
