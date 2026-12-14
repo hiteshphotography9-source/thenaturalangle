@@ -31,6 +31,15 @@ h1{font:500 clamp(34px,9vw,48px)/1.05 var(--disp);margin:0 0 10px;letter-spacing
 .lede{margin:0 0 16px;color:var(--soft);font-size:18px}
 .trust{list-style:none;margin:0 0 20px;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
 .trust li{display:flex;gap:10px;align-items:baseline;font-size:16px;color:var(--ink)}
+.trust strong,.lede strong,.incl strong{font-weight:700;color:var(--ink)}
+h1 em{font-style:italic;color:var(--gold)}
+.hl{color:var(--gold);font-weight:700}
+.cta{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.ctap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.ctap span{color:var(--soft);font-weight:600;font-size:15px}
+.ctap b{font:500 30px var(--disp);color:var(--green);white-space:nowrap}
+.wa.big{width:100%;min-height:60px;font-size:19px;box-shadow:0 10px 24px -14px rgba(31,58,43,.8)}
+.ctan{margin:10px 0 0;text-align:center;font-size:14px;color:var(--mute)}
 .trust li::before{content:"";flex:none;width:7px;height:7px;background:var(--gold);transform:rotate(45deg) translateY(-2px)}
 section{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 16px 20px;margin:0 0 14px}
 h2{font:500 24px/1.2 var(--disp);margin:0 0 2px;color:var(--ink)}
@@ -89,23 +98,74 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 footer{color:var(--mute);font-size:14px;text-align:center;padding:6px 0 18px}
 footer a{color:var(--green);font-weight:600}
 @media(max-width:360px){.opt{font-size:15px}.bar .wa{padding:6px 12px}}
+.dnav,.how{display:none}
+@media(min-width:900px){
+body{padding-bottom:0;font-size:17px}
+.bar{display:none}
+.dnav{display:flex;justify-content:space-between;align-items:center;max-width:1240px;margin:0 auto;padding:22px 40px;border-bottom:1px solid var(--line)}
+.dnav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.dnav a:hover{color:var(--green)}
+.dnav .dbrand{font-weight:500;font-size:14px;letter-spacing:.18em;color:var(--green)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center;max-width:1240px;margin:0 auto;padding:48px 40px 40px}
+.top .hero{order:2;height:auto;aspect-ratio:5/4;border-radius:3px;box-shadow:0 30px 60px -30px rgba(28,27,24,.45)}
+.top .hero::after,.top .brand{display:none}
+header.wrap{margin:0;padding:0;max-width:none}
+h1{font-size:clamp(46px,4.6vw,64px);margin-bottom:16px}
+.lede{font-size:20px;max-width:30em}
+.trust{margin-bottom:24px}
+.how{display:flex;gap:10px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.how li{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--paper);font-weight:600;font-size:15px}
+.how b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--green);color:#FFFDF8;font-size:13px}
+.form{counter-reset:stp}
+.form section h2::before{counter-increment:stp;content:counter(stp);display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-right:12px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font:600 16px var(--body);vertical-align:4px}
+.wa:hover{background:var(--green2)}
+.wa.big:hover{transform:translateY(-1px)}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:32px;align-items:start;max-width:1240px;padding:8px 40px 56px;border-top:1px solid var(--line);padding-top:40px}
+section{padding:26px 28px 28px;margin-bottom:18px}
+h2{font-size:28px}
+.opt{min-height:60px;font-size:17px}
+.opt:hover{border-color:var(--green)}
+.chip:hover{border-color:var(--gold)}
+.side{position:sticky;top:24px}
+#price{background:var(--green);border-color:var(--green);color:#F3EEE3;box-shadow:0 24px 48px -28px rgba(31,58,43,.7)}
+#price h2{color:#F3EEE3}
+#price .total{color:#FFFDF8;font-size:60px}
+#price .total.custom{font-size:42px}
+#price .hint,#price .note{color:#CFDACF}
+#price .rows{border-top-color:rgba(255,253,248,.18)}
+#price .rows li{border-bottom-color:rgba(255,253,248,.18);color:#F3EEE3}
+#price .rows li.free span:last-child{color:#E3CB8E}
+#price .wa{background:#F3E6C4;color:var(--green);min-height:60px;font-size:19px}
+#price .wa:hover{background:#FFF3D6}
+
+.workh{font-size:24px;margin:26px 0 12px}
+.work{gap:10px}
+footer.wrap{max-width:1240px;display:flex;justify-content:space-between;gap:24px;padding:24px 40px 40px;border-top:1px solid var(--line);text-align:left}
+footer p{margin:0}
+}
+@media(min-width:1200px){.layout{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<nav class="dnav" aria-label="Site"><a class="dbrand" href="https://thenaturalangle.com/">THE NATURAL ANGLE</a><a href="interiors/">Interior portfolio</a></nav>
+<div class="top">
 <div class="hero" role="img" aria-label="A hotel room photographed by Hitesh Chawla"><p class="brand">THE NATURAL ANGLE</p></div>
 
 <header class="wrap">
-<h1>Your shoot price, in 30 seconds</h1>
-<p class="lede">Hotel, resort and Airbnb photography by Hitesh Chawla. Pick your details, see the price, and send it on WhatsApp.</p>
+<h1>Your shoot price, in <em>30 seconds</em></h1>
+<p class="lede"><strong>Hotel, resort and Airbnb photography</strong> by Hitesh Chawla. Pick your details, see the price, and send it on <strong>WhatsApp</strong>.</p>
 <ul class="trust">
-<li>Shooting hotel and home interiors since 2016</li>
-<li>Airbnb listing photos delivered in 72 hours</li>
-<li>No payment on this page. Final price is confirmed on WhatsApp</li>
+<li><span>Shooting hotel and home interiors <strong>since 2016</strong></span></li>
+<li><span>Airbnb listing photos delivered in <strong>72 hours</strong></span></li>
+<li><span><strong>No payment</strong> on this page. Final price is confirmed on WhatsApp</span></li>
 </ul>
+<ol class="how" aria-label="How it works"><li><b>1</b>Pick your property</li><li><b>2</b>See your price</li><li><b>3</b>Send on WhatsApp</li></ol>
 </header>
+</div>
 
-<main class="wrap">
+<main class="wrap layout">
+<div class="form">
 <section aria-labelledby="s1">
 <h2 id="s1">Your property</h2>
 <span class="lbl" id="l-type">Property type</span>
@@ -118,19 +178,19 @@ footer a{color:var(--green);font-weight:600}
 <div class="step"><button type="button" id="catm" aria-label="Fewer room categories">−</button><output id="cat" aria-labelledby="l-cat" aria-live="polite">4</output><button type="button" id="catp" aria-label="More room categories">+</button></div>
 <p class="hint">Count each room type once: single, double, twin, suite.</p>
 <ul class="rates" id="tierhint" aria-label="Hotel rates"></ul>
-<p class="incl">Lobby, reception and exterior are included.</p>
+<p class="incl"><strong>Lobby, reception and exterior</strong> are included at no extra cost.</p>
 </div>
 <div id="airbnbbox" hidden>
 <span class="lbl" id="l-units">Number of properties</span>
 <div class="step"><button type="button" id="unitm" aria-label="Fewer properties">−</button><output id="units" aria-labelledby="l-units" aria-live="polite">1</output><button type="button" id="unitp" aria-label="More properties">+</button></div>
-<p class="incl">Listing Makeover: photos, the right photo order for your listing, title and description, 1 reel, delivered in 72 hours.</p>
+<p class="incl"><strong>Listing Makeover:</strong> photos, the right photo order for your listing, title and description, 1 reel, delivered in <strong>72 hours</strong>.</p>
 </div>
 <div id="resortbox" hidden><p class="incl" id="resortnote"></p></div>
 </section>
 
 <section aria-labelledby="s2">
 <h2 id="s2">Add-ons <small>optional</small></h2>
-<span class="lbl" id="l-area">Extra areas: select what you need, no extra charge</span>
+<span class="lbl" id="l-area">Extra areas: select what you need, <strong class="hl">no extra charge</strong></span>
 <div class="chips" id="areas" role="group" aria-labelledby="l-area"></div>
 <span class="lbl" id="l-vid">Promo videos</span>
 <div class="opts" id="vid" role="group" aria-labelledby="l-vid" style="grid-template-columns:repeat(auto-fit,minmax(70px,1fr))"></div>
@@ -150,8 +210,15 @@ footer a{color:var(--green);font-weight:600}
 <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
 <label for="budget">Your budget in Rs <small style="font-weight:400;color:var(--mute)">(optional)</small></label>
 <input id="budget" type="number" inputmode="numeric" min="0" enterkeyhint="done" placeholder="e.g. 5000">
+<div class="cta">
+<div class="ctap"><span>Your estimated price</span><b id="ctav"></b></div>
+<a class="wa big" id="wa3" href="https://wa.me/919899114998" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1 0 .9.4 1.8 1 2.6 1 1.4 2.3 2.6 3.9 3.3 1.8.8 2.2.6 2.6.5.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4z"/></svg>Get my quote on WhatsApp</a>
+<p class="ctan">Opens WhatsApp with your details filled in. <strong>No payment now.</strong></p>
+</div>
 </section>
+</div>
 
+<aside class="side">
 <section aria-labelledby="s4" id="price">
 <h2 id="s4">Estimated price</h2>
 <div id="result" aria-live="polite"></div>
@@ -165,6 +232,7 @@ footer a{color:var(--green);font-weight:600}
 <figure><img src="interiors/img/shanti-palace-deluxe.webp" alt="Warm-lit deluxe hotel room" loading="lazy" decoding="async"><figcaption>Deluxe room</figcaption></figure>
 <figure><img src="interiors/img/shimla-lobby.webp" alt="Hotel lobby under a crystal chandelier" loading="lazy" decoding="async"><figcaption>Lobby</figcaption></figure>
 </div>
+</aside>
 </main>
 
 <footer class="wrap">
@@ -274,7 +342,8 @@ function render(){
     $('barv').textContent = rs(r.total);
   }
   const href = `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent(message(r));
-  $('wa').href = href; $('wa2').href = href;
+  $('wa').href = href; $('wa2').href = href; $('wa3').href = href;
+  $('ctav').textContent = r.custom ? 'Custom quote' : rs(r.total);
 }
 
 function check(){
@@ -308,7 +377,7 @@ $('name').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventD
 $('prop').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('phone').focus(); } });
 $('phone').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('budget').focus(); } });
 $('phone').addEventListener('input', () => { if ($('phone-err').textContent) check(); });
-for (const id of ['wa', 'wa2']) $(id).addEventListener('click', e => {
+for (const id of ['wa', 'wa2', 'wa3']) $(id).addEventListener('click', e => {
   if (!check()) { e.preventDefault(); return; }
   sendLead();
   try { if (window.fbq) fbq('track', 'Lead', { content_name: 'quote_page', value: calc().total || 0, currency: 'INR' }); if (window.gtag) gtag('event', 'generate_lead', { method: 'whatsapp', type: 'quote_page' }); } catch (err) {}
