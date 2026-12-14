@@ -452,6 +452,16 @@ section{padding:clamp(64px,8vw,120px) 0}
   .mbar .btn{min-height:52px;font-size:16px;padding:0 10px;white-space:normal}
 }
 @media(max-width:380px){.mbar{grid-template-columns:1fr 1fr}.mbar .btn{font-size:15px}}
+/* phone hero: show the full photo, sharp, not a blown-up crop */
+@media(max-width:700px){
+  .hero{display:block;min-height:0;padding-top:64px;background:var(--deep)}
+  .hero .slides{position:relative;inset:auto;aspect-ratio:3/2;overflow:hidden}
+  .hero::after{display:none}
+  .hero .slides::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(0deg,var(--deep),transparent)}
+  .hero .slides img{transform:none!important;transition:opacity 1.2s ease}
+  .hero .in{padding-top:22px;padding-bottom:40px}
+  .hd:not(.solid){background:rgba(20,35,27,.96)}
+}
 </style>
 </head>
 <body class="no-js">
