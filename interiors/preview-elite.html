@@ -527,6 +527,11 @@ section{padding:clamp(64px,8vw,120px) 0}
   .hero .slides{grid-column:3}
 }
 @media(min-width:2300px){.hero .lead{font-size:22px}.hero .btn{min-height:60px;font-size:18px;padding:0 32px}}
+/* v6: numbers live inside About */
+.about .stats{display:grid;grid-template-columns:1fr 1fr;gap:22px 32px;margin:30px 0 26px;padding-top:26px;border-top:1px solid var(--line);max-width:560px}
+.about .stats b{display:block;font:400 clamp(32px,3vw,44px)/1 var(--disp);color:var(--green);margin-bottom:8px}
+.about .stats span{display:block;font-size:15px;line-height:1.45;color:var(--soft)}
+@media(max-width:700px){.about .stats{gap:18px 20px;margin:22px 0 20px;padding-top:20px}.about .stats b{font-size:30px}.about .stats span{font-size:14px}}
 </style>
 </head>
 <body class="no-js">
@@ -654,15 +659,6 @@ section{padding:clamp(64px,8vw,120px) 0}
     </div>
   </section>
 
-  <section class="dk nums" aria-label="Numbers">
-    <div class="wrap row">
-      <div class="num rv"><b>2016</b><span>Photographing hotels and interiors since</span></div>
-      <div class="num rv d1"><b class="sm">Delhi to Maharashtra</b><span>Hotels photographed across India</span></div>
-      <div class="num rv d2"><b>2-3 hrs</b><span>For your fixed quote on WhatsApp</span></div>
-      <div class="num rv d3"><b>3 days</b><span>To final, hand-edited photos</span></div>
-    </div>
-  </section>
-
   <section class="about" id="about">
     <div class="wrap g">
       <figure class="rv"><img src="img/hitesh.webp" alt="Hitesh Chawla, hotel and interior photographer" loading="lazy" width="1144" height="1660"><figcaption>Since 2016</figcaption></figure>
@@ -672,6 +668,12 @@ section{padding:clamp(64px,8vw,120px) 0}
         <p>Since 2016 I have photographed hotels, resorts, restaurants and offices from Delhi NCR to Maharashtra, for brands like V Resorts, Joystreet Hotels and White Feather Hospitality, and for Rajan Wadhwa Associates.</p>
         <blockquote>&ldquo;My job is simple: make your space look as good in a photo as it does when you stand in it.&rdquo;</blockquote>
         <p>You deal with me directly, from the first WhatsApp to the final photo. No agency, no middlemen.</p>
+        <div class="stats">
+          <div><b>36</b><span>Hotels and brands photographed for, Delhi NCR to Maharashtra</span></div>
+          <div><b>2016</b><span>Photographing hotels and interiors since</span></div>
+          <div><b>2-3 hrs</b><span>For your fixed quote on WhatsApp</span></div>
+          <div><b>3 days</b><span>To final, hand-edited photos</span></div>
+        </div>
         <a class="btn btn-line ink wa-audit" href="#" target="_blank" rel="noopener" style="margin-top:12px">Talk to me on WhatsApp</a>
       </div>
     </div>
@@ -708,20 +710,6 @@ section{padding:clamp(64px,8vw,120px) 0}
     </div>
   </section>
 
-  <section class="proc" id="process">
-    <div class="wrap">
-      <div class="rv">
-        <span class="eyebrow">How it works</span>
-        <h2>Three simple <em>steps.</em></h2>
-      </div>
-      <ol class="steps">
-        <li class="rv"><span class="n">01</span><h3>Send your listing link</h3><p>WhatsApp me your MakeMyTrip, Booking.com or Google link. You get a free, honest audit of your current photos and a fixed quote within 2-3 hours.</p></li>
-        <li class="rv d1"><span class="n">02</span><h3>Session day</h3><p>I style and light every room frame by frame, planned around your occupancy so operations keep running.</p></li>
-        <li class="rv d2"><span class="n">03</span><h3>Photos in 3 days</h3><p>Hand-edited, listing-ready photos land in a shared folder within 3 days. Upload them and let your rooms do the selling.</p></li>
-      </ol>
-    </div>
-  </section>
-
   <section class="faq" id="faq" style="background:var(--paper)">
     <div class="wrap g">
       <div class="rv">
@@ -731,6 +719,7 @@ section{padding:clamp(64px,8vw,120px) 0}
       </div>
       <div class="rv d1">
         <details open><summary>How much does hotel photography cost?</summary><p>Less than most owners expect, and far less than one month of rooms sold at a discount. Packages are built for every size of property, from a 15-room hotel in Paharganj to a full resort. <a href="/interiors-quote.html" style="font-weight:600">Get an instant quote</a> right now, or send your number of room types on WhatsApp and you get a fixed quote within 2-3 hours. No hidden charges.</p></details>
+        <details><summary>How does it work?</summary><p>Three steps. 1. WhatsApp me your listing link and get a free audit with a fixed quote within 2-3 hours. 2. On session day I style and light every room, planned around your occupancy. 3. Hand-edited, listing-ready photos land in a shared folder within 3 days.</p></details>
         <details><summary>How fast will I get my photos?</summary><p>Final, hand-edited photos are delivered within 3 days of the session, in a shared folder you can download from anywhere. Need them sooner for a launch or an OTA deadline? Mention it when you enquire.</p></details>
         <details><summary>Will the session disturb my guests or staff?</summary><p>No. The session is planned room by room around your occupancy. Vacant rooms first, public areas at quiet hours. Check-ins, housekeeping and service carry on as normal.</p></details>
         <details><summary>How long does the session take on the day?</summary><p>Most hotels are covered in a few hours on a single day. Larger properties and resorts are planned in advance so nothing is rushed.</p></details>
@@ -850,6 +839,7 @@ const PHOTOS=[
  ["office-conference","office","Glass boardroom","Glass-walled conference room with timber shelving"],
  ["residence-living","office","Residence · Living room","Living room with cream sofas, red cushions and TV unit"]
 ];
+{const H=new Set(["room-4609","resort-dusk-4789","shimla-lobby","joystreet-pool","suite-0551"]);PHOTOS.sort((a,b)=>H.has(a[0])-H.has(b[0]));}
 // header + phone bar
 const fab=document.querySelector('.fab'),hd=document.getElementById('hd'),mbar=document.getElementById('mbar');let tk=false;
 function onScroll(){tk=false;const y=scrollY;hd.classList.toggle('solid',y>60);mbar.classList.toggle('on',y>innerHeight*.6);fab.classList.toggle('on',y>innerHeight*.6);}
