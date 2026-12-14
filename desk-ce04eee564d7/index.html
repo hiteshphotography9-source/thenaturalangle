@@ -860,14 +860,34 @@ function drawSync(msg, err){
   $('syncbtn').innerHTML = syncing ? '<span class="spin">↻</span>' : 'Sync';
   if ($('c-url')) { $('c-state').textContent = on ? `Connected. Last sync ${ago(C.last)}.` : 'Not connected.'; }
 }
+let syncStart = 0;
 async function sync(quiet){
-  if (syncing || !C.url || !C.key) return;
-  if (!navigator.onLine) { drawSync('Offline. Sync will run when internet is back.', true); return; }
-  syncing = true; drawSync('Syncing with the lead sheet…');
+  const say = (m, err) => { drawSync(m, err); if (!quiet) flash(m); };
+  if (!C.url || !C.key) { if (!quiet) flash('Not connected. Add your key in Settings.'); return; }
+  if (syncing) {
+    if (Date.now() - syncStart < 60000) { if (!quiet) flash('Sync is already running, one moment…'); return; }
+    syncing = false;                                   // a stuck run: start fresh
+  }
+  if (!navigator.onLine) { say('Offline. Sync will run when internet is back.', true); return; }
+  syncing = true; syncStart = Date.now();
   try {
-    const known = C.snap || {};
-    const ups = leads.filter(l => known[l.id] !== fp(l)).map(l => { const o = { id: l.id }; SYNC_FIELDS.forEach(k => o[k] = l[k] == null ? '' : l[k]); return o; });
-    const dels = Object.keys(known).filter(id => !leads.some(l => l.id === id));
+    drawSync('Syncing with the lead sheet…');
+    const first = !C.last;
+    let known = C.snap || {};
+    let ups, dels;
+    if (first) {
+      // first connect on this phone: the sheet wins, only leads the sheet doesn't have are sent
+      drawSync('Reading the lead sheet…');
+      const r0 = await jsonp({ action: 'list' });
+      if (!r0 || !r0.ok) throw new Error(r0 && r0.error === 'key' ? 'key' : 'list');
+      const have = new Set((r0.leads || []).map(l => l.id));
+      known = {};
+      ups = leads.filter(l => !have.has(l.id)).map(l => { const o = { id: l.id }; SYNC_FIELDS.forEach(k => o[k] = l[k] == null ? '' : l[k]); return o; });
+      dels = [];
+    } else {
+      ups = leads.filter(l => known[l.id] !== fp(l)).map(l => { const o = { id: l.id }; SYNC_FIELDS.forEach(k => o[k] = l[k] == null ? '' : l[k]); return o; });
+      dels = Object.keys(known).filter(id => !leads.some(l => l.id === id));
+    }
     // send changes in small parts so the web address never gets too long
     let part = { upserts: [], deletes: dels };
     const parts = [];
@@ -875,14 +895,16 @@ async function sync(quiet){
     parts.push(part);
     for (const p of parts) {
       if (!p.upserts.length && !p.deletes.length) continue;
+      drawSync('Sending your changes…');
       const r = await jsonp({ action: 'push', data: JSON.stringify(p) });
       if (!r || !r.ok) throw new Error(r && r.error === 'key' ? 'key' : (r && r.error) || 'push');
     }
+    drawSync('Getting leads from the sheet…');
     const r = await jsonp({ action: 'list' });
     if (!r || !r.ok) throw new Error(r && r.error === 'key' ? 'key' : 'list');
     const byId = new Map(leads.map(l => [l.id, l]));
     const fresh = [], merged = [];
-    for (const sl of r.leads) {
+    for (const sl of r.leads || []) {
       if (!sl.id) continue;
       const loc = byId.get(sl.id);
       const o = loc || { id: sl.id };
@@ -895,17 +917,20 @@ async function sync(quiet){
     for (const [id, l] of byId) if (!known[id]) merged.push(l);
     const order = new Map(leads.map((l, i) => [l.id, i]));
     merged.sort((a, b) => (order.has(a.id) ? order.get(a.id) : -1) - (order.has(b.id) ? order.get(b.id) : -1));
-    leads = merged; saveLeads();
+    leads = merged;
     C.snap = {}; leads.forEach(l => C.snap[l.id] = fp(l));
     C.last = Date.now(); C.note = fresh.length ? `${fresh.length} new` : ''; saveC();
-    syncing = false; drawSync();
-    renderHome(); renderLeads();
-    if (!quiet || fresh.length) flash(fresh.length ? `${fresh.length} new lead${fresh.length > 1 ? 's' : ''} from the sheet` : 'Synced');
+    store(KP + 'leads', leads);
+    syncing = false;
+    try { renderHome(); renderLeads(); } catch (e) {}
+    drawSync();
+    if (!quiet || fresh.length) flash(fresh.length ? `${fresh.length} new lead${fresh.length > 1 ? 's' : ''} from the sheet` : `Synced. ${leads.length} leads, all up to date.`);
   } catch (e) {
     syncing = false;
-    const m = e.message === 'key' ? 'Key is wrong. Check Settings.' : e.message === 'blocked' ? (location.protocol === 'file:' || location.protocol === 'content:' || /(^|\.)thenaturalangle\.com$/.test(location.hostname) ? 'Could not reach the sheet. Check the URL in Settings.' : 'Sync works in the downloaded app, not on this page.') : e.message === 'timeout' ? 'Sheet did not answer. Try again.' : 'Sync failed: ' + e.message;
-    drawSync(m, true); if (!quiet) flash(m);
-  }
+    const msg = (e && e.message) || String(e);
+    const m = msg === 'key' ? 'Key is wrong. Check Settings.' : msg === 'blocked' ? (location.protocol === 'file:' || location.protocol === 'content:' || /(^|\.)thenaturalangle\.com$/.test(location.hostname) ? 'Could not reach the sheet. Check your internet and try again.' : 'Sync works in the downloaded app, not on this page.') : msg === 'timeout' ? 'Sheet did not answer in time. Tap Sync again.' : 'Sync failed: ' + msg;
+    say(m, true);
+  } finally { syncing = false; }
 }
 $('syncbtn').onclick = () => sync(false);
 $('c-sync').onclick = () => sync(false);
@@ -916,7 +941,7 @@ $('c-save').onclick = async () => {
   if (!/^[A-Za-z0-9]{10,40}$/.test(k)) { flash('Key looks wrong. Copy it again from the sheet menu.'); return; }
   if (u !== C.url) { C.snap = {}; C.last = 0; }
   C.url = u; C.key = k; saveC();
-  try { const r = await jsonp({ action: 'ping' }); if (!r.ok) throw new Error(r.error === 'key' ? 'key' : 'x'); flash(`Connected to "${r.sheet}", ${r.leads} leads`); sync(true); }
+  try { const r = await jsonp({ action: 'ping' }); if (!r.ok) throw new Error(r.error === 'key' ? 'key' : 'x'); flash(`Connected to "${r.sheet}", ${r.leads} leads. Syncing…`); setTimeout(() => sync(false), 1200); }
   catch (e) { drawSync(e.message === 'key' ? 'Key is wrong. Check Settings.' : 'Could not reach the sheet. Check the URL.', true); flash(e.message === 'key' ? 'Key is wrong' : 'Could not reach the sheet'); }
 };
 $('c-off').onclick = () => { C = { url: '', key: '', last: 0, snap: {}, note: '' }; saveC(); $('c-url').value = ''; $('c-key').value = ''; drawSync(); flash('Disconnected. Your leads stay on this phone.'); };
