@@ -508,6 +508,17 @@ section{padding:clamp(64px,8vw,120px) 0}
 .hero .slides img{transition:none;z-index:0}
 .hero .slides img.prev{opacity:1;z-index:1}
 .hero .slides img.on{z-index:2;transition:opacity .9s ease,transform 8s linear}
+/* v5: one grid for header and hero on every laptop/desktop width */
+@media(min-width:1700px){:root{--wrap:1520px}.nav a{font-size:18px}.hd .btn{font-size:17px}.brand b{font-size:30px}}
+@media(min-width:2300px){:root{--wrap:1760px}.nav a{font-size:19px}}
+@media(min-width:941px){
+  .hero{--p:clamp(20px,4vw,56px);--g:max(0px,calc((100vw - var(--wrap))/2));
+    grid-template-columns:calc(var(--g) + var(--p) + (min(100vw,var(--wrap)) - 2*var(--p))*.44) minmax(0,1fr)}
+  .hero .in{padding:48px clamp(28px,2.6vw,56px) 64px calc(var(--g) + var(--p))}
+  .hero h1{font-size:clamp(44px,4vw,64px);max-width:none}
+  .hero .lead{max-width:36ch;font-size:clamp(17px,1.15vw,20px)}
+}
+@media(min-width:1700px){.hero h1{font-size:clamp(64px,3.6vw,84px)}}
 </style>
 </head>
 <body class="no-js">
