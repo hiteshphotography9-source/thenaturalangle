@@ -327,6 +327,28 @@ footer a{color:#D8D1C2}
 @keyframes rise{to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hero .rise{opacity:1;transform:none}.trust .row{animation:none}}
 .no-js .rv{opacity:1;transform:none}
+
+/* services */
+.svc .top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
+.svc h2{margin-top:22px;max-width:16ch}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(16px,1.8vw,26px)}
+.card{grid-column:span 2;background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card.wide{grid-column:span 3}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(28,27,24,.45)}
+.card .ph{aspect-ratio:16/10;overflow:hidden;background:#e8e2d6}
+.card.wide .ph{aspect-ratio:16/8}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover .ph img{transform:scale(1.05)}
+.card .bd{padding:28px 28px 30px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card h3{font-size:clamp(28px,2.4vw,34px)}
+.card p{color:var(--soft);flex:1}
+.pr{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
+.pr small{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.pr b{font:400 clamp(30px,2.6vw,38px)/1 var(--disp);color:var(--gold)}
+.pr b.sm{font-size:clamp(22px,1.9vw,27px);font-style:italic}
+.svc-cta{display:flex;gap:26px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:54px}
+@media(max-width:980px){.cards{grid-template-columns:1fr 1fr}.card,.card.wide{grid-column:span 1}.card.wide .ph{aspect-ratio:16/10}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.card .bd{padding:22px 22px 24px}}
 </style>
 </head>
 <body class="no-js">
@@ -335,11 +357,11 @@ footer a{color:#D8D1C2}
 
 <header class="hd" id="hd">
   <div class="wrap">
-    <a class="brand" href="#top"><b>Hitesh Chawla</b><small>Hotel &amp; Interior Photography</small></a>
+    <a class="brand" href="#top"><b>Hitesh Chawla</b><small>Interior &amp; Hospitality Photography</small></a>
     <ul class="nav">
+      <li><a href="#services">Services</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#compare">Before &amp; after</a></li>
-      <li><a href="#process">Process</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
@@ -352,6 +374,7 @@ footer a{color:#D8D1C2}
 <div class="drawer" id="drawer" aria-hidden="true">
   <button class="x" id="menu-x">Close</button>
   <ul>
+    <li><a href="#services">Services</a></li>
     <li><a href="#work">Work</a></li>
     <li><a href="#compare">Before &amp; after</a></li>
     <li><a href="#process">Process</a></li>
@@ -374,9 +397,9 @@ footer a{color:#D8D1C2}
       <img data-src="img/suite-0551.webp" alt="Hotel suite with leather headboard and warm cove lighting" data-c="Suite, cove-lit wall">
     </div>
     <div class="wrap in">
-      <span class="eyebrow rise r1">Delhi NCR &middot; Across India &middot; Since 2016</span>
-      <h1 class="rise r2">Your rooms are beautiful. <em>Your photos should prove it.</em></h1>
-      <p class="lead rise r3">Guests choose a hotel from one small photo on MakeMyTrip, Booking.com and Google. I make sure that photo is yours.</p>
+      <span class="eyebrow rise r1">Hotels &middot; Resorts &middot; Airbnb &middot; Restaurants &middot; Offices</span>
+      <h1 class="rise r2">Your spaces are beautiful. <em>Your photos should prove it.</em></h1>
+      <p class="lead rise r3">Guests and clients decide from one small photo on MakeMyTrip, Airbnb, Google and Instagram. Since 2016, I have made sure that photo is yours.</p>
       <div class="ctas rise r4">
         <a class="btn btn-gold btn-lg" href="/interiors-quote.html">Get an instant quote</a>
         <a class="btn btn-line btn-lg wa-audit" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Free photo audit</a>
@@ -439,6 +462,29 @@ footer a{color:#D8D1C2}
     </div>
   </section>
 
+  <section class="svc" id="services">
+    <div class="wrap">
+      <div class="top rv">
+        <div>
+          <span class="eyebrow">Services</span>
+          <h2>One photographer for <em>every space you sell.</em></h2>
+        </div>
+        <p class="lead" style="max-width:38ch">Starting rates for Delhi NCR. Your final quote depends on your room types and location.</p>
+      </div>
+      <div class="cards">
+        <article class="card rv"><div class="ph"><img src="img/room-4609.webp" alt="" loading="lazy" decoding="async"></div><div class="bd"><h3>Hotels</h3><p>Rooms and suites, with lobby, reception and exterior at no extra cost. Up to 5 room categories.</p><div class="pr"><small>Starting at</small><b>&#8377;4,799</b></div></div></article>
+        <article class="card rv d1"><div class="ph"><img src="img/residence-living.webp" alt="" loading="lazy" decoding="async"></div><div class="bd"><h3>Airbnb &amp; homestays</h3><p>Listing Makeover: photos, the right photo order, title and description, and 1 reel, delivered in 72 hours.</p><div class="pr"><small>Starting at</small><b>&#8377;4,799</b></div></div></article>
+        <article class="card rv d2"><div class="ph"><img src="img/resort-dusk-4789.webp" alt="" loading="lazy" decoding="async"></div><div class="bd"><h3>Resorts</h3><p>Rooms, pools, dining and twilight exteriors across the whole property, with 1 promo video included.</p><div class="pr"><small>Starting at</small><b>&#8377;9,500</b></div></div></article>
+        <article class="card wide rv"><div class="ph"><img src="social/poster-3.jpg" alt="" loading="lazy" decoding="async"></div><div class="bd"><h3>Promo videos</h3><p>Short vertical videos for Instagram, Reels and ads. Add them to any photo package.</p><div class="pr"><small>Starting at</small><b>&#8377;1,200</b></div></div></article>
+        <article class="card wide rv d1"><div class="ph"><img src="img/restaurant.webp" alt="" loading="lazy" decoding="async"></div><div class="bd"><h3>Restaurants, offices &amp; homes</h3><p>Restaurants, corporate offices and residential design projects, including work for Rajan Wadhwa Associates.</p><div class="pr"><small>Pricing</small><b class="sm">Quote on request</b></div></div></article>
+      </div>
+      <div class="svc-cta rv">
+        <a class="btn btn-gold btn-lg" href="/interiors-quote.html">Get your final quote</a>
+        <a class="tlink wa-audit" href="#" target="_blank" rel="noopener">Or ask for a free photo audit</a>
+      </div>
+    </div>
+  </section>
+
   <section class="band" aria-label="Resorts">
     <img id="band-img" src="img/joystreet-villas.webp" alt="Joystreet resort villas and courtyard lit at dusk" loading="lazy" decoding="async">
     <div class="wrap in rv">
@@ -478,24 +524,6 @@ footer a{color:#D8D1C2}
     </div>
   </section>
 
-  <section class="inv" aria-label="Instant quote">
-    <div class="g">
-      <div class="pic"><img src="img/goldsouk-suite.webp" alt="Gold Souk suite with lounge seating" loading="lazy" decoding="async"></div>
-      <div class="txt rv">
-        <span class="eyebrow">Instant quote</span>
-        <h2>Plan your photography <em>in under a minute.</em></h2>
-        <ul>
-          <li>Choose hotel, Airbnb or resort</li>
-          <li>Add your room types and areas</li>
-          <li>Your quote is ready on screen, send it to me on WhatsApp</li>
-        </ul>
-        <div class="act">
-          <a class="btn btn-gold btn-lg" href="/interiors-quote.html">Get an instant quote</a>
-          <a class="tlink wa-audit" href="#" target="_blank" rel="noopener">Or ask for a free photo audit</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="dk reels" id="videos">
     <div class="wrap">
