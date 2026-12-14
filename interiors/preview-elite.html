@@ -532,6 +532,8 @@ section{padding:clamp(64px,8vw,120px) 0}
 .about .stats b{display:block;font:400 clamp(32px,3vw,44px)/1 var(--disp);color:var(--green);margin-bottom:8px}
 .about .stats span{display:block;font-size:15px;line-height:1.45;color:var(--soft)}
 @media(max-width:700px){.about .stats{gap:18px 20px;margin:22px 0 20px;padding-top:20px}.about .stats b{font-size:30px}.about .stats span{font-size:14px}}
+.about .stats{grid-template-columns:repeat(3,1fr)}
+@media(max-width:700px){.about .stats{gap:14px;}.about .stats b{font-size:26px}.about .stats span{font-size:13px}}
 </style>
 </head>
 <body class="no-js">
@@ -669,7 +671,6 @@ section{padding:clamp(64px,8vw,120px) 0}
         <blockquote>&ldquo;My job is simple: make your space look as good in a photo as it does when you stand in it.&rdquo;</blockquote>
         <p>You deal with me directly, from the first WhatsApp to the final photo. No agency, no middlemen.</p>
         <div class="stats">
-          <div><b>36</b><span>Hotels and brands photographed for, Delhi NCR to Maharashtra</span></div>
           <div><b>2016</b><span>Photographing hotels and interiors since</span></div>
           <div><b>2-3 hrs</b><span>For your fixed quote on WhatsApp</span></div>
           <div><b>3 days</b><span>To final, hand-edited photos</span></div>
