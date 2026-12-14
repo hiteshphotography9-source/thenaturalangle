@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F6F2EA">
 <title>Your Shoot Price | Hotel, Resort &amp; Airbnb Photography | The Natural Angle</title>
-<meta name="claude:search" content="A client-facing price page for a hotel, resort and Airbnb interior photographer: visitors pick property type, location, room categories, extra areas and promo videos, see an estimated price, and send the details on WhatsApp. Ivory, deep green and muted gold, editorial serif headings, one interior photo at the top, mobile first, no data stored.">
+<meta name="claude:search" content="A client-facing price page for a hotel, resort and Airbnb interior photographer: visitors pick property type, location, room categories, extra areas and promo videos, see an estimated price, and send the details on WhatsApp, which also saves the enquiry to the owner's lead sheet. Ivory, deep green and muted gold, editorial serif headings, one interior photo at the top, mobile first.">
 <meta name="description" content="Hotel, resort and Airbnb photography by Hitesh Chawla, interiors since 2016. Pick your property details, see your shoot price in 30 seconds, and send it on WhatsApp.">
 <link rel="canonical" href="https://thenaturalangle.com/interiors-quote.html">
 <meta property="og:type" content="website">
@@ -144,6 +144,10 @@ footer a{color:var(--green);font-weight:600}
 <label for="prop">Property name and area</label>
 <input id="prop" enterkeyhint="next" placeholder="e.g. Hotel Sunrise, Mahipalpur">
 <p class="err" id="prop-err"></p>
+<label for="phone">Your WhatsApp number <small style="font-weight:400;color:var(--mute)">(optional, so I can confirm your date)</small></label>
+<input id="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="e.g. 98765 43210">
+<p class="err" id="phone-err"></p>
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
 <label for="budget">Your budget in Rs <small style="font-weight:400;color:var(--mute)">(optional)</small></label>
 <input id="budget" type="number" inputmode="numeric" min="0" enterkeyhint="done" placeholder="e.g. 5000">
 </section>
@@ -164,7 +168,7 @@ footer a{color:var(--green);font-weight:600}
 </main>
 
 <footer class="wrap">
-<p>Your details go only into your WhatsApp message. Nothing is saved on this page.</p>
+<p>Your details are saved only so I can follow up on your quote. They are never shared.</p>
 <p><a href="interiors/">See more interior work</a> · The Natural Angle, New Delhi</p>
 </footer>
 
@@ -179,6 +183,7 @@ footer a{color:var(--green);font-weight:600}
 {
 /* ===================== EDIT RATES AND CITIES HERE ===================== */
 const WA_NUMBER = '919899114998';
+const SHEET_HOOK = 'https://script.google.com/macros/s/AKfycbwQgdogvA3G8stDvM9xpOu9P6YMdBvbB5XU5tkE_bX-ZigYdosRbsN6O4VPTLHvnEFOiQ/exec';   // Google Apps Script web app URL (ends in /exec). Empty = leads go only to WhatsApp
 const RATES = {
   hotelTiers: [[5, 4799], [10, 6499]],  // up to N room categories: price. More than the last tier = custom quote
   airbnb: 4799,                         // Listing Makeover, per property
@@ -280,6 +285,10 @@ function check(){
     $(id + '-err').textContent = ok ? '' : (id === 'name' ? 'Please add your name.' : 'Please add your property name and area.');
     if (!ok && !first) first = $(id);
   }
+  const ph = $('phone').value.replace(/\D/g, ''), phOk = !ph || (ph.length >= 10 && ph.length <= 13);
+  $('phone').setAttribute('aria-invalid', String(!phOk));
+  $('phone-err').textContent = phOk ? '' : 'Please check the number, or leave it empty.';
+  if (!phOk && !first) first = $('phone');
   if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => first.focus({ preventScroll: true }), 300); return false; }
   return true;
 }
@@ -296,11 +305,28 @@ $('unitm').onclick = () => { st.units = Math.max(1, st.units - 1); render(); };
 $('unitp').onclick = () => { st.units = Math.min(10, st.units + 1); render(); };
 for (const id of ['name', 'prop', 'budget']) $(id).addEventListener('input', () => { if (id !== 'budget' && $(id + '-err').textContent) check(); render(); });
 $('name').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('prop').focus(); } });
-$('prop').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('budget').focus(); } });
+$('prop').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('phone').focus(); } });
+$('phone').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('budget').focus(); } });
+$('phone').addEventListener('input', () => { if ($('phone-err').textContent) check(); });
 for (const id of ['wa', 'wa2']) $(id).addEventListener('click', e => {
   if (!check()) { e.preventDefault(); return; }
+  sendLead();
   try { if (window.fbq) fbq('track', 'Lead', { content_name: 'quote_page', value: calc().total || 0, currency: 'INR' }); if (window.gtag) gtag('event', 'generate_lead', { method: 'whatsapp', type: 'quote_page' }); } catch (err) {}
 });
+function TEST_HOOK(){ return ''; }
+function TEST_SENT(){}
+function hookUrl(){ return SHEET_HOOK || TEST_HOOK(); }
+function sendLead(){
+  const url = hookUrl(); if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) return;
+  let qid = ''; try { qid = localStorage.getItem('tna-qid') || ''; if (!qid) { qid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem('tna-qid', qid); } } catch (err) { qid = Date.now().toString(36); }
+  const r = calc(), c = city();
+  const body = JSON.stringify({ kind: 'quote', qid, hp: $('website').value, name: $('name').value.trim(), prop: $('prop').value.trim(), phone: $('phone').value.trim(),
+    type: st.type, city: c.name, cat: st.cat, units: st.units, areas: st.areas, vid: st.vid, total: r.total || 0, custom: !!r.custom, budget: parseFloat($('budget').value) || 0 });
+  let ok = false;
+  try { ok = navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=utf-8' })); } catch (err) {}
+  if (!ok) try { fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); ok = true; } catch (err) {}
+  TEST_SENT(ok);
+}
 render();
 
 /* tracking, same IDs as the interiors pages, loaded after first touch so the page opens fast */
