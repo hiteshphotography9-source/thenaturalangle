@@ -75,6 +75,9 @@ pre{white-space:pre-wrap;font:15px/1.5 var(--body);background:var(--in);border:1
 .toast:empty{display:none}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .stat b{display:block;font-size:28px;color:var(--hi);line-height:1.15}
+.stat button{all:unset;display:block;cursor:pointer;width:100%}.stat button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button.stat{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+.stat .go{color:var(--gold)!important}.stat .sub{margin-top:2px;color:var(--gold);font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .lead{border:1px solid var(--line);border-radius:4px;background:var(--tint);padding:12px 14px;display:grid;gap:8px}
 .lead .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;cursor:pointer}
 .lead .top b{font-size:17px;display:block;font-weight:600}
@@ -440,6 +443,11 @@ function leadCard(l, opts = {}){
   ${opts.actions ? `<div class="btnrow"><a class="gold sm" ${wa ? `href="${esc(wa)}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>WhatsApp</a><a class="ghost sm" ${tel ? `href="tel:${esc(tel)}"` : 'aria-disabled="true"'}>Call</a><button type="button" class="ghost sm" data-fdone="${esc(l.id)}">Done, next in 3 days</button></div>${!tel ? '<small>No number yet. Open the lead to add it.</small>' : ''}` : ''}</div>`;
 }
 function monthOf(s){ return (s || '').slice(0, 7); }
+const SPECIAL = {
+  '@qm': ['Quoted this month', l => num(l.amount) && monthOf(l.quotedOn || l.dateIn) === today().slice(0, 7)],
+  '@am': ['Advance this month', l => num(l.advance) && monthOf(l.advanceOn || l.dateIn) === today().slice(0, 7)]
+};
+const inFilter = (l, f) => f === 'All' ? true : f === 'Open' ? !CLOSED.includes(l.status) : SPECIAL[f] ? SPECIAL[f][1](l) : l.status === f;
 function renderHome(){
   const due = leads.filter(isDue).sort((a, b) => a.nextFU.localeCompare(b.nextFU));
   $('today').innerHTML = due.length ? due.map(l => leadCard(l, { actions: true })).join('') : `<p class="empty">No follow-ups due today.</p>`;
@@ -448,17 +456,21 @@ function renderHome(){
   const a = leads.filter(l => num(l.advance) && monthOf(l.advanceOn || l.dateIn) === m);
   const open = leads.filter(l => !CLOSED.includes(l.status));
   const stats = [
-    ['Quoted', rs(q.reduce((s, l) => s + num(l.amount), 0)), `${q.length} quote`],
-    ['Advance received', rs(a.reduce((s, l) => s + num(l.advance), 0)), `${a.length} client`],
-    ['Open leads', String(open.length), `${leads.filter(l => l.status === 'Quoted').length} waiting on reply`]
+    ['Quoted', rs(q.reduce((s, l) => s + num(l.amount), 0)), `${q.length} quote${q.length === 1 ? '' : 's'}`, '@qm'],
+    ['Advance received', rs(a.reduce((s, l) => s + num(l.advance), 0)), `${a.length} client${a.length === 1 ? '' : 's'}`, '@am'],
+    ['Open leads', String(open.length), '', 'Open']
   ];
-  $('stats').innerHTML = stats.map(([k, v, s]) => `<div class="stat"><span>${k}</span><b>${esc(v)}</b><span>${esc(s)}</span></div>`).join('');
+  const wait = leads.filter(l => l.status === 'Quoted').length;
+  $('stats').innerHTML = stats.map(([k, v, s, f]) => f === 'Open'
+    ? `<div class="stat"><button type="button" data-pf="Open" aria-label="Open leads: ${esc(v)}. Open list"><span>${k} ›</span><b>${esc(v)}</b></button><button type="button" class="sub" data-pf="Quoted">${wait} waiting on reply ›</button></div>`
+    : `<button type="button" class="stat" data-pf="${f}"><span>${k} ›</span><b>${esc(v)}</b><span>${esc(s)}</span></button>`).join('');
   $('pipe').innerHTML = STATUSES.map(s => [s, leads.filter(l => l.status === s).length]).filter(x => x[1]).map(([s, n]) => `<button type="button" class="chip" data-pf="${esc(s)}">${esc(s)} · ${n}</button>`).join('') || '<p class="empty">No leads yet.</p>';
   const sh = leads.filter(l => l.shootDate && l.shootDate >= today() && l.status !== 'Lost').sort((a, b) => a.shootDate.localeCompare(b.shootDate));
   $('shoots').innerHTML = sh.length ? sh.map(l => leadCard(l)).join('') : `<p class="empty">No shoots booked yet.</p>`;
 }
 $('h-new').onclick = () => { newQuote(); show('quote'); };
-$('pipe').onclick = e => { const b = e.target.closest('[data-pf]'); if (b) { filter = b.dataset.pf; show('leads'); } };
+const openFilter = e => { const b = e.target.closest('[data-pf]'); if (b) { filter = b.dataset.pf; $('search').value = ''; show('leads'); scrollTo(0, 0); } };
+$('pipe').onclick = openFilter; $('stats').onclick = openFilter;
 document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]'); if (o) { openLead(o.dataset.open); return; }
   const f = e.target.closest('[data-fdone]');
@@ -468,10 +480,10 @@ document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === 
 
 /* ---------- leads ---------- */
 function renderLeads(){
-  const fs = ['Open','All', ...STATUSES.filter(x => x === filter || leads.some(l => l.status === x))];
-  $('filters').innerHTML = fs.map(s => { const n = s === 'All' ? leads.length : s === 'Open' ? leads.filter(l => !CLOSED.includes(l.status)).length : leads.filter(l => l.status === s).length; return `<button type="button" class="chip" data-f="${esc(s)}" aria-pressed="${s === filter}">${esc(s)} · ${n}</button>`; }).join('');
+  const fs = [...(SPECIAL[filter] ? [filter] : []), 'Open','All', ...STATUSES.filter(x => x === filter || leads.some(l => l.status === x))];
+  $('filters').innerHTML = fs.map(s => { const n = leads.filter(l => inFilter(l, s)).length; return `<button type="button" class="chip" data-f="${esc(s)}" aria-pressed="${s === filter}">${esc(SPECIAL[s] ? SPECIAL[s][0] : s)} · ${n}</button>`; }).join('');
   const q = $('search').value.trim().toLowerCase();
-  let list = leads.filter(l => filter === 'All' ? true : filter === 'Open' ? !CLOSED.includes(l.status) : l.status === filter);
+  let list = leads.filter(l => inFilter(l, filter));
   if (q) list = list.filter(l => [l.name, l.business, l.area, l.phone, l.notes].join(' ').toLowerCase().includes(q));
   list.sort((a, b) => (isDue(b) - isDue(a)) || ((a.nextFU || '9') .localeCompare(b.nextFU || '9')) || (b.dateIn || '').localeCompare(a.dateIn || ''));
   $('leadlist').innerHTML = list.length ? list.map(l => leadCard(l)).join('') : `<p class="empty">No leads here.</p>`;
