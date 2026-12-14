@@ -504,6 +504,10 @@ section{padding:clamp(64px,8vw,120px) 0}
 .hero .slides img{transition:opacity .9s ease,transform 8s linear}
 .hero .meta b{transition:opacity .4s ease}
 .hero .meta b.fade{opacity:0}
+/* clean crossfade: new photo fades in over the old one, never a see-through mix */
+.hero .slides img{transition:none;z-index:0}
+.hero .slides img.prev{opacity:1;z-index:1}
+.hero .slides img.on{z-index:2;transition:opacity .9s ease,transform 8s linear}
 </style>
 </head>
 <body class="no-js">
@@ -839,8 +843,10 @@ dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setDr(false))
 // hero slideshow
 const sl=[...document.querySelectorAll('#slides img')],bars=[...document.querySelectorAll('#bars i')],cap=document.getElementById('cap');let si=0;
 setTimeout(()=>sl.forEach(i=>{if(i.dataset.src){i.src=i.dataset.src;i.removeAttribute('data-src')}}),1500);
-function go(i){sl[si].classList.remove('on');bars[si].classList.remove('on');si=(i+sl.length)%sl.length;sl[si].classList.add('on');void bars[si].offsetWidth;bars[si].classList.add('on');cap.classList.add('fade');const t=sl[si].dataset.c;setTimeout(()=>{cap.textContent=t;cap.classList.remove('fade')},450)}
-if(!reduce)setInterval(()=>go(si+1),6500);
+function go(i){sl.forEach(x=>x.classList.remove('prev'));sl[si].classList.add('prev');sl[si].classList.remove('on');bars[si].classList.remove('on');si=(i+sl.length)%sl.length;sl[si].classList.add('on');void bars[si].offsetWidth;bars[si].classList.add('on');cap.classList.add('fade');const t=sl[si].dataset.c;setTimeout(()=>{cap.textContent=t;cap.classList.remove('fade')},450)}
+const qs=new URLSearchParams(location.search).get('s');
+if(qs!==null){sl.forEach(i=>{if(i.dataset.src){i.src=i.dataset.src;i.removeAttribute('data-src')}});go(+qs);sl.forEach(x=>x.classList.remove('prev'))}
+else if(!reduce)setInterval(()=>go(si+1),6500);
 // gallery
 document.querySelectorAll('.chip').forEach(c=>{const f=c.dataset.f;const n=f==='all'?PHOTOS.length:PHOTOS.filter(p=>p[1]===f).length;});
 const grid=document.getElementById('grid'),more=document.getElementById('more'),moreBtn=document.getElementById('more-btn');
