@@ -158,6 +158,8 @@ footer{font-size:16px}
 .work figcaption{font-size:15px}
 .err{font-size:16px}
 }
+.lbl.big{font-size:21px;font-weight:700;color:var(--ink);margin:22px 0 10px;letter-spacing:.005em}
+@media(min-width:900px){.lbl.big{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -182,19 +184,24 @@ footer{font-size:16px}
 <div class="form">
 <section aria-labelledby="s1">
 <h2 id="s1">Your property</h2>
-<span class="lbl" id="l-type">Property type</span>
+<span class="lbl big" id="l-type">Select Property type</span>
 <div class="opts" id="type" role="group" aria-labelledby="l-type"></div>
-<span class="lbl" id="l-city">Location</span>
+<span class="lbl big" id="l-city">Choose Location</span>
 <div class="opts two" id="city" role="group" aria-labelledby="l-city"></div>
 
 <div id="hotelbox">
-<span class="lbl" id="l-cat">Room categories</span>
+<span class="lbl big" id="l-cat">How Many Room categories</span>
 <div class="step"><button type="button" id="catm" aria-label="Fewer room categories">−</button><output id="cat" aria-labelledby="l-cat" aria-live="polite">4</output><button type="button" id="catp" aria-label="More room categories">+</button></div>
 <p class="hint">Count each room type once: single, double, twin, suite.</p>
 <ul class="rates" id="tierhint" aria-label="Hotel rates"></ul>
 <p class="incl"><strong>Lobby, reception and exterior</strong> are included at no extra cost.</p>
 </div>
 <div id="airbnbbox" hidden>
+<span class="lbl" id="l-kind">Unit type</span>
+<div class="opts two" id="kind" role="group" aria-labelledby="l-kind"></div>
+<span class="lbl" id="l-size">Size</span>
+<div class="step"><button type="button" id="sizem" aria-label="Smaller">−</button><output id="size" aria-labelledby="l-size" aria-live="polite">1</output><button type="button" id="sizep" aria-label="Bigger">+</button></div>
+<ul class="rates" id="unithint" aria-label="Airbnb and homestay rates"></ul>
 <span class="lbl" id="l-units">Number of properties</span>
 <div class="step"><button type="button" id="unitm" aria-label="Fewer properties">−</button><output id="units" aria-labelledby="l-units" aria-live="polite">1</output><button type="button" id="unitp" aria-label="More properties">+</button></div>
 <p class="incl"><strong>Listing Makeover:</strong> photos, the right photo order for your listing, title and description, 1 reel, delivered in <strong>72 hours</strong>.</p>
@@ -268,7 +275,8 @@ const WA_NUMBER = '919899114998';
 const SHEET_HOOK = 'https://script.google.com/macros/s/AKfycbwQgdogvA3G8stDvM9xpOu9P6YMdBvbB5XU5tkE_bX-ZigYdosRbsN6O4VPTLHvnEFOiQ/exec';   // Google Apps Script web app URL (ends in /exec). Empty = leads go only to WhatsApp
 const RATES = {
   hotelTiers: [[5, 4799], [10, 6499]],  // up to N room categories: price. More than the last tier = custom quote
-  airbnb: 4799,                         // Listing Makeover, per property
+  rk: [[1, 4000], [3, 5000]],           // Airbnb / homestay RK: up to N RK: price (per property)
+  bhk: [[5, 4799], [10, 6499]],         // Airbnb / homestay BHK: priced like hotel categories. More than last = custom quote
   area: 0,                              // extra areas: free for now
   videos: [1200, 2000, 2800],           // 1, 2, 3 promo videos (hotel, Airbnb)
   resortVideosIncluded: 1               // resorts get 1 promo video free
@@ -285,7 +293,10 @@ const AREAS = ['Spa', 'Pool', 'Restaurant', 'Banquet hall', 'Rooftop', 'Gym', 'B
 const $ = id => document.getElementById(id);
 const rs = n => 'Rs ' + Math.round(n).toLocaleString('en-IN');
 const TYPES = [['hotel', 'Hotel'], ['airbnb', 'Airbnb', 'or homestay'], ['resort', 'Resort']];
-const st = { type: 'hotel', city: CITIES[0].id, cat: 4, units: 1, areas: [], vid: 0 };
+const st = { type: 'hotel', city: CITIES[0].id, cat: 4, kind: 'bhk', size: 1, units: 1, areas: [], vid: 0 };
+const KINDS = [['rk', 'RK', '1 to 3 RK'], ['bhk', 'BHK', '1 BHK and up']];
+const unitName = () => `${st.size} ${st.kind.toUpperCase()}`;
+const maxSize = () => st.kind === 'rk' ? RATES.rk[RATES.rk.length - 1][0] : 40;
 const city = () => CITIES.find(c => c.id === st.city) || CITIES[0];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -299,7 +310,9 @@ function calc(){
     r.lines.push([c.travel ? 'Resort photography, travel included' : 'Resort photography', c.resort]);
     r.lines.push([`${RATES.resortVideosIncluded} promo video (worth ${rs(RATES.videos[0])})`, 0]);
   } else {
-    r.lines.push([`Listing Makeover${st.units > 1 ? `, ${st.units} properties` : ''}`, RATES.airbnb * st.units]);
+    const tier = RATES[st.kind].find(t => st.size <= t[0]);
+    if (!tier) { r.custom = true; return r; }
+    r.lines.push([`Listing Makeover, ${unitName()}${st.units > 1 ? ` x ${st.units} properties` : ''}`, tier[1] * st.units]);
   }
   if (st.areas.length) r.lines.push([`${st.areas.length} extra area${st.areas.length > 1 ? 's' : ''}`, st.areas.length * RATES.area]);
   if (st.type === 'resort') {
@@ -311,15 +324,21 @@ function calc(){
   return r;
 }
 
+function customWhy(){ return st.type === 'airbnb' ? `more than ${RATES.bhk[RATES.bhk.length - 1][0]} BHK` : `more than ${RATES.hotelTiers[RATES.hotelTiers.length - 1][0]} room categories`; }
+function tierList(tiers, word, cur){
+  let lo = 1;
+  const rows = tiers.map(t => { const label = lo === t[0] ? `${t[0]} ${word}` : (lo === 1 ? `Up to ${t[0]} ${word}` : `${lo} to ${t[0]} ${word}`); const row = `<li${cur >= lo && cur <= t[0] ? ' class="on"' : ''}><span>${label}</span><b>${rs(t[1])}</b></li>`; lo = t[0] + 1; return row; });
+  return rows.join('');
+}
 function message(r){
   const name = $('name').value.trim(), prop = $('prop').value.trim(), budget = parseFloat($('budget').value);
   const t = TYPES.find(x => x[0] === st.type)[1] + (st.type === 'airbnb' ? ' / homestay' : '');
   const L = ['Hi, I would like a photography quote.', '', `Name: ${name}`, `Property: ${prop}`, `Type: ${t}, ${city().name}`];
   if (st.type === 'hotel') L.push(`Room categories: ${st.cat}`);
-  if (st.type === 'airbnb') L.push(`Properties: ${st.units}`);
+  if (st.type === 'airbnb') { L.push(`Unit: ${unitName()}`); L.push(`Properties: ${st.units}`); }
   L.push(`Extra areas (no charge): ${st.areas.length ? st.areas.join(', ') : 'none'}`);
   L.push(`Promo videos: ${st.type === 'resort' ? `${st.vid} (1 included)` : (st.vid || 'none')}`);
-  L.push(`Estimated price: ${r.custom ? 'custom quote (more than 10 room categories)' : rs(r.total)}`);
+  L.push(`Estimated price: ${r.custom ? `custom quote (${customWhy()})` : rs(r.total)}`);
   if (budget > 0) L.push(`My budget: ${rs(budget)}`);
   L.push('', '(Sent from the quote page)');
   return L.join('\n');
@@ -344,12 +363,18 @@ function render(){
   let lo = 1;
   const tierRows = RATES.hotelTiers.map(t => { const row = `<li${st.cat >= lo && st.cat <= t[0] ? ' class="on"' : ''}><span>${lo === 1 ? 'Up to ' : lo + ' to '}${t[0]} categories</span><b>${rs(t[1])}</b></li>`; lo = t[0] + 1; return row; });
   $('tierhint').innerHTML = tierRows.join('') + `<li${st.cat >= lo ? ' class="on"' : ''}><span>${lo} or more categories</span><b>Custom quote</b></li>`;
+  opts($('kind'), KINDS, st.kind);
+  if (st.size > maxSize()) st.size = maxSize();
+  $('l-size').textContent = st.kind === 'rk' ? 'Size (RK)' : 'Size (BHK)';
+  $('unithint').innerHTML = st.kind === 'rk' ? tierList(RATES.rk, 'RK', st.size)
+    : tierList(RATES.bhk, 'BHK', st.size) + `<li${st.size > RATES.bhk[RATES.bhk.length - 1][0] ? ' class="on"' : ''}><span>${RATES.bhk[RATES.bhk.length - 1][0] + 1} BHK or more</span><b>Custom quote</b></li>`;
+  $('size').textContent = st.size; $('sizem').disabled = st.size <= 1; $('sizep').disabled = st.size >= maxSize();
   $('cat').textContent = st.cat; $('units').textContent = st.units;
   $('catm').disabled = st.cat <= 1; $('unitm').disabled = st.units <= 1;
   $('areas').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(st.areas.includes(b.dataset.v))));
   const r = calc();
   if (r.custom) {
-    $('result').innerHTML = `<div class="total custom">Custom quote</div><p class="hint">For more than ${RATES.hotelTiers[RATES.hotelTiers.length - 1][0]} room categories, you get a custom price on WhatsApp.</p>`;
+    $('result').innerHTML = `<div class="total custom">Custom quote</div><p class="hint">For ${customWhy()}, you get a custom price on WhatsApp.</p>`;
     $('barv').textContent = 'Custom quote';
   } else {
     $('result').innerHTML = `<div class="total">${rs(r.total)}</div><ul class="rows">${r.lines.map(([a, b]) => `<li${b ? '' : ' class="free"'}><span>${esc(a)}</span><span>${b ? rs(b) : 'Included'}</span></li>`).join('')}</ul>`;
@@ -380,6 +405,9 @@ $('areas').innerHTML = AREAS.map(a => `<button type="button" class="chip" data-v
 const pick = (el, fn) => el.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fn(b.dataset.v); render(); } });
 pick($('type'), v => { if (st.type === 'resort' && v !== 'resort' && st.vid === 1) st.vid = 0; st.type = v; });
 pick($('city'), v => { st.city = v; });
+pick($('kind'), v => { st.kind = v; st.size = 1; });
+$('sizem').onclick = () => { st.size = Math.max(1, st.size - 1); render(); };
+$('sizep').onclick = () => { st.size = Math.min(maxSize(), st.size + 1); render(); };
 pick($('vid'), v => { st.vid = +v; });
 pick($('areas'), v => { st.areas = st.areas.includes(v) ? st.areas.filter(x => x !== v) : [...st.areas, v]; });
 $('catm').onclick = () => { st.cat = Math.max(1, st.cat - 1); render(); };
@@ -404,7 +432,7 @@ function sendLead(){
   let qid = ''; try { qid = localStorage.getItem('tna-qid') || ''; if (!qid) { qid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem('tna-qid', qid); } } catch (err) { qid = Date.now().toString(36); }
   const r = calc(), c = city();
   const body = JSON.stringify({ kind: 'quote', qid, hp: $('website').value, name: $('name').value.trim(), prop: $('prop').value.trim(), phone: $('phone').value.trim(),
-    type: st.type, city: c.name, cat: st.cat, units: st.units, areas: st.areas, vid: st.vid, total: r.total || 0, custom: !!r.custom, budget: parseFloat($('budget').value) || 0 });
+    type: st.type, city: c.name, cat: st.cat, units: st.units, unit: st.type === 'airbnb' ? unitName() : '', areas: st.areas, vid: st.vid, total: r.total || 0, custom: !!r.custom, budget: parseFloat($('budget').value) || 0 });
   let ok = false;
   try { ok = navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=utf-8' })); } catch (err) {}
   if (!ok) try { fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); ok = true; } catch (err) {}
