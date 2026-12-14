@@ -157,7 +157,7 @@ class Component extends DCLogic {
     const F = {
       wait: { sub: 'Run it before every sighting.', items: ['Engine off once you are in position', 'Gear sorted before you are in range', 'Stand ahead of the path, not behind it', 'Skip the spot where every vehicle parks', 'Arrive, then stop moving', 'No shuffling. No test frames.'] },
       watch: { sub: 'Read it before you raise the camera.', items: ['Two minutes watching, no camera', 'Ears, tail and gaze read', 'Pre-flight crouch? Track now', 'Listen for langur and deer alarm calls', 'Heard a call? Stop and wait it out', 'Bouncing or bunching means a threat', 'Scan for the predator the prey is watching'] },
-      shoot: { sub: 'Run it the moment the action starts.', items: ['Single-point AF, right on the eye', 'Back-button focus. No re-hunting.', 'One bright patch? Meter for it', 'Even light? Read the whole frame', 'Burst the instant the behaviour starts', 'Keep shooting after the hero frame'] }
+      shoot: { sub: 'Run it the moment the action starts.', items: ['Single-point AF, right on the eye', 'Back-button focus. No re-hunting.', 'One bright patch? Meter for it', 'Even light? Read the whole frame', 'Burst the instant the behaviour starts', 'Keep clicking after the hero frame'] }
     };
     const mode = this.state.mode, fdone = this.state.fdone;
     const tabs = [['wait', 'WAIT'], ['watch', 'WATCH'], ['shoot', 'CLICK']].map(([k, label]) => ({ label, cls: k === mode ? 'on' : '', pick: () => this.setState({ mode: k }) }));

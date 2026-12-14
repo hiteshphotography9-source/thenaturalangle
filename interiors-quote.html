@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F6F2EA">
-<title>Your Shoot Price | Hotel, Resort &amp; Airbnb Photography | The Natural Angle</title>
+<title>Your Photography Price | Hotel, Resort &amp; Airbnb Photography | The Natural Angle</title>
 <meta name="claude:search" content="A client-facing price page for a hotel, resort and Airbnb interior photographer: visitors pick property type, location, room categories, extra areas and promo videos, see an estimated price, and send the details on WhatsApp, which also saves the enquiry to the owner's lead sheet. Ivory, deep green and muted gold, editorial serif headings, one interior photo at the top, mobile first.">
-<meta name="description" content="Hotel, resort and Airbnb photography by Hitesh Chawla, interiors since 2016. Pick your property details, see your shoot price in 30 seconds, and send it on WhatsApp.">
+<meta name="description" content="Hotel, resort and Airbnb photography by Hitesh Chawla, interiors since 2016. Pick your property details, see your photography price in 30 seconds, and send it on WhatsApp.">
 <link rel="canonical" href="https://thenaturalangle.com/interiors-quote.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Your Shoot Price | The Natural Angle">
+<meta property="og:title" content="Your Photography Price | The Natural Angle">
 <meta property="og:description" content="Hotel, resort and Airbnb photography. See your price in 30 seconds and send it on WhatsApp.">
 <meta property="og:image" content="https://thenaturalangle.com/interiors/img/og.jpg">
 <meta property="og:url" content="https://thenaturalangle.com/interiors-quote.html">
@@ -167,10 +167,10 @@ footer{font-size:16px}
 <div class="hero" role="img" aria-label="Hotel suite with lounge and king bed, photographed by Hitesh Chawla"><p class="brand">THE NATURAL ANGLE</p></div>
 
 <header class="wrap">
-<h1>Your shoot price, in <em>30 seconds</em></h1>
+<h1>Your photography price, in <em>30 seconds</em></h1>
 <p class="lede"><strong>Hotel, resort and Airbnb photography</strong> by Hitesh Chawla. Pick your details, see the price, and send it on <strong>WhatsApp</strong>.</p>
 <ul class="trust">
-<li><span>Shooting hotel and home interiors <strong>since 2016</strong></span></li>
+<li><span>Photographing hotel and home interiors <strong>since 2016</strong></span></li>
 <li><span>Airbnb listing photos delivered in <strong>72 hours</strong></span></li>
 <li><span><strong>No payment</strong> on this page. Final price is confirmed on WhatsApp</span></li>
 </ul>
@@ -294,9 +294,9 @@ function calc(){
   if (st.type === 'hotel') {
     const tier = RATES.hotelTiers.find(t => st.cat <= t[0]);
     if (!tier) { r.custom = true; return r; }
-    r.lines.push([`Hotel shoot, ${st.cat} room ${st.cat === 1 ? 'category' : 'categories'}`, tier[1]]);
+    r.lines.push([`Hotel photography, ${st.cat} room ${st.cat === 1 ? 'category' : 'categories'}`, tier[1]]);
   } else if (st.type === 'resort') {
-    r.lines.push([c.travel ? 'Resort shoot, travel included' : 'Resort shoot', c.resort]);
+    r.lines.push([c.travel ? 'Resort photography, travel included' : 'Resort photography', c.resort]);
     r.lines.push([`${RATES.resortVideosIncluded} promo video (worth ${rs(RATES.videos[0])})`, 0]);
   } else {
     r.lines.push([`Listing Makeover${st.units > 1 ? `, ${st.units} properties` : ''}`, RATES.airbnb * st.units]);
@@ -314,7 +314,7 @@ function calc(){
 function message(r){
   const name = $('name').value.trim(), prop = $('prop').value.trim(), budget = parseFloat($('budget').value);
   const t = TYPES.find(x => x[0] === st.type)[1] + (st.type === 'airbnb' ? ' / homestay' : '');
-  const L = ['Hi, I would like a photo shoot quote.', '', `Name: ${name}`, `Property: ${prop}`, `Type: ${t}, ${city().name}`];
+  const L = ['Hi, I would like a photography quote.', '', `Name: ${name}`, `Property: ${prop}`, `Type: ${t}, ${city().name}`];
   if (st.type === 'hotel') L.push(`Room categories: ${st.cat}`);
   if (st.type === 'airbnb') L.push(`Properties: ${st.units}`);
   L.push(`Extra areas (no charge): ${st.areas.length ? st.areas.join(', ') : 'none'}`);
@@ -340,7 +340,7 @@ function render(){
   $('airbnbbox').hidden = st.type !== 'airbnb';
   $('resortbox').hidden = st.type !== 'resort';
   const c = city();
-  $('resortnote').textContent = `Full resort shoot, with 1 promo video included (worth ${rs(RATES.videos[0])}).` + (c.travel ? ' Travel is included.' : '');
+  $('resortnote').textContent = `Full resort photography, with 1 promo video included (worth ${rs(RATES.videos[0])}).` + (c.travel ? ' Travel is included.' : '');
   let lo = 1;
   const tierRows = RATES.hotelTiers.map(t => { const row = `<li${st.cat >= lo && st.cat <= t[0] ? ' class="on"' : ''}><span>${lo === 1 ? 'Up to ' : lo + ' to '}${t[0]} categories</span><b>${rs(t[1])}</b></li>`; lo = t[0] + 1; return row; });
   $('tierhint').innerHTML = tierRows.join('') + `<li${st.cat >= lo ? ' class="on"' : ''}><span>${lo} or more categories</span><b>Custom quote</b></li>`;
