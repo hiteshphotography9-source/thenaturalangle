@@ -70,8 +70,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .wa:active{background:var(--green2)}
 .wa svg{width:22px;height:22px;flex:none}
 #price .wa{margin-top:16px}
-.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 14px}
-.work img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;background:#E8E1D4}
+.rates{list-style:none;margin:12px 0 0;padding:0;border:1px solid var(--line);border-radius:4px;background:#fff}
+.rates li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:16px;font-weight:600;color:var(--ink)}
+.rates li:last-child{border-bottom:0}
+.rates li b{font:600 19px var(--body);color:var(--green);white-space:nowrap}
+.rates li.on{background:#EEF3EF;box-shadow:inset 3px 0 0 var(--green)}
+.workh{font:500 22px/1.2 var(--disp);margin:6px 0 10px}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 14px}
+.work figure{margin:0;position:relative}
+.work figure:first-child{grid-column:1/-1}
+.work img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px;background:#E8E1D4}
+.work figcaption{position:absolute;left:8px;bottom:8px;background:rgba(28,27,24,.72);color:#FFFDF8;font-size:13px;font-weight:600;padding:3px 8px;border-radius:2px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,253,248,.97);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(28,27,24,.08);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .bar .in{max-width:620px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .bar span{display:block;font-size:13px;color:var(--mute)}
@@ -108,7 +117,7 @@ footer a{color:var(--green);font-weight:600}
 <span class="lbl" id="l-cat">Room categories</span>
 <div class="step"><button type="button" id="catm" aria-label="Fewer room categories">−</button><output id="cat" aria-labelledby="l-cat" aria-live="polite">4</output><button type="button" id="catp" aria-label="More room categories">+</button></div>
 <p class="hint">Count each room type once: single, double, twin, suite.</p>
-<p class="hint" id="tierhint"></p>
+<ul class="rates" id="tierhint" aria-label="Hotel rates"></ul>
 <p class="incl">Lobby, reception and exterior are included.</p>
 </div>
 <div id="airbnbbox" hidden>
@@ -146,10 +155,11 @@ footer a{color:var(--green);font-weight:600}
 <a class="wa" id="wa" href="https://wa.me/919899114998" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1 0 .9.4 1.8 1 2.6 1 1.4 2.3 2.6 3.9 3.3 1.8.8 2.2.6 2.6.5.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4z"/></svg>Send on WhatsApp</a>
 </section>
 
-<div class="work" aria-label="Recent interior work">
-<img src="interiors/img/room-4733.webp" alt="Hotel room" loading="lazy" decoding="async">
-<img src="interiors/img/resort-dusk-4789.webp" alt="Resort at dusk" loading="lazy" decoding="async">
-<img src="interiors/img/residence-living.webp" alt="Living room" loading="lazy" decoding="async">
+<h2 class="workh">Recent interior work</h2>
+<div class="work">
+<figure><img src="interiors/img/goldsouk-suite.webp" alt="Hotel suite with lounge seating and bedroom" loading="lazy" decoding="async"><figcaption>Suite</figcaption></figure>
+<figure><img src="interiors/img/shanti-palace-deluxe.webp" alt="Warm-lit deluxe hotel room" loading="lazy" decoding="async"><figcaption>Deluxe room</figcaption></figure>
+<figure><img src="interiors/img/shimla-lobby.webp" alt="Hotel lobby under a crystal chandelier" loading="lazy" decoding="async"><figcaption>Lobby</figcaption></figure>
 </div>
 </main>
 
@@ -245,7 +255,8 @@ function render(){
   const c = city();
   $('resortnote').textContent = `Full resort shoot, with 1 promo video included (worth ${rs(RATES.videos[0])}).` + (c.travel ? ' Travel is included.' : '');
   let lo = 1;
-  $('tierhint').textContent = RATES.hotelTiers.map(t => { const s = `${lo === 1 ? 'Up to ' : lo + ' to '}${t[0]}: ${rs(t[1])}`; lo = t[0] + 1; return s; }).join(' · ') + ` · ${lo}+: custom quote`;
+  const tierRows = RATES.hotelTiers.map(t => { const row = `<li${st.cat >= lo && st.cat <= t[0] ? ' class="on"' : ''}><span>${lo === 1 ? 'Up to ' : lo + ' to '}${t[0]} categories</span><b>${rs(t[1])}</b></li>`; lo = t[0] + 1; return row; });
+  $('tierhint').innerHTML = tierRows.join('') + `<li${st.cat >= lo ? ' class="on"' : ''}><span>${lo} or more categories</span><b>Custom quote</b></li>`;
   $('cat').textContent = st.cat; $('units').textContent = st.units;
   $('catm').disabled = st.cat <= 1; $('unitm').disabled = st.units <= 1;
   $('areas').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(st.areas.includes(b.dataset.v))));
