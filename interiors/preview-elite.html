@@ -359,6 +359,14 @@ footer a{color:#D8D1C2}
 .menu-btn{flex:0 0 44px}
 .menu-btn span{width:24px}
 @media(max-width:600px){.eyebrow{font-size:12px;letter-spacing:.16em;gap:10px}.eyebrow::before{width:22px}.hero .eyebrow{font-size:11.5px;letter-spacing:.12em}.hd .btn-gold{font-size:14px;padding:0 14px}.brand small{font-size:9.5px;letter-spacing:.1em}}
+.swipe{display:none}
+@media(max-width:600px){
+  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(-1*clamp(20px,4vw,56px));padding:0 clamp(20px,4vw,56px) 8px;scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .card,.card.wide{flex:0 0 84%;scroll-snap-align:center}
+  .card .ph,.card.wide .ph{aspect-ratio:4/3}
+  .swipe{display:block;margin-top:14px;font-size:15px;color:var(--mute);text-align:center}
+}
 </style>
 </head>
 <body class="no-js">
@@ -488,6 +496,7 @@ footer a{color:#D8D1C2}
         <article class="card wide rv"><div class="ph"><img src="img/joystreet-pool.webp" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">&#9654;</span></div><div class="bd"><h3>Promo videos</h3><p>Short vertical videos for Instagram, Reels and ads. Add them to any photo package.</p><div class="pr"><small>Starting at</small><b>&#8377;1,200</b></div></div></article>
         <article class="card wide rv d1"><div class="ph"><img src="img/restaurant.webp" alt="" loading="lazy" decoding="async"></div><div class="bd"><h3>Restaurants, offices &amp; homes</h3><p>Restaurants, corporate offices and residential design projects, including work for Rajan Wadhwa Associates.</p><div class="pr"><small>Pricing</small><b class="sm">Quote on request</b></div></div></article>
       </div>
+      <p class="swipe">Swipe to see all 5 services       <div class="svc-cta rv">rarr;</p>
       <div class="svc-cta rv">
         <a class="btn btn-gold btn-lg" href="/interiors-quote.html">Get your final quote</a>
         <a class="tlink wa-audit" href="#" target="_blank" rel="noopener">Or ask for a free photo audit</a>
