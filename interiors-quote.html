@@ -197,7 +197,7 @@ const AREAS = ['Spa', 'Pool', 'Restaurant', 'Banquet hall', 'Rooftop', 'Gym', 'B
 
 const $ = id => document.getElementById(id);
 const rs = n => 'Rs ' + Math.round(n).toLocaleString('en-IN');
-const TYPES = [['hotel', 'Hotel'], ['resort', 'Resort'], ['airbnb', 'Airbnb', 'or homestay']];
+const TYPES = [['hotel', 'Hotel'], ['airbnb', 'Airbnb', 'or homestay'], ['resort', 'Resort']];
 const st = { type: 'hotel', city: CITIES[0].id, cat: 4, units: 1, areas: [], vid: 0 };
 const city = () => CITIES.find(c => c.id === st.city) || CITIES[0];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
