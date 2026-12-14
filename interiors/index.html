@@ -544,7 +544,7 @@ footer a{color:var(--teal-l);font-weight:700;text-decoration:none}
         <p class="lead" style="margin-top:16px">Tap a category to see the work.</p>
       </div>
       <div class="spaces">
-        <a class="space reveal" href="#work" data-f="room"><img src="img/shanti-palace-deluxe.webp" alt="" loading="lazy" decoding="async"><span class="go" aria-hidden="true">→</span><div class="in"><h3>Rooms &amp; Suites</h3><span class="cnt"></span></div></a>
+        <a class="space reveal" href="#work" data-f="room"><img src="img/room-4609.webp" alt="" loading="lazy" decoding="async"><span class="go" aria-hidden="true">→</span><div class="in"><h3>Rooms &amp; Suites</h3><span class="cnt"></span></div></a>
         <a class="space reveal" href="#work" data-f="outdoor"><img src="img/pearl-rooftop.webp" alt="" loading="lazy" decoding="async"><span class="go" aria-hidden="true">→</span><div class="in"><h3>Pools &amp; Rooftops</h3><span class="cnt"></span></div></a>
         <a class="space reveal" href="#work" data-f="lobby"><img src="img/shimla-lobby.webp" alt="" loading="lazy" decoding="async"><span class="go" aria-hidden="true">→</span><div class="in"><h3>Lobbies &amp; Dining</h3><span class="cnt"></span></div></a>
         <a class="space reveal" href="#work" data-f="office"><img src="img/office-cabin.webp" alt="" loading="lazy" decoding="async"><span class="go" aria-hidden="true">→</span><div class="in"><h3>Offices &amp; Homes</h3><span class="cnt"></span></div></a>
@@ -765,7 +765,6 @@ const PHOTOS=[
  ["resort-dining-4761","lobby","Resort · Dining hall","Resort dining hall with a long set table and patterned floor"],
  ["joystreet-villas","outdoor","Joystreet · Villas at dusk","Joystreet resort villas and courtyard at dusk"],
  ["suite-4727","room","Suite · Lounge","Suite lounge with cream sofas, coffee table and a lit floor lamp"],
- ["shanti-palace-deluxe","room","Hotel Shanti Palace · Deluxe","Hotel Shanti Palace deluxe room with tall leather headboard"],
  ["lobby-0481","lobby","Hotel lobby · Leopard art","Hotel lobby with leather sofas and framed leopard artwork on a stone wall"],
  ["room-4735","room","Deluxe room · Wide view","Wide view of a hotel room with bed, armchair, desk and gold-toned curtains"],
  ["palmdor-room","room","Palm D'or · Deluxe","Palm D'or deluxe room in warm evening light"],
@@ -869,7 +868,7 @@ form.addEventListener('input',build);form.addEventListener('submit',e=>e.prevent
   document.querySelectorAll('.space').forEach(a=>{const f=a.dataset.f,n=PHOTOS.filter(p=>p[1]===f).length;a.querySelector('.cnt').textContent=n+' photos';
     a.addEventListener('click',()=>{const chip=document.querySelector(`.chip[data-f="${f}"]`);if(chip)chip.click()})});
   // work in motion
-  const R1=["shimla-lobby","joystreet-pool","goldsouk-suite-g","shanti-palace-deluxe","silverferns-restaurant","pearl-rooftop","resort-dusk-4789","goldsouk-deluxe"],
+  const R1=["shimla-lobby","joystreet-pool","goldsouk-suite-g","krishna-room","silverferns-restaurant","pearl-rooftop","resort-dusk-4789","goldsouk-deluxe"],
         R2=["joystreet-villas","palmdor-room","rooftop-lawn","room-4609","resort-gazebo-4775","parkblue-room","tara-palace-room","joystreet-room"];
   const strip=a=>{const h=a.map(n=>`<img src="img/${n}.webp" alt="" loading="lazy" decoding="async">`).join('');return h+h};
   document.getElementById('row1').innerHTML=strip(R1);document.getElementById('row2').innerHTML=strip(R2);
