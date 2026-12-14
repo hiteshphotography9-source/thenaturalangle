@@ -177,16 +177,16 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 <select id="city" aria-label="Base city" style="margin-bottom:8px"></select>
 <div class="seg" id="where"><button type="button" data-v="delhi" id="w-in">Delhi NCR</button><button type="button" data-v="outside" id="w-out">Outside Delhi NCR</button></div>
 <div id="travelbox"><label for="travel">Travel (Rs)</label><input id="travel" type="number" inputmode="numeric" min="0" placeholder="0"><p class="hint">Travel is added as a separate line. Shoot rate stays the same for everyone.</p></div>
-<div id="cardwrap"><span class="lbl">Rate card</span><div class="seg" id="card"></div></div>
+<div id="cardwrap"><span class="lbl" id="cardlbl">Rate card</span><div class="seg" id="card"></div></div>
 <div id="tierbox">
 <label for="cat" id="catlbl">Room categories</label>
 <div class="step"><button type="button" data-t="cat" data-d="-1" aria-label="Less">−</button><input id="cat" type="number" inputmode="numeric" min="1"><button type="button" data-t="cat" data-d="1" aria-label="More">+</button><span>single, double, suite…</span></div>
 <p class="hint" id="tierhint"></p>
 </div>
 <div id="unitbox">
-<span class="lbl">Package</span>
-<div class="pk" id="pkg"></div>
-<label for="units">Number of units</label>
+<div id="pkgwrap"><span class="lbl">Package</span>
+<div class="pk" id="pkg"></div></div>
+<label for="units" id="unitslbl">Number of units</label>
 <div class="step"><button type="button" data-t="units" data-d="-1" aria-label="Less">−</button><input id="units" type="number" inputmode="numeric" min="1"><button type="button" data-t="units" data-d="1" aria-label="More">+</button><span id="unithint"></span></div>
 </div>
 <p class="hint" id="incl"></p>
@@ -256,7 +256,7 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 <button type="button" class="ghost" id="c-off">Disconnect</button>
 </div>
 <p class="mini" id="c-state"></p>
-<p class="mini" style="opacity:.6">App version: 14 Dec, 8:50 PM</p>
+<p class="mini" style="opacity:.6">App version: 14 Dec, 11:59 PM</p>
 </section>
 <section aria-labelledby="h-bk">
 <h2 id="h-bk">Backup</h2>
@@ -328,16 +328,15 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 {
 /* ===== DEFAULT RATES (Settings mein bhi badal sakte hain) ===== */
 const DEFAULTS = {
-  v: 4, advancePct: 25, gstPct: 18, areaPrice: 0, travelOutside: 1500, videos: [1200, 2000, 2800],
+  v: 5, advancePct: 25, gstPct: 18, areaPrice: 0, travelOutside: 1500, videos: [1200, 2000, 2800],
   since: '2016', name: 'Hitesh', brand: 'The Natural Angle', contact: 'WhatsApp 9899114998',
   types: {
     hotel: { name: 'Hotel', mode: 'tiers', unit: 'room categories', included: 'Lobby, reception aur exterior',
       cards: [ { name: 'Hotel', tiers: [[5, 4799], [10, 6499]] } ] },
     resort: { name: 'Resort', mode: 'units', unit: 'resort', included: '',
       packages: [ { name: 'Resort shoot', price: 9500, extra: 9500, note: '1 promo video included', freeVideos: 1 } ] },
-    airbnb: { name: 'Airbnb / Homestay', mode: 'units', unit: 'property', included: '',
-      packages: [ { name: 'Listing Makeover', price: 4799, extra: 4799, note: 'photos, photo order, title/description, 1 reel, 72h delivery' },
-                  { name: 'Shoot: 20 photos + 1 short', price: 9000, extra: 7000, note: '' } ] },
+    airbnb: { name: 'Airbnb / Homestay', mode: 'tiers', unit: 'BHK', props: true, label: 'Listing Makeover', included: '',
+      cards: [ { name: 'RK', unit: 'RK', tiers: [[1, 4000], [3, 5000]] }, { name: 'BHK', unit: 'BHK', tiers: [[5, 4799], [10, 6499]] } ] },
     villa: { name: 'Villa', mode: 'units', unit: 'villa', included: '',
       packages: [ { name: 'Villa shoot', price: 0, extra: 0, note: '' } ] }
   }
@@ -382,6 +381,7 @@ if ((S.v || 0) < 4) {
   try { const ps = S.types.resort.packages.filter(p => !/without travel/i.test(p.name)); ps.forEach(p => { if (/resort/i.test(p.name)) { p.name = 'Resort shoot'; p.freeVideos = 1; if (!p.note) p.note = '1 promo video included'; } }); if (ps.length) S.types.resort.packages = ps; } catch(e) {}
   S.v = 4; store(KP + 'settings', S);
 }
+if ((S.v || 0) < 5) { S.types.airbnb = clone(DEFAULTS.types.airbnb); S.v = 5; store(KP + 'settings', S); }   // RK/BHK rates, same as the quote page
 if (!Array.isArray(S.cities) || !S.cities.length) S.cities = clone(CITIES).map((c, i) => i === 0 && S.travelOutside != null ? Object.assign(c, { travel: S.travelOutside }) : c);
 for (const k of ['advancePct','gstPct','areaPrice','travelOutside','videos','since','name','brand','contact']) if (S[k] == null) S[k] = clone(DEFAULTS[k]);
 
@@ -569,8 +569,13 @@ function calc(){
     const tier = tiers.find(x => st.cat <= x[0]);
     if (!tier) { r.custom = true; r.top = tiers.length ? tiers[tiers.length - 1][0] : 0; return r; }
     if (!(tier[1] > 0)) { r.unset = true; return r; }
-    const cw = st.cat === 1 ? t.unit.replace(/ies$/, 'y') : t.unit;
-    r.lines.push([`${st.cat} ${cw} ka shoot`, tier[1]]);
+    if (t.label) {
+      const u = t.props ? Math.max(1, st.units) : 1, cu = t.cards[st.card].unit || t.unit;
+      r.lines.push([`${t.label}, ${st.cat} ${cu}${u > 1 ? ` x ${u} properties` : ''}`, tier[1] * u]);
+    } else {
+      const cw = st.cat === 1 ? t.unit.replace(/ies$/, 'y') : t.unit;
+      r.lines.push([`${st.cat} ${cw} ka shoot`, tier[1]]);
+    }
   } else {
     const p = t.packages[st.pkg];
     if (!(p.price > 0)) { r.unset = true; return r; }
@@ -617,11 +622,14 @@ function render(typing){
   document.querySelectorAll('#where button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.where));
   $('travelbox').hidden = st.where !== 'outside';
   const tiers = t.mode === 'tiers';
-  $('tierbox').hidden = !tiers; $('unitbox').hidden = tiers;
+  $('tierbox').hidden = !tiers; $('unitbox').hidden = tiers && !t.props;
+  $('pkgwrap').hidden = tiers; $('unitslbl').textContent = t.props ? 'Number of properties' : 'Number of units';
   $('cardwrap').hidden = !tiers || t.cards.length < 2;
+  $('cardlbl').textContent = t.props ? 'Unit type' : 'Rate card';
   if (tiers) {
     seg($('card'), t.cards.map((c, i) => [i, c.name]), st.card);
-    $('catlbl').textContent = cap(t.unit);
+    $('catlbl').textContent = t.props ? `Size (${t.cards[st.card].unit || t.unit})` : cap(t.unit);
+    if (t.props) $('unithint').textContent = 'price is per property';
     let lo = 1;
     $('tierhint').textContent = t.cards[st.card].tiers.slice().sort((a, b) => a[0] - b[0]).map(x => { const s = (lo === 1 ? 'Up to ' : lo + '-') + x[0] + ': ' + (x[1] > 0 ? rs(x[1]) : 'not set'); lo = x[0] + 1; return s; }).join('  ·  ');
   } else {
@@ -660,8 +668,9 @@ function render(typing){
 function newQuote(){ st = Object.assign(clone(BLANK), { type: st.type, city: st.city, where: st.where }); st.travel = st.where === 'outside' ? cityTravel() : 0; $('addons').open = false; render(); }
 $('where').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.where = b.dataset.v; if (st.where === 'outside' && !(st.travel > 0)) st.travel = cityTravel(); render(); };
 $('city').onchange = () => { st.city = +$('city').value; if (st.where === 'outside') st.travel = cityTravel(); render(); };
-$('type').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.type = b.dataset.v; st.card = 0; st.pkg = 0; st.vid = 0; render(); };
-$('card').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.card = +b.dataset.v; render(); };
+$('type').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.type = b.dataset.v; st.card = 0; st.pkg = 0; st.vid = 0;
+  const t = S.types[st.type]; if (t && t.props) { st.card = Math.max(0, t.cards.findIndex(c => c.name === 'BHK')); st.cat = 1; st.units = 1; } render(); };
+$('card').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.card = +b.dataset.v; if (S.types[st.type].props) st.cat = 1; render(); };
 $('pkg').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.pkg = +b.dataset.v; render(); };
 $('vid').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.vid = +b.dataset.v; render(); };
 document.querySelectorAll('.step button').forEach(b => b.onclick = () => { const k = b.dataset.t; st[k] = Math.max(k === 'area' ? 0 : 1, (+st[k] || 0) + (+b.dataset.d)); render(); });
@@ -734,7 +743,7 @@ function drawSettings(){
   for (const [k, t] of Object.entries(S.types)) {
     h += `<h3 style="margin:22px 0 6px;font:500 19px var(--disp)">${esc(t.name)}</h3>`;
     if (t.mode === 'tiers') t.cards.forEach((c, ci) => {
-      h += `<p class="mini">${t.cards.length > 1 ? esc(c.name) + ': ' : ''}up to how many ${esc(t.unit)}, and price. 0 means not set.</p>`;
+      h += `<p class="mini">${t.cards.length > 1 ? esc(c.name) + ': ' : ''}up to how many ${esc(c.unit || t.unit)}, and price. 0 means not set.</p>`;
       h += c.tiers.map((tr, ti) => `<div class="tr"><input aria-label="Up to" data-k="${k}" data-c="${ci}" data-ti="${ti}" data-x="0" type="number" inputmode="numeric" value="${tr[0]}"><input aria-label="Price" data-k="${k}" data-c="${ci}" data-ti="${ti}" data-x="1" type="number" inputmode="numeric" value="${tr[1]}"><button type="button" class="x" data-rt="${k}|${ci}|${ti}" aria-label="Remove tier">×</button></div>`).join('');
       h += `<button type="button" class="ghost sm" data-at="${k}|${ci}">+ Add tier</button>`;
     });
