@@ -158,6 +158,8 @@ footer{font-size:16px}
 .work figcaption{font-size:15px}
 .err{font-size:16px}
 }
+.lbl.big{font-size:21px;font-weight:700;color:var(--ink);margin:22px 0 10px;letter-spacing:.005em}
+@media(min-width:900px){.lbl.big{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -182,13 +184,13 @@ footer{font-size:16px}
 <div class="form">
 <section aria-labelledby="s1">
 <h2 id="s1">Your property</h2>
-<span class="lbl" id="l-type">Property type</span>
+<span class="lbl big" id="l-type">Select Property type</span>
 <div class="opts" id="type" role="group" aria-labelledby="l-type"></div>
-<span class="lbl" id="l-city">Location</span>
+<span class="lbl big" id="l-city">Choose Location</span>
 <div class="opts two" id="city" role="group" aria-labelledby="l-city"></div>
 
 <div id="hotelbox">
-<span class="lbl" id="l-cat">Room categories</span>
+<span class="lbl big" id="l-cat">How Many Room categories</span>
 <div class="step"><button type="button" id="catm" aria-label="Fewer room categories">−</button><output id="cat" aria-labelledby="l-cat" aria-live="polite">4</output><button type="button" id="catp" aria-label="More room categories">+</button></div>
 <p class="hint">Count each room type once: single, double, twin, suite.</p>
 <ul class="rates" id="tierhint" aria-label="Hotel rates"></ul>
