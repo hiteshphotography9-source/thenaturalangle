@@ -577,7 +577,7 @@ section{padding:clamp(64px,8vw,120px) 0}
   <section class="hero" aria-label="Introduction">
     <div class="slides" id="slides">
       <img class="on" src="img/room-4609.webp" alt="Hotel deluxe room with backlit headboard wall and crisp white bed" data-c="Deluxe room" fetchpriority="high">
-      <img data-src="img/resort-dusk-4789.webp" alt="Resort arcade and courtyard lit warm at dusk" data-c="Resort, arcade at dusk">
+      <img data-src="img/resort-palace-front.webp" alt="Resort palace with domed pavilions across a wide lawn" data-c="Resort, palace front">
       <img data-src="img/shimla-lobby.webp" alt="Shimla Heritage hotel lobby under a crystal chandelier" data-c="Shimla Heritage, lobby">
       <img data-src="img/joystreet-pool.webp" alt="Joystreet resort pool lit at night" data-c="Joystreet, pool at night">
       <img data-src="img/suite-0551.webp" alt="Hotel suite with leather headboard and warm cove lighting" data-c="Suite, cove-lit wall">
@@ -626,7 +626,7 @@ section{padding:clamp(64px,8vw,120px) 0}
       <div class="cards">
         <article class="card rv"><div class="ph"><img src="img/room-4609.webp" alt="" loading="lazy" decoding="async"></div><div class="bd"><h3>Hotels</h3><p>Rooms and suites, with lobby, reception and exterior at no extra cost. Up to 5 room categories.</p><div class="pr"><small>Starting at</small><b>&#8377;4,799</b></div></div></article>
         <article class="card rv d1"><div class="ph"><img src="img/residence-living.webp" alt="" loading="lazy" decoding="async"></div><div class="bd"><h3>Airbnb &amp; homestays</h3><p>Listing Makeover: photos, the right photo order, title and description, and 1 reel, delivered in 72 hours.</p><div class="pr"><small>Starting at</small><b>&#8377;4,000</b></div></div></article>
-        <article class="card rv d2"><div class="ph"><img src="img/resort-dusk-4789.webp" alt="" loading="lazy" decoding="async"></div><div class="bd"><h3>Resorts</h3><p>Rooms, pools, dining and twilight exteriors across the whole property, with 1 promo video included.</p><div class="pr"><small>Starting at</small><b>&#8377;9,500</b></div></div></article>
+        <article class="card rv d2"><div class="ph"><img src="img/resort-palace-front.webp" alt="" loading="lazy" decoding="async"></div><div class="bd"><h3>Resorts</h3><p>Rooms, pools, dining and twilight exteriors across the whole property, with 1 promo video included.</p><div class="pr"><small>Starting at</small><b>&#8377;9,500</b></div></div></article>
         <article class="card wide rv"><div class="ph"><img src="img/joystreet-pool.webp" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">&#9654;</span></div><div class="bd"><h3>Promo videos</h3><p>Short vertical videos for Instagram, Reels and ads. Add them to any photo package.</p><div class="pr"><small>Starting at</small><b>&#8377;1,200</b></div></div></article>
         <article class="card wide rv d1"><div class="ph"><img src="img/restaurant.webp" alt="" loading="lazy" decoding="async"></div><div class="bd"><h3>Restaurants, offices &amp; homes</h3><p>Restaurants, corporate offices and residential design projects, including work for Rajan Wadhwa Associates.</p><div class="pr"><small>Pricing</small><b class="sm">Quote on request</b></div></div></article>
       </div>
@@ -810,7 +810,7 @@ nmEl.innerHTML=CLIENTS.map((c,i)=>`<span${i>=8?' class="x"':''}>${esc(c)}</span>
 ntg.onclick=()=>{const o=nmEl.classList.toggle('open');ntg.setAttribute('aria-expanded',String(o));ntg.textContent=o?'Show fewer':'See all clients'};
 const PHOTOS=[
  ["room-4609","room","Deluxe room · Lit headboard","Hotel deluxe room with backlit headboard wall, crisp white bed and warm bedside lights"],
- ["resort-dusk-4789","outdoor","Resort · Arcade at dusk","Resort arcade and courtyard lit warm at dusk under a violet sky"],
+ ["resort-palace-front","outdoor","Resort · Palace front","Resort palace with domed pavilions across a wide lawn under blue sky"],
  ["suite-0551","room","Suite · Cove-lit headboard wall","Hotel suite with brown leather headboard, framed art and warm cove lighting"],
  ["joystreet-pool","outdoor","Joystreet · Pool at night","Joystreet resort swimming pool lit at night"],
  ["resort-lobby-4751","lobby","Resort · Lobby","Resort lobby with carved arches, marble floor and a clean reception desk"],
@@ -818,8 +818,9 @@ const PHOTOS=[
  ["pearl-rooftop","outdoor","Hotel Pearl · Rooftop jacuzzi","Hotel Pearl rooftop with lit jacuzzi, loungers and lawn at night"],
  ["shimla-lobby","lobby","Shimla Heritage · Lobby","Shimla Heritage hotel lobby lounge under a crystal chandelier"],
  ["room-4737","room","Deluxe room · Bed and desk","Hotel room with padded headboard, writing desk and full-height curtains"],
- ["resort-palace-front","outdoor","Resort · Palace front","Resort palace with domed pavilions across a wide lawn under blue sky"],
  ["resort-palace-courtyard","outdoor","Resort · Courtyard","Resort palace courtyard with domed pavilions and patterned stone floor"],
+ ["resort-palace-garden","outdoor","Resort · Palace and gardens","Resort palace wings seen across a lawn framed by palms and flowering hedges"],
+ ["resort-palace-lawn","outdoor","Resort · Domes over the lawn","Resort domed pavilions and arches above a wide green lawn"],
  ["goldsouk-suite-g","room","Gold Souk · Suite","Gold Souk suite with lounge seating and tufted headboard"],
  ["resort-dining-4761","lobby","Resort · Dining hall","Resort dining hall with a long set table and patterned floor"],
  ["joystreet-villas","outdoor","Joystreet · Villas at dusk","Joystreet resort villas and courtyard at dusk"],
@@ -842,7 +843,7 @@ const PHOTOS=[
  ["office-conference","office","Glass boardroom","Glass-walled conference room with timber shelving"],
  ["residence-living","office","Residence · Living room","Living room with cream sofas, red cushions and TV unit"]
 ];
-{const H=new Set(["room-4609","resort-dusk-4789","shimla-lobby","joystreet-pool","suite-0551"]);PHOTOS.sort((a,b)=>H.has(a[0])-H.has(b[0]));}
+{const H=new Set(["room-4609","resort-palace-front","shimla-lobby","joystreet-pool","suite-0551"]);PHOTOS.sort((a,b)=>H.has(a[0])-H.has(b[0]));}
 // header + phone bar
 const fab=document.querySelector('.fab'),hd=document.getElementById('hd'),mbar=document.getElementById('mbar');let tk=false;
 function onScroll(){tk=false;const y=scrollY;hd.classList.toggle('solid',y>60);mbar.classList.toggle('on',y>innerHeight*.6);fab.classList.toggle('on',y>innerHeight*.6);}
