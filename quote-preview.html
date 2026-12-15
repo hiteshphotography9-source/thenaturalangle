@@ -63,6 +63,9 @@ h2{font-size:clamp(30px,6.4vw,46px);line-height:1.08}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .mark{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
 .mark b{font:600 15px var(--body);letter-spacing:.2em;text-transform:uppercase}
+.mark b{white-space:nowrap}
+.top .sm{display:none}
+@media(max-width:599px){.top .lg{display:none}.top .sm{display:inline}.mark b{font-size:14px;letter-spacing:.16em}}
 .mark span{font-size:12.5px;color:var(--mute);letter-spacing:.02em;margin-top:3px}
 .nav{display:none;gap:28px;align-items:center}
 .nav a{text-decoration:none;font-size:15.5px;color:var(--soft)}
@@ -299,7 +302,7 @@ footer p{margin:0}
 <div class="wrap">
 <a class="mark" href="#hero" aria-label="Hitesh Chawla, home"><b>Hitesh Chawla</b><span>Hotel, Resort &amp; Airbnb Photography</span></a>
 <nav class="nav" aria-label="Page"><a href="#portfolio">Portfolio</a><a href="#calculator">Pricing</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
-<a class="btn pri" href="#calculator" data-go="calc">Get Your Photography Quote</a>
+<a class="btn pri" href="#calculator" data-go="calc"><span class="lg">Get Your Photography Quote</span><span class="sm">Get Quote</span></a>
 </div>
 </header>
 
