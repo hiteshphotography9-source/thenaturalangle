@@ -295,6 +295,12 @@ footer p{margin:0}
 .hi{font-size:14.5px;line-height:1.45;color:var(--mute);font-style:italic;margin:0 0 16px}
 .ph+.hi{margin-top:-14px}
 .hint+.hi{margin-top:6px}
+.save{font-weight:600;color:#3D7A4A;margin:4px 0 10px}
+.save:empty{display:none}
+.summary .save{color:#9FD8A9}
+.rows li.disc span:last-child{color:#3D7A4A}
+.summary .rows li.disc span:last-child{color:#9FD8A9}
+.hint.mp{margin:0 0 10px}
 .extras{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
 .extras h4{font:500 20px var(--disp);margin:0 0 6px}
 .extras h4 small{font:400 14px var(--body);color:var(--mute)}
@@ -380,6 +386,7 @@ footer p{margin:0}
 <div class="step"><button type="button" id="sizem" aria-label="Smaller">−</button><output id="size" aria-labelledby="l-size" aria-live="polite">1</output><button type="button" id="sizep" aria-label="Bigger">+</button></div>
 <ul class="rates" id="unithint" aria-label="Airbnb and homestay rates"></ul>
 <span class="lbl" id="l-units">Number of properties</span>
+<p class="hint mp">2 properties: 5% off. 3 properties: 10% off. 4 properties: 15% off. 5+ properties? Let's talk on WhatsApp.</p>
 <div class="step"><button type="button" id="unitm" aria-label="Fewer properties">−</button><output id="units" aria-labelledby="l-units" aria-live="polite">1</output><button type="button" id="unitp" aria-label="More properties">+</button></div>
 <p class="incl"><strong>Listing Makeover:</strong> photos, the right photo order for your listing, title and description, 1 reel, delivered in <strong>72 hours</strong>.</p>
 </div>
@@ -405,6 +412,7 @@ footer p{margin:0}
 <div id="mslot"></div>
 <div class="final">
 <div class="ctap"><span>Estimated total</span><b id="ctav"></b></div>
+<p class="save" id="ctsave"></p>
 <button type="button" class="btn pri wa" id="go5"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1 0 .9.4 1.8 1 2.6 1 1.4 2.3 2.6 3.9 3.3 1.8.8 2.2.6 2.6.5.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4z"/></svg>Get My Final Quote on WhatsApp</button>
 <p class="mini">Outside Delhi NCR? Travel is extra, and I will confirm it with you on call. No payment now.</p>
 </div>
@@ -599,6 +607,8 @@ const CITIES = [
   { id: 'ncr',   name: 'Delhi NCR',         travel: 0,    resort: 9500 },
   { id: 'other', name: 'Outside Delhi NCR', travel: 1500, resort: 11000 }
 ];
+// Multi-property discount on Airbnb/homestay: properties -> % off the shoot price. 5 or more = custom quote.
+const MULTI = { 2: 5, 3: 10, 4: 15 }, MULTI_CUSTOM_FROM = 5;
 const AREAS = ['Spa', 'Pool', 'Restaurant', 'Banquet hall', 'Rooftop', 'Gym', 'Bar or lounge', 'Conference room'];
 /* ===================== END ===================== */
 
@@ -626,7 +636,10 @@ function calc(){
   } else {
     const tier = RATES[st.kind].find(t => st.size <= t[0]);
     if (!tier) { r.custom = true; return r; }
-    r.lines.push([`Listing Makeover, ${unitName()}${st.units > 1 ? ` x ${st.units} properties` : ''}`, tier[1] * st.units]);
+    if (st.units >= MULTI_CUSTOM_FROM) { r.custom = true; return r; }
+    const base = tier[1] * st.units;
+    r.lines.push([`Listing Makeover, ${unitName()}${st.units > 1 ? ` x ${st.units} properties` : ''}`, base]);
+    if (MULTI[st.units]) { r.pct = MULTI[st.units]; r.save = Math.round(base * r.pct / 100); r.lines.push([`Multi-property discount (${r.pct}%)`, -r.save]); }
   }
   if (st.areas.length) r.lines.push([`${st.areas.length} extra area${st.areas.length > 1 ? 's' : ''}`, st.areas.length * RATES.area]);
   if (st.type === 'resort') {
@@ -638,7 +651,7 @@ function calc(){
   return r;
 }
 
-function customWhy(){ return st.type === 'airbnb' ? `more than ${RATES.bhk[RATES.bhk.length - 1][0]} BHK` : `more than ${RATES.hotelTiers[RATES.hotelTiers.length - 1][0]} room categories`; }
+function customWhy(){ if (st.type === 'airbnb' && st.units >= MULTI_CUSTOM_FROM) return `${MULTI_CUSTOM_FROM} or more properties`; return st.type === 'airbnb' ? `more than ${RATES.bhk[RATES.bhk.length - 1][0]} BHK` : `more than ${RATES.hotelTiers[RATES.hotelTiers.length - 1][0]} room categories`; }
 function tierList(tiers, word, cur){
   let lo = 1;
   const rows = tiers.map(t => { const label = lo === t[0] ? `${t[0]} ${word}` : (lo === 1 ? (word === 'BHK' ? `1 to ${t[0]} ${word}` : `Up to ${t[0]} ${word}`) : `${lo} to ${t[0]} ${word}`); const row = `<li${cur >= lo && cur <= t[0] ? ' class="on"' : ''}><span>${label}</span><b>${rs(t[1])}</b></li>`; lo = t[0] + 1; return row; });
@@ -653,6 +666,7 @@ function message(r){
   L.push(`Extra areas (no charge): ${st.areas.length ? st.areas.join(', ') : 'none'}`);
   L.push(`Promo videos: ${st.type === 'resort' ? `${st.vid} (1 included)` : (st.vid || 'none')}`);
   L.push(`Estimated price: ${r.custom ? `custom quote (${customWhy()})` : rs(r.total)}`);
+  if (r.save) L.push(`Multi-property discount: ${r.pct}% (saving ${rs(r.save)})`);
   L.push('(Travel extra if outside Delhi NCR)');
   if (budget > 0) L.push(`My budget: ${rs(budget)}`);
   L.push('', '(Sent from the quote page)');
@@ -691,15 +705,16 @@ function render(){
   $('areas').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(st.areas.includes(b.dataset.v))));
   const r = calc();
   if (r.custom) {
-    $('result').innerHTML = `<div class="total custom">Custom quote</div><p class="hint">For ${customWhy()}, you get a custom price on WhatsApp.</p>`;
+    $('result').innerHTML = `<div class="total custom">Custom quote</div><p class="hint">${st.type === 'airbnb' && st.units >= MULTI_CUSTOM_FROM ? `${MULTI_CUSTOM_FROM}+ properties? Let's talk on WhatsApp.` : `For ${customWhy()}, you get a custom price on WhatsApp.`}</p>`;
     $('barv').textContent = 'Custom quote';
   } else {
-    $('result').innerHTML = `<div class="total">${rs(r.total)}</div><ul class="rows">${r.lines.map(([a, b]) => `<li${b ? '' : ' class="free"'}><span>${esc(a)}</span><span>${b ? rs(b) : 'Included'}</span></li>`).join('')}</ul>`;
+    $('result').innerHTML = `<div class="total">${rs(r.total)}</div>${r.save ? `<p class="save">You save ${rs(r.save)}</p>` : ''}<ul class="rows">${r.lines.map(([a, b]) => `<li${b ? (b < 0 ? ' class="disc"' : '') : ' class="free"'}><span>${esc(a)}</span><span>${b ? (b < 0 ? '- ' + rs(-b) : rs(b)) : 'Included'}</span></li>`).join('')}</ul>`;
     $('barv').textContent = rs(r.total);
   }
   const href = `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent(message(r));
   $('wa').href = href; $('wa2').href = href; $('wa3').href = href;
   $('ctav').textContent = r.custom ? 'Custom quote' : rs(r.total);
+  $('ctsave').textContent = r.save ? `You save ${rs(r.save)}` : '';
   afterRender(r);
 }
 
