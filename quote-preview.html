@@ -292,6 +292,8 @@ footer p{margin:0}
   .end{padding:128px 0}
 }
 @media(max-width:959px){.final{display:none}}
+.hi{font-size:14.5px;line-height:1.45;color:var(--mute);font-style:italic;margin:0 0 16px}
+.ph+.hi{margin-top:-14px}
 .extras{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
 .extras h4{font:500 20px var(--disp);margin:0 0 6px}
 .extras h4 small{font:400 14px var(--body);color:var(--mute)}
@@ -352,6 +354,7 @@ footer p{margin:0}
 <p class="pk">Step 1 of 4</p>
 <h3 id="l-type">Select property type</h3>
 <p class="ph">Choose the kind of property you want photographed.</p>
+<p class="hi">Aapki property kis type ki hai? Ek chunein.</p>
 <div class="opts four" id="type" role="group" aria-labelledby="l-type"></div>
 <div class="pnav"><span></span><button type="button" class="btn pri" data-next>Next</button></div>
 </div>
@@ -360,6 +363,7 @@ footer p{margin:0}
 <p class="pk">Step 2 of 4</p>
 <h3 id="l-city">Choose location</h3>
 <p class="ph">Outside Delhi NCR, travel is shown as its own line in your estimate.</p>
+<p class="hi">Property Delhi NCR mein hai ya bahar?</p>
 <div class="opts two" id="city" role="group" aria-labelledby="l-city"></div>
 <div class="pnav"><button type="button" class="back" data-back>← Back</button><button type="button" class="btn pri" data-next>Next</button></div>
 </div>
@@ -372,10 +376,12 @@ footer p{margin:0}
 <span class="lbl" id="l-cat">How many room categories?</span>
 <div class="step"><button type="button" id="catm" aria-label="Fewer room categories">−</button><output id="cat" aria-labelledby="l-cat" aria-live="polite">4</output><button type="button" id="catp" aria-label="More room categories">+</button></div>
 <p class="hint">Count each room type once: single, double, twin, suite.</p>
+<p class="hi">Kitne type ke room hain? Jaise Deluxe, Super Deluxe, Suite = 3</p>
 <ul class="rates" id="tierhint" aria-label="Hotel rates"></ul>
 <p class="incl"><strong>Lobby, reception and exterior</strong> are included at no extra cost. Edited photos in <strong>about 3 days</strong>.</p>
 </div>
 <div id="airbnbbox" hidden>
+<p class="hi">RK ya BHK chunein, phir size aur kitni properties.</p>
 <span class="lbl" id="l-kind">Unit type</span>
 <div class="opts two" id="kind" role="group" aria-labelledby="l-kind"></div>
 <span class="lbl" id="l-size">Size</span>
@@ -403,6 +409,7 @@ footer p{margin:0}
 <p class="pk">Step 4 of 4</p>
 <h3>Your estimated price</h3>
 <p class="ph">Send it on WhatsApp and I'll confirm your final quote personally.</p>
+<p class="hi">Ye andaazan price hai. WhatsApp par bhejein, final price main khud confirm karunga.</p>
 <div id="mslot"></div>
 <div class="final">
 <div class="ctap"><span>Estimated total</span><b id="ctav"></b></div>
@@ -423,6 +430,7 @@ footer p{margin:0}
 <p class="pk">Last step</p>
 <h3>Who should I send this quote to?</h3>
 <p class="ph">Add your name and property, then WhatsApp opens with everything filled in.</p>
+<p class="hi">Apna naam aur property ka naam likhein, WhatsApp khud khul jayega.</p>
 <label for="name">Your name</label>
 <input id="name" autocomplete="name" enterkeyhint="next" placeholder="e.g. Rohit Sharma">
 <p class="err" id="name-err"></p>
