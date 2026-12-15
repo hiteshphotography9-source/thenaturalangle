@@ -26,7 +26,7 @@
 {"@type":"Question","name":"Do you cover Airbnb properties?","acceptedAnswer":{"@type":"Answer","text":"Yes, including studio apartments, independent apartments and homestays."}},
 {"@type":"Question","name":"Are lobby, reception and exterior photographs included?","acceptedAnswer":{"@type":"Answer","text":"Where included in the selected package, these areas are covered without additional area charges."}},
 {"@type":"Question","name":"How long does delivery take?","acceptedAnswer":{"@type":"Answer","text":"Hotels and resorts get edited photos in about 3 days. Airbnb, homestay and studio apartment photos are delivered within 72 hours."}},
-{"@type":"Question","name":"Can I get a customised quotation?","acceptedAnswer":{"@type":"Answer","text":"Absolutely. Share your property location, type and room configuration on WhatsApp to receive a suitable quotation."}},
+{"@type":"Question","name":"Can I get a customised quotation?","acceptedAnswer":{"@type":"Answer","text":"Yes. Send your estimate on WhatsApp and we can talk through your property, location and any special needs."}},
 {"@type":"Question","name":"Do you offer promotional videos?","acceptedAnswer":{"@type":"Answer","text":"Yes, optional promotional video services are available."}},
 {"@type":"Question","name":"How do I book a photography session?","acceptedAnswer":{"@type":"Answer","text":"Calculate your estimated price and send your requirements on WhatsApp. Hitesh will personally confirm availability and the final quotation."}}
 ]}]}
@@ -295,6 +295,12 @@ footer p{margin:0}
 .hi{font-size:14.5px;line-height:1.45;color:var(--mute);font-style:italic;margin:0 0 16px}
 .ph+.hi{margin-top:-14px}
 .hint+.hi{margin-top:6px}
+.save{font-weight:600;color:#3D7A4A;margin:4px 0 10px}
+.save:empty{display:none}
+.summary .save{color:#9FD8A9}
+.rows li.disc span:last-child{color:#3D7A4A}
+.summary .rows li.disc span:last-child{color:#9FD8A9}
+.hint.mp{margin:0 0 10px}
 .extras{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
 .extras h4{font:500 20px var(--disp);margin:0 0 6px}
 .extras h4 small{font:400 14px var(--body);color:var(--mute)}
@@ -341,36 +347,27 @@ footer p{margin:0}
 <div class="wrap">
 <p class="kick">Pricing</p>
 <h2 id="h-calc">Calculate Your Photography Price</h2>
-<p class="lead">Three quick choices and you see your price. No payment on this page.</p>
+<p class="lead">Pick your property and its size, and see your price. No payment on this page.</p>
 <div class="cgrid">
 <div class="wiz" id="wiz">
 <ol class="steps" id="steps" aria-label="Calculator steps">
 <li><button type="button" data-s="1">1<span class="sl"> Property</span></button></li>
-<li><button type="button" data-s="2">2<span class="sl"> Location</span></button></li>
-<li><button type="button" data-s="3">3<span class="sl"> Size</span></button></li>
-<li><button type="button" data-s="4">4<span class="sl"> Your price</span></button></li>
+<li><button type="button" data-s="2">2<span class="sl"> Size</span></button></li>
+<li><button type="button" data-s="3">3<span class="sl"> Your price</span></button></li>
 </ol>
 
 <div class="pane on" data-s="1">
-<p class="pk">Step 1 of 4</p>
+<p class="pk">Step 1 of 3</p>
 <h3 id="l-type">Select property type</h3>
 <p class="ph">Choose the kind of property you want photographed.</p>
 <p class="hi">Aapki property kis type ki hai? Ek chunein.</p>
 <div class="opts four" id="type" role="group" aria-labelledby="l-type"></div>
+<div id="city" hidden></div>
 <div class="pnav"><span></span><button type="button" class="btn pri" data-next>Next</button></div>
 </div>
 
 <div class="pane" data-s="2">
-<p class="pk">Step 2 of 4</p>
-<h3 id="l-city">Choose location</h3>
-<p class="ph">Outside Delhi NCR, travel is shown as its own line in your estimate.</p>
-<p class="hi">Property Delhi NCR mein hai ya bahar?</p>
-<div class="opts two" id="city" role="group" aria-labelledby="l-city"></div>
-<div class="pnav"><button type="button" class="back" data-back>← Back</button><button type="button" class="btn pri" data-next>Next</button></div>
-</div>
-
-<div class="pane" data-s="3">
-<p class="pk">Step 3 of 4</p>
+<p class="pk">Step 2 of 3</p>
 <h3 id="p3t">Your property size</h3>
 <p class="ph" id="p3h"></p>
 <div id="hotelbox">
@@ -389,6 +386,7 @@ footer p{margin:0}
 <div class="step"><button type="button" id="sizem" aria-label="Smaller">−</button><output id="size" aria-labelledby="l-size" aria-live="polite">1</output><button type="button" id="sizep" aria-label="Bigger">+</button></div>
 <ul class="rates" id="unithint" aria-label="Airbnb and homestay rates"></ul>
 <span class="lbl" id="l-units">Number of properties</span>
+<p class="hint mp">2 properties: 5% off. 3 properties: 10% off. 4 properties: 15% off. 5+ properties? Let's talk on WhatsApp.</p>
 <div class="step"><button type="button" id="unitm" aria-label="Fewer properties">−</button><output id="units" aria-labelledby="l-units" aria-live="polite">1</output><button type="button" id="unitp" aria-label="More properties">+</button></div>
 <p class="incl"><strong>Listing Makeover:</strong> photos, the right photo order for your listing, title and description, 1 reel, delivered in <strong>72 hours</strong>.</p>
 </div>
@@ -406,16 +404,17 @@ footer p{margin:0}
 <div class="pnav"><button type="button" class="back" data-back>← Back</button><button type="button" class="btn pri" data-next>See my price</button></div>
 </div>
 
-<div class="pane" data-s="4">
-<p class="pk">Step 4 of 4</p>
+<div class="pane" data-s="3">
+<p class="pk">Step 3 of 3</p>
 <h3>Your estimated price</h3>
 <p class="ph">Send it on WhatsApp and I'll confirm your final quote personally.</p>
 <p class="hi">Ye andaazan price hai. WhatsApp par bhejein, final price main khud confirm karunga.</p>
 <div id="mslot"></div>
 <div class="final">
 <div class="ctap"><span>Estimated total</span><b id="ctav"></b></div>
+<p class="save" id="ctsave"></p>
 <button type="button" class="btn pri wa" id="go5"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1 0 .9.4 1.8 1 2.6 1 1.4 2.3 2.6 3.9 3.3 1.8.8 2.2.6 2.6.5.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4z"/></svg>Get My Final Quote on WhatsApp</button>
-<p class="mini">No payment now.</p>
+<p class="mini">Outside Delhi NCR? Travel is extra, and I will confirm it with you on call. No payment now.</p>
 </div>
 <div class="extras">
 <h4>Want extras? <small>(optional)</small></h4>
@@ -427,7 +426,7 @@ footer p{margin:0}
 <div class="pnav"><button type="button" class="back" data-back>← Edit my choices</button><span></span></div>
 </div>
 
-<div class="pane" data-s="5">
+<div class="pane" data-s="4">
 <p class="pk">Last step</p>
 <h3>Who should I send this quote to?</h3>
 <p class="ph">Add your name and property, then WhatsApp opens with everything filled in.</p>
@@ -456,6 +455,7 @@ footer p{margin:0}
 <dl class="sel" id="sel"></dl>
 <div id="result" aria-live="polite"></div>
 <p class="note">Your final quotation will be personally confirmed by Hitesh Chawla after reviewing your property requirements.</p>
+<p class="note travel">Outside Delhi NCR? Travel is extra, and I will confirm it with you on call.</p>
 <a class="btn pri wa" id="wa" href="https://wa.me/919899114998" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1 0 .9.4 1.8 1 2.6 1 1.4 2.3 2.6 3.9 3.3 1.8.8 2.2.6 2.6.5.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4z"/></svg>Get My Final Quote on WhatsApp</a>
 <p class="mini">No payment now.</p>
 </div>
@@ -544,7 +544,7 @@ footer p{margin:0}
 <details><summary>Do you cover Airbnb properties?</summary><p>Yes, including studio apartments, independent apartments and homestays.</p></details>
 <details><summary>Are lobby, reception and exterior photographs included?</summary><p>Where included in the selected package, these areas are covered without additional area charges.</p></details>
 <details><summary>How long does delivery take?</summary><p>Hotels and resorts get edited photos in about 3 days. Airbnb, homestay and studio apartment photos are delivered within 72 hours.</p></details>
-<details><summary>Can I get a customised quotation?</summary><p>Absolutely. Share your property location, type and room configuration on WhatsApp to receive a suitable quotation.</p></details>
+<details><summary>Can I get a customised quotation?</summary><p>Yes. Send your estimate on WhatsApp and we can talk through your property, location and any special needs.</p></details>
 <details><summary>Do you offer promotional videos?</summary><p>Yes, optional promotional video services are available.</p></details>
 <details><summary>How do I book a photography session?</summary><p>Calculate your estimated price and send your requirements on WhatsApp. Hitesh will personally confirm availability and the final quotation.</p></details>
 </div>
@@ -607,6 +607,8 @@ const CITIES = [
   { id: 'ncr',   name: 'Delhi NCR',         travel: 0,    resort: 9500 },
   { id: 'other', name: 'Outside Delhi NCR', travel: 1500, resort: 11000 }
 ];
+// Multi-property discount on Airbnb/homestay: properties -> % off the shoot price. 5 or more = custom quote.
+const MULTI = { 2: 5, 3: 10, 4: 15 }, MULTI_CUSTOM_FROM = 5;
 const AREAS = ['Spa', 'Pool', 'Restaurant', 'Banquet hall', 'Rooftop', 'Gym', 'Bar or lounge', 'Conference room'];
 /* ===================== END ===================== */
 
@@ -634,7 +636,10 @@ function calc(){
   } else {
     const tier = RATES[st.kind].find(t => st.size <= t[0]);
     if (!tier) { r.custom = true; return r; }
-    r.lines.push([`Listing Makeover, ${unitName()}${st.units > 1 ? ` x ${st.units} properties` : ''}`, tier[1] * st.units]);
+    if (st.units >= MULTI_CUSTOM_FROM) { r.custom = true; return r; }
+    const base = tier[1] * st.units;
+    r.lines.push([`Listing Makeover, ${unitName()}${st.units > 1 ? ` x ${st.units} properties` : ''}`, base]);
+    if (MULTI[st.units]) { r.pct = MULTI[st.units]; r.save = Math.round(base * r.pct / 100); r.lines.push([`Multi-property discount (${r.pct}%)`, -r.save]); }
   }
   if (st.areas.length) r.lines.push([`${st.areas.length} extra area${st.areas.length > 1 ? 's' : ''}`, st.areas.length * RATES.area]);
   if (st.type === 'resort') {
@@ -646,7 +651,7 @@ function calc(){
   return r;
 }
 
-function customWhy(){ return st.type === 'airbnb' ? `more than ${RATES.bhk[RATES.bhk.length - 1][0]} BHK` : `more than ${RATES.hotelTiers[RATES.hotelTiers.length - 1][0]} room categories`; }
+function customWhy(){ if (st.type === 'airbnb' && st.units >= MULTI_CUSTOM_FROM) return `${MULTI_CUSTOM_FROM} or more properties`; return st.type === 'airbnb' ? `more than ${RATES.bhk[RATES.bhk.length - 1][0]} BHK` : `more than ${RATES.hotelTiers[RATES.hotelTiers.length - 1][0]} room categories`; }
 function tierList(tiers, word, cur){
   let lo = 1;
   const rows = tiers.map(t => { const label = lo === t[0] ? `${t[0]} ${word}` : (lo === 1 ? (word === 'BHK' ? `1 to ${t[0]} ${word}` : `Up to ${t[0]} ${word}`) : `${lo} to ${t[0]} ${word}`); const row = `<li${cur >= lo && cur <= t[0] ? ' class="on"' : ''}><span>${label}</span><b>${rs(t[1])}</b></li>`; lo = t[0] + 1; return row; });
@@ -655,12 +660,14 @@ function tierList(tiers, word, cur){
 function message(r){
   const name = $('name').value.trim(), prop = $('prop').value.trim(), budget = parseFloat($('budget').value);
   const t = st.type === 'studio' ? 'Studio Apartment' : TYPES.find(x => x[0] === st.type)[1] + (st.type === 'airbnb' ? ' / homestay' : '');
-  const L = ['Hi Hitesh, I would like a photography quote.', '', `Name: ${name}`, `Property: ${prop}`, `Type: ${t}, ${city().name}`];
+  const L = ['Hi Hitesh, I would like a photography quote.', '', `Name: ${name}`, `Property: ${prop}`, `Type: ${t}`];
   if (st.type === 'hotel') L.push(`Room categories: ${st.cat}`);
   if (st.type === 'airbnb') { L.push(`Unit: ${unitName()}`); L.push(`Properties: ${st.units}`); }
   L.push(`Extra areas (no charge): ${st.areas.length ? st.areas.join(', ') : 'none'}`);
   L.push(`Promo videos: ${st.type === 'resort' ? `${st.vid} (1 included)` : (st.vid || 'none')}`);
   L.push(`Estimated price: ${r.custom ? `custom quote (${customWhy()})` : rs(r.total)}`);
+  if (r.save) L.push(`Multi-property discount: ${r.pct}% (saving ${rs(r.save)})`);
+  L.push('(Travel extra if outside Delhi NCR)');
   if (budget > 0) L.push(`My budget: ${rs(budget)}`);
   L.push('', '(Sent from the quote page)');
   return L.join('\n');
@@ -698,15 +705,16 @@ function render(){
   $('areas').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(st.areas.includes(b.dataset.v))));
   const r = calc();
   if (r.custom) {
-    $('result').innerHTML = `<div class="total custom">Custom quote</div><p class="hint">For ${customWhy()}, you get a custom price on WhatsApp.</p>`;
+    $('result').innerHTML = `<div class="total custom">Custom quote</div><p class="hint">${st.type === 'airbnb' && st.units >= MULTI_CUSTOM_FROM ? `${MULTI_CUSTOM_FROM}+ properties? Let's talk on WhatsApp.` : `For ${customWhy()}, you get a custom price on WhatsApp.`}</p>`;
     $('barv').textContent = 'Custom quote';
   } else {
-    $('result').innerHTML = `<div class="total">${rs(r.total)}</div><ul class="rows">${r.lines.map(([a, b]) => `<li${b ? '' : ' class="free"'}><span>${esc(a)}</span><span>${b ? rs(b) : 'Included'}</span></li>`).join('')}</ul>`;
+    $('result').innerHTML = `<div class="total">${rs(r.total)}</div>${r.save ? `<p class="save">You save ${rs(r.save)}</p>` : ''}<ul class="rows">${r.lines.map(([a, b]) => `<li${b ? (b < 0 ? ' class="disc"' : '') : ' class="free"'}><span>${esc(a)}</span><span>${b ? (b < 0 ? '- ' + rs(-b) : rs(b)) : 'Included'}</span></li>`).join('')}</ul>`;
     $('barv').textContent = rs(r.total);
   }
   const href = `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent(message(r));
   $('wa').href = href; $('wa2').href = href; $('wa3').href = href;
   $('ctav').textContent = r.custom ? 'Custom quote' : rs(r.total);
+  $('ctsave').textContent = r.save ? `You save ${rs(r.save)}` : '';
   afterRender(r);
 }
 
@@ -758,7 +766,7 @@ function sendLead(){
   let qid = ''; try { qid = localStorage.getItem('tna-qid') || ''; if (!qid) { qid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem('tna-qid', qid); } } catch (err) { qid = Date.now().toString(36); }
   const r = calc(), c = city();
   const body = JSON.stringify({ kind: 'quote', qid, hp: $('website').value, name: $('name').value.trim(), prop: $('prop').value.trim(), phone: $('phone').value.trim(),
-    type: st.type, city: c.name, cat: st.cat, units: st.units, unit: st.type === 'airbnb' ? unitName() : (st.type === 'studio' ? 'Studio Apartment' : ''), areas: st.areas, vid: st.vid, total: r.total || 0, custom: !!r.custom, budget: parseFloat($('budget').value) || 0 });
+    type: st.type, city: '', cat: st.cat, units: st.units, unit: st.type === 'airbnb' ? unitName() : (st.type === 'studio' ? 'Studio Apartment' : ''), areas: st.areas, vid: st.vid, total: r.total || 0, custom: !!r.custom, budget: parseFloat($('budget').value) || 0 });
   let ok = false;
   try { ok = navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=utf-8' })); } catch (err) {}
   if (!ok) try { fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); ok = true; } catch (err) {}
@@ -783,26 +791,26 @@ function detailsOk(){
 }
 /* steps 1-4 are the calculator; pane 5 (details) opens only when they tap a WhatsApp button */
 function goStep(n, quiet){
-  n = Math.max(1, Math.min(5, n));
-  step = n; const shown = Math.min(n, 4); maxStep = Math.max(maxStep, shown);
+  n = Math.max(1, Math.min(4, n));
+  step = n; const shown = Math.min(n, 3); maxStep = Math.max(maxStep, shown);
   panes.forEach(p => p.classList.toggle('on', +p.dataset.s === n));
-  stepBtns.forEach(b => { const s = +b.dataset.s; b.disabled = s > maxStep; b.classList.toggle('done', s < shown || n === 5); if (s === shown) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-  if (n === 4) ev('PriceGenerated');
+  stepBtns.forEach(b => { const s = +b.dataset.s; b.disabled = s > maxStep; b.classList.toggle('done', s < shown || n === 4); if (s === shown) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  if (n === 3) ev('PriceGenerated');
   const w = $('wiz'), y = w.getBoundingClientRect().top;
   if (uiReady && (y < 64 || y > innerHeight * 0.45)) w.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-  if (n === 5) { setTimeout(() => $(!$('name').value.trim() ? 'name' : (!$('prop').value.trim() ? 'prop' : 'phone')).focus({ preventScroll: true }), 80); return; }
+  if (n === 4) { setTimeout(() => $(!$('name').value.trim() ? 'name' : (!$('prop').value.trim() ? 'prop' : 'phone')).focus({ preventScroll: true }), 80); return; }
   if (!quiet) { const h = panes[n - 1].querySelector('h3'); h.setAttribute('tabindex', '-1'); setTimeout(() => h.focus({ preventScroll: true }), 60); }
 }
 function detailsReady(){
   if (detailsOk()) return check();
-  if (step !== 5) { goStep(5); return false; }
+  if (step !== 4) { goStep(4); return false; }
   return check();
 }
 document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => goStep(step + 1)));
 document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => goStep(step - 1)));
 stepBtns.forEach(b => b.addEventListener('click', () => goStep(+b.dataset.s)));
-$('go5').addEventListener('click', () => { if (detailsOk()) $('wa').click(); else goStep(5); });
-for (const id of ['type', 'city']) $(id).addEventListener('click', e => { if (!e.target.closest('button')) return; const at = step; setTimeout(() => { if (step === at) goStep(at + 1); }, reduceMotion ? 0 : 240); });
+$('go5').addEventListener('click', () => { if (detailsOk()) $('wa').click(); else goStep(4); });
+for (const id of ['type']) $(id).addEventListener('click', e => { if (!e.target.closest('button')) return; const at = step; setTimeout(() => { if (step === at) goStep(at + 1); }, reduceMotion ? 0 : 240); });
 $('phone').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('wa3').click(); } });
 $('wiz').addEventListener('pointerdown', () => ev('CalculatorStarted'), { once: true });
 $('wiz').addEventListener('keydown', () => ev('CalculatorStarted'), { once: true });
@@ -819,7 +827,7 @@ function afterRender(r){
     : st.type === 'airbnb' ? `${unitName()}${st.units > 1 ? `, ${st.units} properties` : ''}`
     : st.type === 'studio' ? 'Studio apartment' : 'Whole resort';
   const vids = st.type === 'resort' ? `${st.vid} (1 included)` : (st.vid ? String(st.vid) : 'None');
-  const rows = [['Property', TYPE_LABEL[st.type]], ['Location', city().name], ['Configuration', conf], ['Extra areas', st.areas.length ? st.areas.join(', ') : 'None'], ['Promo videos', vids]];
+  const rows = [['Property', TYPE_LABEL[st.type]], ['Configuration', conf], ['Extra areas', st.areas.length ? st.areas.join(', ') : 'None'], ['Promo videos', vids]];
   $('sel').innerHTML = rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
   $('bart').textContent = 'Estimated price';
   $('ctav5').textContent = $('ctav').textContent;
