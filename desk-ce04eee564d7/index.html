@@ -256,7 +256,7 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 <button type="button" class="ghost" id="c-off">Disconnect</button>
 </div>
 <p class="mini" id="c-state"></p>
-<p class="mini" style="opacity:.6">App version: 14 Dec, 11:59 PM</p>
+<p class="mini" style="opacity:.6">App version: 15 Dec, 8:40 AM</p>
 </section>
 <section aria-labelledby="h-bk">
 <h2 id="h-bk">Backup</h2>
@@ -328,7 +328,7 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 {
 /* ===== DEFAULT RATES (Settings mein bhi badal sakte hain) ===== */
 const DEFAULTS = {
-  v: 5, advancePct: 25, gstPct: 18, areaPrice: 0, travelOutside: 1500, videos: [1200, 2000, 2800],
+  v: 6, advancePct: 25, gstPct: 18, areaPrice: 0, travelOutside: 1500, videos: [1200, 2000, 2800],
   since: '2016', name: 'Hitesh', brand: 'The Natural Angle', contact: 'WhatsApp 9899114998',
   types: {
     hotel: { name: 'Hotel', mode: 'tiers', unit: 'room categories', included: 'Lobby, reception aur exterior',
@@ -336,7 +336,9 @@ const DEFAULTS = {
     resort: { name: 'Resort', mode: 'units', unit: 'resort', included: '',
       packages: [ { name: 'Resort shoot', price: 9500, extra: 9500, note: '1 promo video included', freeVideos: 1 } ] },
     airbnb: { name: 'Airbnb / Homestay', mode: 'tiers', unit: 'BHK', props: true, label: 'Listing Makeover', included: '',
-      cards: [ { name: 'RK', unit: 'RK', tiers: [[1, 4000], [3, 5000]] }, { name: 'BHK', unit: 'BHK', tiers: [[5, 4799], [10, 6499]] } ] },
+      cards: [ { name: 'RK', unit: 'RK', tiers: [[1, 4000], [3, 5000]] }, { name: 'BHK', unit: 'BHK', tiers: [[2, 4999], [4, 6999], [6, 8499], [8, 9999]] } ] },
+    studio: { name: 'Studio Apartment', mode: 'units', unit: 'studio', included: '',
+      packages: [ { name: 'Studio Apartment shoot', price: 4499, extra: 4499, note: '12-15 edited photos, 1 short reel, photo order, title/description, 72h delivery' } ] },
     villa: { name: 'Villa', mode: 'units', unit: 'villa', included: '',
       packages: [ { name: 'Villa shoot', price: 0, extra: 0, note: '' } ] }
   }
@@ -382,6 +384,10 @@ if ((S.v || 0) < 4) {
   S.v = 4; store(KP + 'settings', S);
 }
 if ((S.v || 0) < 5) { S.types.airbnb = clone(DEFAULTS.types.airbnb); S.v = 5; store(KP + 'settings', S); }   // RK/BHK rates, same as the quote page
+if ((S.v || 0) < 6) {   // 15 Dec: new BHK ladder + Studio Apartment, same as the quote page
+  try { const c = S.types.airbnb.cards.find(x => x.name === 'BHK'); if (c) c.tiers = clone(DEFAULTS.types.airbnb.cards[1].tiers); else S.types.airbnb = clone(DEFAULTS.types.airbnb); } catch(e) { S.types.airbnb = clone(DEFAULTS.types.airbnb); }
+  S.types.studio = clone(DEFAULTS.types.studio); S.v = 6; store(KP + 'settings', S);
+}
 if (!Array.isArray(S.cities) || !S.cities.length) S.cities = clone(CITIES).map((c, i) => i === 0 && S.travelOutside != null ? Object.assign(c, { travel: S.travelOutside }) : c);
 for (const k of ['advancePct','gstPct','areaPrice','travelOutside','videos','since','name','brand','contact']) if (S[k] == null) S[k] = clone(DEFAULTS[k]);
 
