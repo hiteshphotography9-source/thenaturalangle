@@ -256,7 +256,7 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 <button type="button" class="ghost" id="c-off">Disconnect</button>
 </div>
 <p class="mini" id="c-state"></p>
-<p class="mini" style="opacity:.6">App version: 15 Dec, 8:40 AM</p>
+<p class="mini" style="opacity:.6">App version: 16 Dec, 3:00 PM</p>
 </section>
 <section aria-labelledby="h-bk">
 <h2 id="h-bk">Backup</h2>
@@ -420,7 +420,16 @@ function followText(l){
   if (l.status === 'Quoted') return `${hi}\n\nMaine aapko shoot ka quote bheja tha. Kya aapne date decide kar li? Aap convenient din bata dijiye, main slot fix kar deta hoon.\n\n${S.name}\n${S.brand}`;
   return '';
 }
-function waLink(l){ const n = waNum(l.phone); if (!n) return ''; const t = followText(l); return `https://wa.me/${n}` + (t ? '?text=' + encodeURIComponent(t) : ''); }
+const IS_PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+/* Desktop: WhatsApp Web. Android: WhatsApp Business app only (fallback wa.me). iPhone: wa.me */
+function waUrl(n, t){ const q = t ? encodeURIComponent(t) : '';
+  const wame = `https://wa.me/${n || ''}` + (q ? '?text=' + q : '');
+  if (/Android/i.test(navigator.userAgent)) { const ps = []; if (n) ps.push('phone=' + n); if (q) ps.push('text=' + q);
+    return 'intent://send' + (ps.length ? '?' + ps.join('&') : '') + '#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=' + encodeURIComponent(wame) + ';end'; }
+  if (IS_PHONE) return wame;
+  const ps = []; if (n) ps.push('phone=' + n); if (q) ps.push('text=' + q);
+  return 'https://web.whatsapp.com/send' + (ps.length ? '?' + ps.join('&') : ''); }
+function waLink(l){ const n = waNum(l.phone); if (!n) return ''; return waUrl(n, followText(l)); }
 
 /* ---------- tabs ---------- */
 function show(t){
@@ -666,7 +675,7 @@ function render(typing){
   const m = message(r);
   $('msg').textContent = m;
   const n = waNum(st.phone);
-  $('wa').href = `https://wa.me/${n}?text=` + encodeURIComponent(m);
+  $('wa').href = waUrl(n, m);
   $('wa').textContent = n ? 'Send on WhatsApp' : 'WhatsApp (pick contact)';
   $('qbwa').href = $('wa').href;
   store(KP + 'state', st);
