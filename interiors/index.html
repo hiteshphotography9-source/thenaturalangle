@@ -589,6 +589,42 @@ section{padding:clamp(64px,8vw,120px) 0}
 @media(max-width:700px){.about .stats{gap:14px;}.about .stats b{font-size:26px}.about .stats span{font-size:13px}}
 .about .stats{grid-template-columns:1fr 1fr}
 @media(max-width:700px){.about .stats{gap:16px 18px}.about .stats b{font-size:28px}.about .stats span{font-size:13.5px}}
+/* v8: every line of text on a photo stays readable */
+.hero::after{display:block!important;background:
+  linear-gradient(90deg,rgba(6,9,8,.86) 0%,rgba(6,9,8,.70) 30%,rgba(6,9,8,.38) 55%,rgba(6,9,8,.08) 78%,rgba(6,9,8,0) 100%),
+  linear-gradient(180deg,rgba(6,9,8,.62) 0%,rgba(6,9,8,0) 20%,rgba(6,9,8,0) 52%,rgba(6,9,8,.78) 100%)!important}
+.hero h1{font-weight:500!important;text-shadow:0 1px 2px rgba(0,0,0,.55),0 3px 12px rgba(0,0,0,.55),0 8px 40px rgba(0,0,0,.45)!important}
+.hero h1 em{color:#F6E4BC!important}
+.hero .lead{color:#fff!important;font-weight:500!important;text-shadow:0 1px 2px rgba(0,0,0,.7),0 2px 14px rgba(0,0,0,.65)!important}
+.hero .kick{background:rgba(6,9,8,.55);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-shadow:none!important;color:#F6E6C2!important}
+.hd:not(.solid) .brand,.hd:not(.solid) .nav a{text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.brk::after{background:
+  linear-gradient(90deg,rgba(6,9,8,.80) 0%,rgba(6,9,8,.55) 38%,rgba(6,9,8,.10) 70%,rgba(6,9,8,0) 100%),
+  linear-gradient(180deg,rgba(6,9,8,.25) 0%,rgba(6,9,8,0) 30%,rgba(6,9,8,.85) 100%)!important}
+.brk h2{font-weight:500;text-shadow:0 1px 2px rgba(0,0,0,.55),0 3px 14px rgba(0,0,0,.55),0 8px 40px rgba(0,0,0,.4)}
+.brk h2 em{color:#F6E4BC}
+.brk p{max-width:46ch;margin-top:22px;color:#fff;font-size:clamp(16px,1.2vw,19px);line-height:1.6;font-weight:500;text-shadow:0 1px 2px rgba(0,0,0,.7),0 2px 14px rgba(0,0,0,.6)}
+.brk .eyebrow{color:#F6E6C2;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+figcaption{text-shadow:0 1px 6px rgba(0,0,0,.7)}
+#work figcaption,.gallery figcaption,.lb figcaption{background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,0))!important}
+.tag{background:rgba(10,18,14,.85)}
+@media(max-width:700px){
+  .hero::after{background:linear-gradient(180deg,rgba(6,9,8,.55) 0%,rgba(6,9,8,.10) 18%,rgba(6,9,8,.35) 36%,rgba(6,9,8,.80) 55%,rgba(6,9,8,.92) 100%)!important}
+  .brk::after{background:linear-gradient(180deg,rgba(6,9,8,.15) 0%,rgba(6,9,8,.30) 35%,rgba(6,9,8,.88) 75%,rgba(6,9,8,.95) 100%)!important}
+}
+@media(max-width:700px){.hero .kick .ks{display:none}}
+/* v9 premium: quieter, more space, editorial details */
+section:not(.hero):not(.brk){padding-top:clamp(96px,12vw,180px)!important;padding-bottom:clamp(96px,12vw,180px)!important}
+h2{font-weight:400!important;letter-spacing:-.022em!important}
+.eyebrow i{font:italic 400 15px/1 var(--disp);letter-spacing:0;margin-right:14px;opacity:.9;text-transform:none}
+.eyebrow{letter-spacing:.28em!important}
+.prices b small{display:block;font:600 10.5px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.btn{letter-spacing:.06em}
+.btn-hd{min-width:120px;justify-content:center}
+.hd .wrap{transition:padding .5s var(--ease)}
+.hero h1{max-width:12ch!important}
+::selection{background:#C9A35E;color:#111}
+#work figure img,#work .tile img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter 1.4s}
 </style>
 </head>
 <body class="no-js">
@@ -605,8 +641,7 @@ section{padding:clamp(64px,8vw,120px) 0}
       <li><a href="#about">About</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="btn btn-line wa-audit" href="#" target="_blank" rel="noopener">Free photo audit</a>
-    <a class="btn btn-hd" href="/interiors-quote.html">Get an instant quote</a>
+    <a class="btn btn-hd" href="/interiors-quote.html">Enquire</a>
     <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
   </div>
 </header>
@@ -621,8 +656,8 @@ section{padding:clamp(64px,8vw,120px) 0}
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <a class="btn btn-green btn-lg" href="/interiors-quote.html">Get an instant quote</a>
-  <a class="btn btn-line btn-lg wa-audit" href="#" target="_blank" rel="noopener">Free photo audit on WhatsApp</a>
+  <a class="btn btn-green btn-lg" href="/interiors-quote.html">Request a quote</a>
+  <a class="btn btn-line btn-lg wa-audit" href="#" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 
 <main id="top">
@@ -630,12 +665,13 @@ section{padding:clamp(64px,8vw,120px) 0}
   <section class="hero" aria-label="Introduction">
     <div class="film"><video id="hero-v" muted loop playsinline preload="auto" aria-hidden="true"></video></div>
     <div class="wrap in">
-      <span class="kick rise r1">Hotel &amp; resort photographer &middot; Delhi NCR &middot; Since 2016</span>
-      <h1 class="rise r2">Your spaces are beautiful. <em>Your photos should prove it.</em></h1>
-      <p class="lead rise r3">Hotels, resorts, homestays and restaurants, photographed so guests stop scrolling and start booking.</p>
+      <span class="kick rise r1">Hospitality &amp; interior photography <span class="ks">&middot; Est. 2016</span></span>
+      <h1 class="rise r2">Hotels and interiors, <em>photographed with precision.</em></h1>
+      <p class="lead rise r3">Architectural photography for hotels, resorts and restaurants across India. Straight lines, true colour, natural light.</p>
       <div class="ctas rise r4">
-        <a class="btn btn-ivory btn-lg" href="/interiors-quote.html">Get an instant quote</a>
-        <a class="btn btn-line btn-lg wa-audit" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Free photo audit</a>
+        <a class="btn btn-ivory btn-lg" href="#work">View the portfolio</a>
+        <a class="btn btn-line btn-lg" href="/interiors-quote.html">Enquire</a>
+        <a hidden class="btn btn-line btn-lg wa-audit" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Free photo audit</a>
       </div>
     </div>
     
@@ -646,8 +682,8 @@ section{padding:clamp(64px,8vw,120px) 0}
     <div class="wrap">
       <div class="top rv">
         <div>
-          <span class="eyebrow">Selected work</span>
-          <h2>Rooms guests <em>can&rsquo;t scroll past.</em></h2>
+          <span class="eyebrow"><i>01</i>Portfolio</span>
+          <h2>Selected <em>properties.</em></h2>
         </div>
         <div class="filters" role="group" aria-label="Filter by space">
           <button class="chip" aria-pressed="true" data-f="all">All</button>
@@ -664,8 +700,9 @@ section{padding:clamp(64px,8vw,120px) 0}
   <section class="brk" aria-label="Rooftop lounge after sunset">
     <div class="bimg"><img src="img/pearl-rooftop.webp" alt="Hotel rooftop with a lit jacuzzi, loungers and a lawn strip after sunset" loading="lazy" decoding="async"></div>
     <div class="wrap">
-      <span class="eyebrow">Blue hour</span>
-      <h2>The hour most photographers pack up. <em>The hour I start shooting.</em></h2>
+      <span class="eyebrow"><i>02</i>Twilight exteriors</span>
+      <h2>Exteriors at twilight, <em>planned around the light.</em></h2>
+      <p>Pools, rooftops and facades are shot in the short window after sunset, when the sky and the property lights are balanced. Every exterior session is scheduled for it.</p>
     </div>
   </section>
 
@@ -673,8 +710,8 @@ section{padding:clamp(64px,8vw,120px) 0}
     <div class="wrap">
       <div class="top rv">
         <div>
-          <span class="eyebrow">Property films</span>
-          <h2>Photos sell the room. <em>Films sell the stay.</em></h2>
+          <span class="eyebrow"><i>03</i>Films</span>
+          <h2>Property <em>films.</em></h2>
         </div>
         <a class="tlink" href="https://www.instagram.com/hiteshchawla.interiors/" target="_blank" rel="noopener" style="color:#E9D3A4">More on Instagram @hiteshchawla.interiors</a>
       </div>
@@ -697,21 +734,21 @@ section{padding:clamp(64px,8vw,120px) 0}
     <div class="wrap">
       <div class="top rv">
         <div>
-          <span class="eyebrow">Services</span>
-          <h2>Simple, fixed <em>starting prices.</em></h2>
+          <span class="eyebrow"><i>04</i>Investment</span>
+          <h2>Commissions, <em>clearly priced.</em></h2>
         </div>
-        <p class="lead" style="max-width:38ch">Starting rates for Delhi NCR. Your final quote depends on your room types and location.</p>
+        <p class="lead" style="max-width:38ch">Starting rates for Delhi NCR. Each commission is quoted on the property, the room types and the location.</p>
       </div>
       <div class="prices rv">
-        <div><h3>Hotels</h3><p>Rooms, lobby, reception and exterior. Up to 5 room types.</p><b>&#8377;4,799</b></div>
-        <div><h3>Airbnb &amp; homestays</h3><p>Photos, photo order, title, description and 1 reel in 72 hours.</p><b>&#8377;4,000</b></div>
-        <div><h3>Resorts</h3><p>Rooms, pools, dining and twilight exteriors, with 1 promo film.</p><b>&#8377;9,500</b></div>
-        <div><h3>Promo films</h3><p>Vertical films for Reels and ads. Add to any package.</p><b>&#8377;1,200</b></div>
+        <div><h3>Hotels</h3><p>Rooms, lobby, reception and exterior. Up to 5 room types.</p><b><small>From</small>&#8377;4,799</b></div>
+        <div><h3>Airbnb &amp; homestays</h3><p>Photos, photo order, title, description and 1 reel in 72 hours.</p><b><small>From</small>&#8377;4,000</b></div>
+        <div><h3>Resorts</h3><p>Rooms, pools, dining and twilight exteriors, with 1 promo film.</p><b><small>From</small>&#8377;9,500</b></div>
+        <div><h3>Promo films</h3><p>Vertical films for Reels and ads. Add to any package.</p><b><small>From</small>&#8377;1,200</b></div>
         <div><h3>Restaurants &amp; homes</h3><p>Restaurants, offices and residential design projects.</p><b class="sm">On request</b></div>
       </div>
       <div class="svc-cta rv">
-        <a class="btn btn-green btn-lg" href="/interiors-quote.html">Get your final quote</a>
-        <a class="tlink wa-audit" href="#" target="_blank" rel="noopener">Or get a free photo audit</a>
+        <a class="btn btn-green btn-lg" href="/interiors-quote.html">Request a quote</a>
+        <a class="tlink wa-audit" href="#" target="_blank" rel="noopener">Or send your listing for a review</a>
       </div>
     </div>
   </section>
@@ -720,18 +757,18 @@ section{padding:clamp(64px,8vw,120px) 0}
     <div class="wrap g">
       <figure class="rv"><img src="img/hitesh.webp" alt="Hitesh Chawla, hotel and interior photographer" loading="lazy" width="1144" height="1660"><figcaption>Since 2016</figcaption></figure>
       <div class="rv d1">
-        <span class="eyebrow">Your photographer</span>
-        <h2>Hi, I&rsquo;m Hitesh.</h2>
+        <span class="eyebrow"><i>05</i>The photographer</span>
+        <h2>Hitesh <em>Chawla.</em></h2>
         <p>Since 2016 I have photographed hotels, resorts, restaurants and offices from Delhi NCR to Maharashtra, for brands like V Resorts, Joystreet Hotels and White Feather Hospitality, and for Rajan Wadhwa Associates.</p>
-        <blockquote>&ldquo;My job is simple: make your space look as good in a photo as it does when you stand in it.&rdquo;</blockquote>
-        <p>You deal with me directly, from the first WhatsApp to the final photo. No agency, no middlemen.</p>
+        <blockquote>&ldquo;A photograph should show a space exactly as it feels to stand in it, at its best moment.&rdquo;</blockquote>
+        <p>Every commission is shot and edited by me personally, from the first brief to final delivery.</p>
         <div class="stats">
           <div><b>1,000+</b><span>Hotel rooms sold with my photos</span></div>
           <div><b>2016</b><span>Photographing hotels and interiors since</span></div>
           <div><b>2-3 hrs</b><span>For your fixed quote on WhatsApp</span></div>
           <div><b>3 days</b><span>To final, hand-edited photos</span></div>
         </div>
-        <a class="btn btn-line ink wa-audit" href="#" target="_blank" rel="noopener" style="margin-top:12px">Talk to me on WhatsApp</a>
+        <a class="btn btn-line ink wa-audit" href="#" target="_blank" rel="noopener" style="margin-top:12px">Start a conversation</a>
       </div>
     </div>
   </section>
@@ -739,8 +776,8 @@ section{padding:clamp(64px,8vw,120px) 0}
   <section class="cl" id="clients">
     <div class="wrap">
       <div class="rv">
-        <span class="eyebrow">Clients</span>
-        <h2>Hotels that already <em>get the click.</em></h2>
+        <span class="eyebrow"><i>06</i>Clients</span>
+        <h2>Trusted by <em>hospitality brands.</em></h2>
       </div>
       <div class="names rv" id="names"></div>
       <button class="btn btn-line ink more-names" id="names-toggle" aria-expanded="false">See all clients</button>
@@ -752,9 +789,9 @@ section{padding:clamp(64px,8vw,120px) 0}
   <section class="faq" id="faq" style="background:var(--paper)">
     <div class="wrap g">
       <div class="rv">
-        <span class="eyebrow">Questions</span>
-        <h2>Everything owners ask <em>before booking.</em></h2>
-        <p class="lead" style="margin-top:24px">Still unsure? Ask me anything on WhatsApp before you book.</p>
+        <span class="eyebrow"><i>07</i>Questions</span>
+        <h2>Frequently <em>asked.</em></h2>
+        <p class="lead" style="margin-top:24px">Anything else, ask directly on WhatsApp.</p>
       </div>
       <div class="rv d1">
         <details open><summary>How much does hotel photography cost?</summary><p>Less than most owners expect, and far less than one month of rooms sold at a discount. Packages are built for every size of property, from a 15-room hotel in Paharganj to a full resort. <a href="/interiors-quote.html" style="font-weight:600">Get an instant quote</a> right now, or send your number of room types on WhatsApp and you get a fixed quote within 2-3 hours. No hidden charges.</p></details>
@@ -769,11 +806,11 @@ section{padding:clamp(64px,8vw,120px) 0}
   <section class="dk fin" id="contact">
     <div class="wrap g">
       <div class="rv">
-        <span class="eyebrow">Your move</span>
-        <h2>The next guest is choosing <em>right now.</em></h2>
-        <p class="lead">Make sure they choose you. Free photo audit, a fixed quote within 2-3 hours, and final photos 3 days after the session.</p>
+        <span class="eyebrow"><i>08</i>Enquiries</span>
+        <h2>Begin a <em>commission.</em></h2>
+        <p class="lead">Share your property and dates. You receive a fixed quote within 2-3 hours and final photographs within 3 days of the shoot.</p>
         <div class="ctas">
-          <a class="btn btn-ivory btn-lg" href="/interiors-quote.html">Get an instant quote</a>
+          <a class="btn btn-ivory btn-lg" href="/interiors-quote.html">Request a quote</a>
           <a class="btn btn-line btn-lg wa-chat" href="#" target="_blank" rel="noopener">WhatsApp +91 98991 14998</a>
         </div>
         <div class="lines">
@@ -784,8 +821,8 @@ section{padding:clamp(64px,8vw,120px) 0}
         </div>
       </div>
       <form id="enq" class="rv d1" novalidate>
-        <h3>Request your free audit</h3>
-        <p class="sub">Free, no obligation. Add your listing link so I can check your property.</p>
+        <h3>Project enquiry</h3>
+        <p class="sub">Share a listing or Google Maps link and I will reply with a fixed quote.</p>
         <div class="r">
           <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" placeholder="Name"></label>
           <label for="f-hotel">Property name<input id="f-hotel" name="hotel" placeholder="e.g. Hotel Pearl"></label>
@@ -813,8 +850,8 @@ section{padding:clamp(64px,8vw,120px) 0}
 <a class="fab wa-audit" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 
 <div class="mbar" id="mbar">
-  <a class="btn btn-green" href="/interiors-quote.html">Get an instant quote</a>
-  <a class="btn btn-line wa-audit" href="#" target="_blank" rel="noopener">Free audit</a>
+  <a class="btn btn-green" href="/interiors-quote.html">Enquire</a>
+  <a class="btn btn-line wa-audit" href="#" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
