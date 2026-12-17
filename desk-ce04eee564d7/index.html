@@ -170,9 +170,9 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 .dn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn s{color:var(--mute)}
 .dn button{flex:none;min-height:40px;border:0;background:none;color:var(--gold);font:600 15px var(--body);cursor:pointer;padding:0 10px}
 .money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.money button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:4px;padding:10px;background:var(--tint);display:block}
+.money button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:4px;padding:10px 8px;background:var(--tint);display:block;container-type:inline-size;overflow:hidden}
 .money button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.money span{display:block;color:var(--mute);font-size:13px;line-height:1.3}.money b{display:block;font:500 clamp(17px,4.6vw,26px)/1.2 var(--disp);color:var(--hi);margin:4px 0 2px;white-space:nowrap}
+.money span{display:block;color:var(--mute);font-size:13px;line-height:1.3}.money b{display:block;font:500 clamp(17px,4.6vw,26px)/1.2 var(--disp);font-size:clamp(13px,17cqi,26px);color:var(--hi);margin:4px 0 2px;white-space:nowrap}
 .money .c b{color:var(--ok)}
 .tgt{margin-top:12px}.tgt .pbar{margin:6px 0 0;height:8px}.tgt p{margin:0;font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:10px}
 .msgs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.msgs .chip{flex:none;min-height:44px;font-size:15px}
@@ -324,7 +324,7 @@ nav.tabs button{position:relative}
 <p class="mini" id="c-state"></p>
 <button type="button" class="ghost" id="c-qr" style="width:100%;margin-top:6px" hidden>Connect your phone with a QR code</button>
 <div class="qrbox" id="qrbox" hidden><div class="qrimg" id="qrimg" aria-label="QR code to connect a phone"></div><p><b>Scan this with your phone camera or Google Lens.</b> Studio Desk opens already connected. Scan only with your own phone: this code holds your key.</p><p class="mini" id="qrleft"></p><button type="button" class="ghost" id="qrhide">Hide code</button></div>
-<p class="mini" style="opacity:.6">App version: 17 Dec, v2.1 (fix: 217 count, banners)</p>
+<p class="mini" style="opacity:.6">App version: 17 Dec, v2.2 (money fits its box)</p>
 </section>
 <section aria-labelledby="h-app">
 <h2 id="h-app">App</h2>
@@ -691,6 +691,7 @@ function renderHome(){
     ['To collect', mn.sum(mn.coll, bal), `${mn.coll.length} client${mn.coll.length === 1 ? '' : 's'}`, '@coll', 'c'],
     ['Booked this month', mn.sum(mn.booked, l => num(l.amount)), `${mn.booked.length} shoot${mn.booked.length === 1 ? '' : 's'}`, '@book', '']]
     .map(([k, v, s, f, c]) => `<button type="button" class="${c}" data-pf="${f}"><span>${k} ›</span><b>${rs(v)}</b><span>${s}</span></button>`).join('');
+  requestAnimationFrame(() => document.querySelectorAll('#money b').forEach(b => { let f = parseFloat(getComputedStyle(b).fontSize); while (b.scrollWidth > b.clientWidth + 1 && f > 11) { f -= 1; b.style.fontSize = f + 'px'; } }));   // big amounts shrink to fit their box
   const tg = num(S.target), bk = mn.sum(mn.booked, l => num(l.amount));
   $('tgt').hidden = !tg;
   if (tg) $('tgt').innerHTML = `<p><span>Month target ${rs(tg)}</span><span>${Math.min(100, Math.round(bk / tg * 100))}%</span></p><div class="pbar"><i style="width:${Math.min(100, bk / tg * 100)}%"></i></div>`;
