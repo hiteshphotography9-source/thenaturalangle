@@ -1,27 +1,25 @@
-/* TNA Studio Desk: opens fast and works offline. Sheet sync calls are never cached. */
-const CACHE = 'tna-desk-v2';
-const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+/* TNA Studio Desk: always opens the newest version when online, the saved copy when offline. Sheet sync calls are never cached. */
+const CACHE = 'tna-desk-v3';
+const SHELL = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting())); });
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim())
+    // pages still showing an older version reload themselves once, so nobody has to clear anything
+    .then(() => self.clients.matchAll({ type: 'window' })).then(cs => Promise.all(cs.map(c => c.navigate(c.url).catch(() => {})))));
+});
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET') return;
   const fonts = /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (url.origin !== location.origin && !fonts) return;            // Google Sheet sync and WhatsApp: straight to the network
   if (req.mode === 'navigate') {
-    // show the saved app at once, fetch the newest in the background, tell the page if it changed
+    // newest page from the network (skipping the browser's own cache); saved copy only when offline or very slow
     e.respondWith(caches.open(CACHE).then(async c => {
-      const hit = await c.match('./');
-      const net = fetch(req).then(async res => {
-        if (res.ok) {
-          const fresh = res.clone(), was = hit ? await hit.clone().text() : null;
-          await c.put('./', res.clone());
-          if (was !== null && was !== await fresh.text()) (await self.clients.matchAll()).forEach(cl => cl.postMessage({ type: 'updated' }));
-        }
-        return res;
-      }).catch(() => hit);
-      if (hit) { e.waitUntil(net); return hit; }
-      return net;
+      const net = fetch(req.url, { cache: 'no-store', credentials: 'same-origin' }).then(res => { if (res.ok) c.put('./', res.clone()); return res; });
+      const slow = new Promise(r => setTimeout(r, 6000)).then(() => c.match('./'));
+      try { const res = await Promise.race([net, slow.then(h => h || net)]); return res || await net; }
+      catch (err) { return (await c.match('./')) || Response.error(); }
     }));
     return;
   }
