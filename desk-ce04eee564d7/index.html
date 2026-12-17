@@ -6,6 +6,11 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111210">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>TNA Studio Desk</title>
 <meta name="claude:search" content="An offline studio desk app for an interior and hospitality photographer: a quote calculator for hotels, resorts, Airbnb and villas joined to a client lead tracker. The home screen shows today's follow-ups and the month's quotes and advances; quotes become leads with a follow-up date, and leads have one-tap status changes, WhatsApp and call buttons, and backup export to JSON or CSV, and a Sync button that pulls new website leads from a Google Sheet and sends edits back. Dark charcoal with soft off-white text, deep green and muted gold, editorial serif, like a small CRM or sales pipeline app.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
@@ -139,6 +144,54 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;margin:0 6px 0 0;border:1px solid #34465C;color:#9DBCE3}
 .tag.new{border-color:var(--gold);color:var(--hi);background:var(--goldl)}
 @keyframes spin{to{transform:rotate(360deg)}}.spin{display:inline-block;animation:spin 1s linear infinite}
+/* ===== v2 ===== */
+.appbar{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #5A4B28;background:var(--goldl);border-radius:6px;padding:10px 12px}
+.appbar p{margin:0;font-size:15px;color:var(--ink)}.appbar .btnrow{flex:none}.appbar .gold,.appbar .ghost{min-height:44px;padding:4px 14px}
+.appbar.warn{border-color:#5A3027;background:#1E1613}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.qhead h2{margin:0}
+.prog{font-size:14px;color:var(--soft)}.prog b{color:var(--ok)}
+.pbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 12px}.pbar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
+.qi{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px;background:var(--tint);padding:12px 14px;display:grid;gap:10px}
+.qi.k-shoot{border-left-color:#86C7BE}.qi.k-new{border-left-color:var(--gold)}.qi.k-over{border-left-color:var(--red)}.qi.k-fu{border-left-color:#9DBCE3}.qi.k-money{border-left-color:var(--ok)}.qi.k-review{border-left-color:#C2B3E3}
+.qi .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;cursor:pointer}
+.qi .top b{font-size:18px;display:block;font-weight:600;line-height:1.25}
+.qi small{color:var(--mute);display:block;font-size:14px}
+.why{font-size:15px;font-weight:600;color:var(--soft)}.k-over .why{color:var(--red)}.k-new .why{color:var(--hi)}.k-money .why{color:var(--ok)}
+.qa{display:grid;grid-template-columns:1fr 56px 56px;gap:8px}
+.qa .gold{min-height:52px;font-size:16px}
+.ic{min-height:52px;border-radius:4px;border:1px solid #4A4D45;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;font:600 13px var(--body);padding:0}
+.ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.later{display:flex;gap:8px;flex-wrap:wrap}.later>*{flex:1 1 80px}
+.later[hidden]{display:none}
+.donelist{display:grid;gap:6px;margin-top:6px}
+.dn{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:4px;padding:6px 6px 6px 12px;font-size:15px;color:var(--soft)}
+.dn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn s{color:var(--mute)}
+.dn button{flex:none;min-height:40px;border:0;background:none;color:var(--gold);font:600 15px var(--body);cursor:pointer;padding:0 10px}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.money button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:4px;padding:10px;background:var(--tint);display:block}
+.money button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.money span{display:block;color:var(--mute);font-size:13px;line-height:1.3}.money b{display:block;font:500 clamp(17px,4.6vw,26px)/1.2 var(--disp);color:var(--hi);margin:4px 0 2px;white-space:nowrap}
+.money .c b{color:var(--ok)}
+.tgt{margin-top:12px}.tgt .pbar{margin:6px 0 0;height:8px}.tgt p{margin:0;font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:10px}
+.msgs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.msgs .chip{flex:none;min-height:44px;font-size:15px}
+.paid{margin-top:8px;width:100%}
+nav.tabs button{position:relative}
+.nb{position:absolute;top:4px;left:calc(50% + 6px);min-width:20px;height:20px;border-radius:99px;background:var(--red);color:#1a0f0c;font:700 12px/20px var(--body);text-align:center;padding:0 5px}
+.nb:empty{display:none}
+.tplbox{border:1px solid var(--line);border-radius:4px;padding:10px;margin-top:10px}.tplbox textarea{min-height:150px;font-size:15px}
+.tplbox b{font-size:15px}
+.kbd{font-size:13px;color:var(--mute)}
+@media(min-width:1000px){
+  #t-home.tab{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+  #t-home .hcol{display:grid;gap:14px}
+  .qa{grid-template-columns:1fr 56px 56px}
+}
+@media(min-width:1100px){
+  body.dock main,body.dock header{margin-right:480px;margin-left:0;max-width:none}
+  dialog.dock{position:fixed;inset:0 0 0 auto;width:470px;max-width:470px;height:100vh;max-height:100vh;margin:0;border:0;border-left:1px solid var(--line);border-radius:0;z-index:45;overflow:auto;box-shadow:-8px 0 30px rgba(0,0,0,.35)}
+  body.dock nav.tabs{right:480px}
+}
+
 </style>
 </head>
 <body>
@@ -147,22 +200,33 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 <main>
 <!-- HOME -->
 <div class="tab" id="t-home">
+<div class="hcol">
+<div class="appbar warn" id="oldcopy" hidden><p><b>This is an old copy.</b> Tap Sync first, then use the real app.</p><div class="btnrow"><a class="gold" id="realapp" href="https://thenaturalangle.com/desk-ce04eee564d7/" target="_blank" rel="noopener">Open app</a></div></div>
+<div class="appbar" id="updbar" hidden><p>A new version of Studio Desk is ready.</p><div class="btnrow"><button type="button" class="gold" id="updbtn">Reload</button></div></div>
+<div class="appbar" id="instbar" hidden><p>Put Studio Desk on your home screen. It opens like an app, even without internet.</p><div class="btnrow"><button type="button" class="gold" id="instbtn">Install</button><button type="button" class="ghost" id="instno" aria-label="Not now">Later</button></div></div>
 <div class="sync" id="syncbar" hidden><p id="synctxt"></p><button type="button" class="ghost" id="syncbtn">Sync</button></div>
 <section aria-labelledby="h-today">
-<h2 id="h-today">Today's follow-ups</h2>
+<div class="qhead"><h2 id="h-today">Today's work</h2><span class="prog" id="prog"></span></div>
+<div class="pbar" id="pbar" hidden><i id="pbari"></i></div>
 <div class="list" id="today"></div>
+<details id="donewrap" hidden style="margin-top:10px"><summary id="donesum">Done today</summary><div class="donelist" id="donelist"></div></details>
 </section>
+</div>
+<div class="hcol">
 <button type="button" class="gold" id="h-new" style="min-height:58px;font-size:18px">+ New quote</button>
-<section aria-labelledby="h-month">
-<h2 id="h-month">This month</h2>
-<div class="stats" id="stats"></div>
+<section aria-labelledby="h-money">
+<h2 id="h-money">Money</h2>
+<div class="money" id="money"></div>
+<div class="tgt" id="tgt" hidden></div>
 <span class="lbl">Leads by status (tap to open)</span>
 <div class="filters" id="pipe"></div>
+<details style="margin-top:6px"><summary>This month in detail</summary><div class="stats" id="stats" style="margin-top:6px"></div></details>
 </section>
 <section aria-labelledby="h-shoots">
 <h2 id="h-shoots">Upcoming shoots</h2>
 <div class="list" id="shoots"></div>
 </section>
+</div>
 </div>
 
 <!-- QUOTE -->
@@ -256,7 +320,20 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 <button type="button" class="ghost" id="c-off">Disconnect</button>
 </div>
 <p class="mini" id="c-state"></p>
-<p class="mini" style="opacity:.6">App version: 16 Dec, 3:00 PM</p>
+<p class="mini" style="opacity:.6">App version: 17 Dec, v2 (Today's work)</p>
+</section>
+<section aria-labelledby="h-app">
+<h2 id="h-app">App</h2>
+<p class="hint" style="margin-top:0" id="appstate"></p>
+<div class="acts" style="margin-top:12px"><button type="button" class="gold" id="instbtn2">Install on this device</button></div>
+<label for="s-target">Monthly target (Rs, 0 = hide)</label><input id="s-target" type="number" inputmode="numeric" min="0">
+<p class="kbd" id="kbdhint">Laptop shortcuts: N new quote, / search leads, Esc close a lead.</p>
+</section>
+<section aria-labelledby="h-tpl">
+<h2 id="h-tpl">Messages</h2>
+<p class="hint" style="margin-top:0">Words in curly brackets fill in by themselves: {hi} greeting, {property}, {amount}, {balance}, {date}, {link} quote page, {site} portfolio page, {me}, {brand}.</p>
+<div id="tplbody"></div>
+<button type="button" class="ghost" id="tplreset" style="width:100%;margin-top:12px">Put messages back to the starting text</button>
 </section>
 <section aria-labelledby="h-bk">
 <h2 id="h-bk">Backup</h2>
@@ -282,7 +359,7 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 </main>
 
 <nav class="tabs" aria-label="Main">
-<button type="button" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+<button type="button" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="nb" id="nb"></span>Home</button>
 <button type="button" data-tab="quote"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/></svg>Quote</button>
 <button type="button" data-tab="leads"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3 2.8 3 6"/></svg>Leads</button>
 <button type="button" data-tab="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
@@ -293,10 +370,14 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 <div class="db">
 <label for="l-name">Name</label><input id="l-name" data-f="name" autocomplete="off">
 <div class="grid2">
-<div><label for="l-phone">Phone / WhatsApp</label><input id="l-phone" data-f="phone" type="tel" inputmode="tel" autocomplete="off"></div>
+<div><label for="l-phone">Phone / WhatsApp</label><div style="display:flex;gap:8px"><input id="l-phone" data-f="phone" type="tel" inputmode="tel" autocomplete="off"><button type="button" class="ghost sm" id="l-paste" style="flex:none">Paste</button></div></div>
 <div><label for="l-business">Property / business</label><input id="l-business" data-f="business" autocomplete="off"></div>
 </div>
 <div class="btnrow" style="margin-top:12px"><a class="gold sm" id="l-wa" target="_blank" rel="noopener" href="#">WhatsApp</a><a class="ghost sm" id="l-call" href="#">Call</a><button type="button" class="ghost sm" id="l-quote">Make quote</button></div>
+<span class="lbl">Message to send</span>
+<div class="msgs" id="l-msgs"></div>
+<pre id="l-msg" aria-label="Message preview" style="margin:8px 0"></pre>
+<div class="btnrow"><a class="gold sm" id="l-msgwa" target="_blank" rel="noopener" href="#">Send this on WhatsApp</a><button type="button" class="ghost sm" id="l-msgcp">Copy</button></div>
 <span class="lbl">Status</span>
 <div class="seg" id="l-status"></div>
 <span class="lbl">Next follow-up</span>
@@ -307,6 +388,7 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 <div><label for="l-advance">Advance received (Rs)</label><input id="l-advance" data-f="advance" type="number" inputmode="numeric"></div>
 <div><label for="l-shootDate">Shoot date</label><input id="l-shootDate" data-f="shootDate" type="date"></div>
 </div>
+<button type="button" class="ghost sm paid" id="l-paid" hidden>Paid in full</button>
 <label for="l-notes">Notes</label><textarea id="l-notes" data-f="notes"></textarea>
 <details><summary>More details</summary>
 <div class="grid2">
@@ -328,7 +410,7 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 {
 /* ===== DEFAULT RATES (Settings mein bhi badal sakte hain) ===== */
 const DEFAULTS = {
-  v: 6, advancePct: 25, gstPct: 18, areaPrice: 0, travelOutside: 1500, videos: [1200, 2000, 2800],
+  v: 7, target: 0, advancePct: 25, gstPct: 18, areaPrice: 0, travelOutside: 1500, videos: [1200, 2000, 2800],
   since: '2016', name: 'Hitesh', brand: 'The Natural Angle', contact: 'WhatsApp 9899114998',
   types: {
     hotel: { name: 'Hotel', mode: 'tiers', unit: 'room categories', included: 'Lobby, reception aur exterior',
@@ -343,6 +425,23 @@ const DEFAULTS = {
       packages: [ { name: 'Villa shoot', price: 0, extra: 0, note: '' } ] }
   }
 };
+
+/* ===== MESSAGES (Settings > Messages mein bhi badal sakte hain) ===== */
+const LINKS = { quote: 'https://thenaturalangle.com/interiors-quote.html', site: 'https://thenaturalangle.com/interiors/' };
+const TPL = {
+  price:   ['Price + link', '{hi}\n\nAapki property ke shoot ka price aap yahan turant dekh sakte hain: {link}\n\nProperty type aur rooms ya BHK bata dijiye, main aapko final quote bhej deta hoon.\n\n{me}\n{brand}'],
+  qpage:   ['Saw price', '{hi}\n\nAapne {property} ke shoot ka price dekha tha ({amount}). Koi sawal ho toh zaroor puchiye. Date fix karni ho toh bas din bata dijiye, main slot hold kar dunga.\n\n{me}\n{brand}'],
+  fu1:     ['Follow-up', '{hi}\n\nMaine aapko {property} ke shoot ka quote bheja tha ({amount}). Kya aapne date decide kar li? Aap convenient din bata dijiye, main slot fix kar deta hoon.\n\n{me}\n{brand}'],
+  last:    ['Last message', '{hi}\n\nBas ek last baar check kar raha tha. Agar abhi shoot plan nahi hai toh koi baat nahi. Jab bhi zaroorat ho, mujhe yahin message kar dijiye. Mera kaam yahan dekh sakte hain: {site}\n\n{me}\n{brand}'],
+  nudge:   ['Check in', '{hi}\n\n{Property} ke shoot ke baare mein follow up kar raha tha. Kya main aapke liye koi date hold kar doon?\n\n{me}\n{brand}'],
+  date:    ['Fix date', '{hi}\n\nAdvance ke liye shukriya. {Property} ke shoot ki date fix kar lete hain. Aapke liye kaunsa din theek rahega?\n\n{me}\n{brand}'],
+  confirm: ['Confirm shoot', '{hi}\n\n{date} ko {property} ka shoot confirm hai. Kya aap location pin aur property par milne wale person ka number share kar denge? Shoot se pehle rooms ready rakhiyega: bed set, lights on, extra saaman hata ke.\n\n{me}\n{brand}'],
+  balance: ['Balance', '{hi}\n\n{Property} ke shoot ke liye shukriya. Baaki payment {balance} hai, aap jab convenient ho bhej dijiye.\n\n{me}\n{brand}'],
+  review:  ['Review ask', '{hi}\n\nUmmeed hai photos aapko pasand aaye. Kya aap 2 line mein apna feedback bhej sakte hain? Main use apni website par aapke naam ke saath lagana chahta hoon. Aur kisi property owner ko shoot chahiye ho toh mera number zaroor share kijiye.\n\n{me}\n{brand}']
+};
+/* days to the next follow-up after each message is sent */
+const NEXT = { price: 1, qpage: 2, fu1: 2, last: 14, nudge: 3, date: 2 };
+/* ===== END MESSAGES ===== */
 /* ===== CITIES: add a city here, e.g. { name: 'Goa', travel: 2000 } (travel = charge for shoots outside that city) ===== */
 const CITIES = [ { name: 'Delhi NCR', travel: 1500 } ];
 /* ===== END DEFAULT RATES ===== */
@@ -388,9 +487,13 @@ if ((S.v || 0) < 6) {   // 15 Dec: new BHK ladder + Studio Apartment, same as th
   try { const c = S.types.airbnb.cards.find(x => x.name === 'BHK'); if (c) c.tiers = clone(DEFAULTS.types.airbnb.cards[1].tiers); else S.types.airbnb = clone(DEFAULTS.types.airbnb); } catch(e) { S.types.airbnb = clone(DEFAULTS.types.airbnb); }
   S.types.studio = clone(DEFAULTS.types.studio); S.v = 6; store(KP + 'settings', S);
 }
+if ((S.v || 0) < 7) { S.v = 7; if (S.target == null) S.target = 0; store(KP + 'settings', S); }
+if (!S.tpl || typeof S.tpl !== 'object') S.tpl = {};
+if (S.target == null) S.target = 0;
 if (!Array.isArray(S.cities) || !S.cities.length) S.cities = clone(CITIES).map((c, i) => i === 0 && S.travelOutside != null ? Object.assign(c, { travel: S.travelOutside }) : c);
 for (const k of ['advancePct','gstPct','areaPrice','travelOutside','videos','since','name','brand','contact']) if (S[k] == null) S[k] = clone(DEFAULTS[k]);
 
+try { if (!localStorage.getItem(KP + 'pre-v2') && localStorage.getItem(KP + 'leads')) localStorage.setItem(KP + 'pre-v2', JSON.stringify({ at: new Date().toISOString(), leads: JSON.parse(localStorage.getItem(KP + 'leads')), settings: JSON.parse(localStorage.getItem(KP + 'settings') || 'null') })); } catch(e) {}
 let leads = load(KP + 'leads', null);
 if (!Array.isArray(leads)) {
   const old = load('tna-lead-tracker-v1', null);
@@ -429,7 +532,68 @@ function waUrl(n, t){ const q = t ? encodeURIComponent(t) : '';
   if (IS_PHONE) return wame;
   const ps = []; if (n) ps.push('phone=' + n); if (q) ps.push('text=' + q);
   return 'https://web.whatsapp.com/send' + (ps.length ? '?' + ps.join('&') : ''); }
-function waLink(l){ const n = waNum(l.phone); if (!n) return ''; return waUrl(n, followText(l)); }
+function waLink(l){ const n = waNum(l.phone); if (!n) return ''; return waUrl(n, fill(tplFor(l), l)); }
+
+
+/* ---------- v2: messages ---------- */
+const tplText = k => (S.tpl && S.tpl[k]) || TPL[k][1];
+const realName = n => (n || '').trim() && !/not in records|^no name$/i.test(n || '') ? n.trim() : '';
+const bal = l => Math.max(0, num(l.amount) - num(l.advance));
+function fill(k, l){
+  const n = realName(l.name), prop = (l.business || '').trim();
+  const v = { hi: n ? `Namaste ${n.split(/\s+/)[0]} ji,` : 'Namaste ji,', property: prop || 'aapki property', amount: num(l.amount) ? rs(num(l.amount)) : '',
+    balance: rs(bal(l)), date: l.shootDate ? fmtDate(l.shootDate) : 'Shoot ke din', link: LINKS.quote, site: LINKS.site, me: S.name, brand: S.brand };
+  return tplText(k).replace(/\{(\w+)\}/g, (m, w) => { const key = w.toLowerCase(); if (!(key in v)) return m; const s = String(v[key]); return w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase() ? cap(s) : s; })
+    .replace(/[ \t]*\(\s*\)/g, '').replace(/\n{3,}/g, '\n\n');
+}
+const soon = l => l.shootDate && (l.shootDate === today() || l.shootDate === addDays(1));
+function tplFor(l){
+  const s = l.status || 'New', qp = /^Quote page/.test(l.pkg || ''), fc = l.fuCount || 0;
+  if (soon(l) && !['Shoot done','Delivered','Lost'].includes(s) && l.confirmed !== l.shootDate) return 'confirm';
+  if (s === 'New') return qp ? 'qpage' : 'price';
+  if (s === 'Quoted') return fc >= 2 ? 'last' : qp && fc === 0 ? 'qpage' : 'fu1';
+  if (s === 'Advance paid') return l.shootDate ? 'nudge' : 'date';
+  if (['Shoot done','Delivered'].includes(s) && bal(l) > 0) return 'balance';
+  if (s === 'Delivered') return 'review';
+  return 'nudge';
+}
+/* one item per lead, most urgent first */
+function workItem(l){
+  const s = l.status || 'New', t = today();
+  if (s === 'Lost') return null;
+  if (soon(l) && !['Shoot done','Delivered'].includes(s) && l.confirmed !== l.shootDate)
+    return { kind: 'shoot', p: 0, tpl: 'confirm', why: l.shootDate === t ? 'Shoot today' : 'Shoot tomorrow', act: 'Confirm shoot' };
+  if (l.fresh || (s === 'New' && !l.lastFU && (!l.nextFU || l.nextFU <= t)))
+    return { kind: 'new', p: 1, tpl: tplFor(l), why: l.fresh ? 'New lead, reply first' : 'New lead, send the price', act: tplFor(l) === 'price' ? 'Send price + link' : 'Send message' };
+  if (isDue(l)) {
+    const d = Math.round((pd(t) - pd(l.nextFU)) / 864e5), k = tplFor(l);
+    return { kind: d > 0 ? 'over' : 'fu', p: d > 0 ? 2 : 3, tpl: k, why: d > 0 ? `Follow-up ${d} day${d > 1 ? 's' : ''} late` : 'Follow-up today', act: k === 'last' ? 'Send last message' : 'Send follow-up', late: d };
+  }
+  if (['Shoot done','Delivered'].includes(s) && bal(l) > 0 && (!l.balNext || l.balNext <= t))
+    return { kind: 'money', p: 4, tpl: 'balance', why: `${rs(bal(l))} to collect`, act: 'Ask for balance' };
+  if (s === 'Delivered' && !l.reviewAsked)
+    return { kind: 'review', p: 5, tpl: 'review', why: 'Ask for a review and referral', act: 'Ask for review' };
+  return null;
+}
+function todayWork(){
+  return leads.map(l => ({ l, w: workItem(l) })).filter(x => x.w)
+    .sort((a, b) => (a.w.p - b.w.p) || ((b.w.late || 0) - (a.w.late || 0)) || (a.l.nextFU || '').localeCompare(b.l.nextFU || ''));
+}
+/* what a sent message changes; snapshot kept so Undo puts it back */
+const UNDO_KEYS = ['nextFU','status','fuCount','lastFU','confirmed','balNext','reviewAsked','fresh','actOn','actWhat','advance','advanceOn'];
+function snap(l){ const o = {}; UNDO_KEYS.forEach(k => o[k] = l[k]); return o; }
+function markSent(l, k, what){
+  l.undo = snap(l);
+  l.lastFU = today(); l.fuCount = (l.fuCount || 0) + (['qpage','fu1','last','nudge','price','date'].includes(k) ? 1 : 0);
+  delete l.fresh;
+  if (k === 'confirm') l.confirmed = l.shootDate;
+  else if (k === 'balance') l.balNext = addDays(3);
+  else if (k === 'review') l.reviewAsked = today();
+  else if (NEXT[k] != null && !CLOSED.includes(l.status)) l.nextFU = addDays(NEXT[k]);
+  l.actOn = today(); l.actWhat = what || (TPL[k] ? TPL[k][0] + ' sent' : 'Done');
+  l.updated = Date.now(); saveLeads();
+}
+function undoLead(l){ if (!l || !l.undo) return; const u = l.undo; UNDO_KEYS.forEach(k => { if (u[k] === undefined) delete l[k]; else l[k] = u[k]; }); delete l.undo; l.updated = Date.now(); saveLeads(); }
 
 /* ---------- tabs ---------- */
 function show(t){
@@ -440,7 +604,7 @@ function show(t){
   if (t === 'home') renderHome();
   if (t === 'leads') renderLeads();
   if (t === 'quote') render();
-  if (t === 'set') drawSettings();
+  if (t === 'set') { drawSettings(); drawTpl(); }
   window.scrollTo(0, 0);
 }
 document.querySelector('nav.tabs').onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.tab); };
@@ -459,14 +623,58 @@ function leadCard(l, opts = {}){
   ${opts.actions ? `<div class="btnrow"><a class="gold sm" ${wa ? `href="${esc(wa)}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>WhatsApp</a><a class="ghost sm" ${tel ? `href="tel:${esc(tel)}"` : 'aria-disabled="true"'}>Call</a><button type="button" class="ghost sm" data-fdone="${esc(l.id)}">Done, next in 3 days</button></div>${!tel ? '<small>No number yet. Open the lead to add it.</small>' : ''}` : ''}</div>`;
 }
 function monthOf(s){ return (s || '').slice(0, 7); }
+
+function workCard(l, w){
+  const n = waNum(l.phone), tel = telNum(l.phone);
+  const sub = [l.business, l.area].filter(Boolean).join(' · ');
+  const info = [];
+  if (num(l.amount)) info.push('Quote ' + rs(num(l.amount)));
+  if (num(l.advance)) info.push('Paid ' + rs(num(l.advance)));
+  if (l.shootDate) info.push('Shoot ' + fmtShort(l.shootDate));
+  if (l.lastFU) info.push('Last message ' + fmtShort(l.lastFU));
+  const main = n ? `<a class="gold" data-send="${esc(l.id)}" data-k="${esc(w.tpl)}" href="${esc(waUrl(n, fill(w.tpl, l)))}" target="_blank" rel="noopener">${esc(w.act)}</a>`
+                 : `<button type="button" class="gold" data-open="${esc(l.id)}">Add number</button>`;
+  const later = w.kind === 'money' ? `<button type="button" class="ghost sm" data-paid="${esc(l.id)}">Paid in full</button><button type="button" class="ghost sm" data-bal="${esc(l.id)}|3">Ask in 3 days</button><button type="button" class="ghost sm" data-bal="${esc(l.id)}|7">In 1 week</button>`
+    : w.kind === 'review' ? `<button type="button" class="ghost sm" data-skip="${esc(l.id)}">Don't ask</button><button type="button" class="ghost sm" data-open="${esc(l.id)}">Open lead</button>`
+    : w.kind === 'shoot' ? `<button type="button" class="ghost sm" data-conf="${esc(l.id)}">Already confirmed</button><button type="button" class="ghost sm" data-open="${esc(l.id)}">Open lead</button>`
+    : `<button type="button" class="ghost sm" data-snooze="${esc(l.id)}|1">Tomorrow</button><button type="button" class="ghost sm" data-snooze="${esc(l.id)}|3">3 days</button><button type="button" class="ghost sm" data-snooze="${esc(l.id)}|7">1 week</button><button type="button" class="ghost sm" data-lost="${esc(l.id)}" style="color:var(--red)">Lost</button>`;
+  return `<div class="qi k-${w.kind}"><div class="top" data-open="${esc(l.id)}" role="button" tabindex="0"><div><span class="why">${esc(w.why)}</span><b>${esc(realName(l.name) || l.business || 'No name')}</b>${sub && realName(l.name) ? `<small>${esc(sub)}</small>` : ''}${info.length ? `<small>${esc(info.join(' · '))}</small>` : ''}</div>${badge(l.status || 'New')}</div>
+  <div class="qa">${main}<a class="ic" ${tel ? `href="tel:${esc(tel)}"` : 'aria-disabled="true"'} aria-label="Call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><button type="button" class="ic" data-later="${esc(l.id)}" aria-label="Later or other options" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></button></div>
+  <div class="later" id="lt-${esc(l.id)}" hidden>${later}</div></div>`;
+}
+function moneyNow(){
+  const m = today().slice(0, 7);
+  const openQ = leads.filter(l => ['New','Replied','Quoted','On hold'].includes(l.status) && num(l.amount));
+  const coll = leads.filter(l => ['Advance paid','Shoot done','Delivered'].includes(l.status) && bal(l) > 0);
+  const booked = leads.filter(l => ['Advance paid','Shoot done','Delivered'].includes(l.status) && num(l.amount) && (monthOf(l.advanceOn) === m || monthOf(l.shootDate) === m));
+  return { openQ, coll, booked, sum: (a, f) => a.reduce((s, l) => s + f(l), 0) };
+}
+
 const SPECIAL = {
+  '@open': ['Open quotes', l => ['New','Replied','Quoted','On hold'].includes(l.status) && num(l.amount)],
+  '@coll': ['To collect', l => ['Advance paid','Shoot done','Delivered'].includes(l.status) && bal(l) > 0],
+  '@book': ['Booked this month', l => moneyNow().booked.includes(l)],
   '@qm': ['Quoted this month', l => num(l.amount) && monthOf(l.quotedOn || l.dateIn) === today().slice(0, 7)],
   '@am': ['Advance this month', l => num(l.advance) && monthOf(l.advanceOn || l.dateIn) === today().slice(0, 7)]
 };
 const inFilter = (l, f) => f === 'All' ? true : f === 'Open' ? !CLOSED.includes(l.status) : SPECIAL[f] ? SPECIAL[f][1](l) : l.status === f;
 function renderHome(){
-  const due = leads.filter(isDue).sort((a, b) => a.nextFU.localeCompare(b.nextFU));
-  $('today').innerHTML = due.length ? due.map(l => leadCard(l, { actions: true })).join('') : `<p class="empty">No follow-ups due today.</p>`;
+  const work = todayWork(), done = leads.filter(l => l.actOn === today());
+  const total = work.length + done.length;
+  $('today').innerHTML = work.length ? work.map(x => workCard(x.l, x.w)).join('') : `<p class="empty">${done.length ? 'All done for today. Nice work.' : 'Nothing due today. A good day to post a reel or pitch a hotel.'}</p>`;
+  $('prog').innerHTML = total ? `<b>${done.length} done</b> · ${work.length} left` : '';
+  $('pbar').hidden = !total; $('pbari').style.width = total ? Math.round(done.length / total * 100) + '%' : '0';
+  $('donewrap').hidden = !done.length; $('donesum').textContent = `Done today (${done.length})`;
+  $('donelist').innerHTML = done.map(l => `<div class="dn"><span>${esc(realName(l.name) || l.business || 'No name')} · ${esc(l.actWhat || 'Done')}</span>${l.undo ? `<button type="button" data-undo="${esc(l.id)}">Undo</button>` : ''}</div>`).join('');
+  $('nb').textContent = work.length ? String(work.length) : '';
+  const mn = moneyNow();
+  $('money').innerHTML = [['In open quotes', mn.sum(mn.openQ, l => num(l.amount)), `${mn.openQ.length} lead${mn.openQ.length === 1 ? '' : 's'}`, '@open', ''],
+    ['To collect', mn.sum(mn.coll, bal), `${mn.coll.length} client${mn.coll.length === 1 ? '' : 's'}`, '@coll', 'c'],
+    ['Booked this month', mn.sum(mn.booked, l => num(l.amount)), `${mn.booked.length} shoot${mn.booked.length === 1 ? '' : 's'}`, '@book', '']]
+    .map(([k, v, s, f, c]) => `<button type="button" class="${c}" data-pf="${f}"><span>${k} ›</span><b>${rs(v)}</b><span>${s}</span></button>`).join('');
+  const tg = num(S.target), bk = mn.sum(mn.booked, l => num(l.amount));
+  $('tgt').hidden = !tg;
+  if (tg) $('tgt').innerHTML = `<p><span>Month target ${rs(tg)}</span><span>${Math.min(100, Math.round(bk / tg * 100))}%</span></p><div class="pbar"><i style="width:${Math.min(100, bk / tg * 100)}%"></i></div>`;
   const m = today().slice(0, 7);
   const q = leads.filter(l => num(l.amount) && monthOf(l.quotedOn || l.dateIn) === m);
   const a = leads.filter(l => num(l.advance) && monthOf(l.advanceOn || l.dateIn) === m);
@@ -486,9 +694,27 @@ function renderHome(){
 }
 $('h-new').onclick = () => { newQuote(); show('quote'); };
 const openFilter = e => { const b = e.target.closest('[data-pf]'); if (b) { filter = b.dataset.pf; $('search').value = ''; show('leads'); scrollTo(0, 0); } };
-$('pipe').onclick = openFilter; $('stats').onclick = openFilter;
+$('pipe').onclick = openFilter; $('stats').onclick = openFilter; $('money').onclick = openFilter;
 document.addEventListener('click', e => {
-  const o = e.target.closest('[data-open]'); if (o) { openLead(o.dataset.open); return; }
+  const o = e.target.closest('[data-open]'); if (o && !e.target.closest('[data-send],[data-later]')) { openLead(o.dataset.open); return; }
+  const s = e.target.closest('[data-send]');
+  if (s) { const l = leads.find(x => x.id === s.dataset.send); if (l) { const k = s.dataset.k; markSent(l, k); flash(l.nextFU && NEXT[k] != null ? `Sent. Next follow-up ${fmtShort(l.nextFU)}` : 'Marked as done'); setTimeout(() => { renderHome(); renderLeads(); }, 300); } return; }
+  const lt = e.target.closest('[data-later]');
+  if (lt) { const box = $('lt-' + lt.dataset.later); if (box) { box.hidden = !box.hidden; lt.setAttribute('aria-expanded', String(!box.hidden)); } return; }
+  const sz = e.target.closest('[data-snooze]');
+  if (sz) { const [id, d] = sz.dataset.snooze.split('|'); const l = leads.find(x => x.id === id); if (l) { l.undo = snap(l); delete l.fresh; l.nextFU = addDays(+d); l.actOn = today(); l.actWhat = 'Moved to ' + fmtShort(l.nextFU); l.updated = Date.now(); saveLeads(); flash('Follow-up ' + fmtShort(l.nextFU)); renderHome(); renderLeads(); } return; }
+  const bl = e.target.closest('[data-bal]');
+  if (bl) { const [id, d] = bl.dataset.bal.split('|'); const l = leads.find(x => x.id === id); if (l) { l.undo = snap(l); l.balNext = addDays(+d); l.actOn = today(); l.actWhat = 'Balance ask on ' + fmtShort(l.balNext); saveLeads(); renderHome(); } return; }
+  const pf = e.target.closest('[data-paid]');
+  if (pf) { const l = leads.find(x => x.id === pf.dataset.paid); if (l) { l.undo = snap(l); l.advance = num(l.amount); l.actOn = today(); l.actWhat = 'Paid in full'; l.updated = Date.now(); saveLeads(); flash('Marked paid in full'); renderHome(); renderLeads(); } return; }
+  const sk = e.target.closest('[data-skip]');
+  if (sk) { const l = leads.find(x => x.id === sk.dataset.skip); if (l) { l.undo = snap(l); l.reviewAsked = 'skip'; l.actOn = today(); l.actWhat = 'Review skipped'; saveLeads(); renderHome(); } return; }
+  const cf = e.target.closest('[data-conf]');
+  if (cf) { const l = leads.find(x => x.id === cf.dataset.conf); if (l) { l.undo = snap(l); l.confirmed = l.shootDate; l.actOn = today(); l.actWhat = 'Shoot confirmed'; saveLeads(); renderHome(); } return; }
+  const ls = e.target.closest('[data-lost]');
+  if (ls) { const l = leads.find(x => x.id === ls.dataset.lost); if (l) { l.undo = snap(l); l.status = 'Lost'; l.nextFU = ''; l.actOn = today(); l.actWhat = 'Marked Lost'; l.updated = Date.now(); saveLeads(); openLead(l.id); flash('Lost. Pick the reason.'); } return; }
+  const un = e.target.closest('[data-undo]');
+  if (un) { const l = leads.find(x => x.id === un.dataset.undo); if (l) { undoLead(l); flash('Undone'); renderHome(); renderLeads(); } return; }
   const f = e.target.closest('[data-fdone]');
   if (f) { const l = leads.find(x => x.id === f.dataset.fdone); if (l) { l.nextFU = addDays(3); l.updated = Date.now(); saveLeads(); flash(`Next follow-up ${fmtShort(l.nextFU)}`); renderHome(); renderLeads(); } }
 });
@@ -512,13 +738,18 @@ $('newlead').onclick = () => { const l = { id: uid(), dateIn: today(), name: '',
 $('l-source').innerHTML = SOURCES.map(s => `<option>${esc(s)}</option>`).join('');
 function openLead(id, isNew){
   const l = leads.find(x => x.id === id); if (!l) return;
+  if (editing && editing !== l && !editing.name && !editing.phone && !editing.business && !editing.notes) { leads = leads.filter(x => x !== editing); saveLeads(); }
   if (l.fresh) { delete l.fresh; saveLeads(); }
+  msgK = '';
   editing = l;
   $('led-h').textContent = isNew ? 'New lead' : 'Lead';
   document.querySelectorAll('#led [data-f]').forEach(i => { i.value = l[i.dataset.f] ?? ''; });
   if (l.source && !SOURCES.includes(l.source)) $('l-source').insertAdjacentHTML('beforeend', `<option>${esc(l.source)}</option>`), $('l-source').value = l.source;
   drawLeadBits();
-  try { $('led').showModal(); } catch(e) { $('led').setAttribute('open', ''); }
+  const wide = matchMedia('(min-width:1100px)').matches;
+  $('led').classList.toggle('dock', wide); document.body.classList.toggle('dock', wide);
+  if (!$('led').open) { try { wide ? $('led').show() : $('led').showModal(); } catch(e) { $('led').setAttribute('open', ''); } }
+  $('led').querySelector('.db').scrollTop = 0; $('led').scrollTop = 0;
   if (isNew) setTimeout(() => $('l-name').focus(), 50);
 }
 function drawLeadBits(){
@@ -526,6 +757,9 @@ function drawLeadBits(){
   $('l-status').innerHTML = STATUSES.map(s => `<button type="button" data-s="${esc(s)}" aria-pressed="${l.status === s}">${esc(s)}</button>`).join('');
   setLink($('l-wa'), waLink(l));
   setLink($('l-call'), telNum(l.phone) ? 'tel:' + telNum(l.phone) : '');
+  drawMsg();
+  $('l-paid').hidden = !(num(l.amount) && bal(l) > 0 && ['Advance paid','Shoot done','Delivered'].includes(l.status));
+  $('l-paid').textContent = `Paid in full (${rs(num(l.amount))})`;
 }
 $('led').addEventListener('input', e => {
   const i = e.target, f = i.dataset.f; if (!f || !editing) return;
@@ -545,11 +779,33 @@ document.querySelectorAll('[data-fu]').forEach(b => b.onclick = () => {
   editing.nextFU = b.dataset.fu === '-' ? '' : addDays(+b.dataset.fu); $('l-nextFU').value = editing.nextFU;
   saveLeads(); flash(editing.nextFU ? 'Follow-up ' + fmtShort(editing.nextFU) : 'Follow-up removed');
 });
+
+let msgK = '';
+function drawMsg(){
+  const l = editing; if (!l) return;
+  if (!msgK || !TPL[msgK]) msgK = tplFor(l);
+  $('l-msgs').innerHTML = Object.keys(TPL).map(k => `<button type="button" class="chip" data-m="${k}" aria-pressed="${k === msgK}">${esc(TPL[k][0])}</button>`).join('');
+  const t = fill(msgK, l); $('l-msg').textContent = t;
+  const n = waNum(l.phone);
+  setLink($('l-msgwa'), n ? waUrl(n, t) : '');
+  $('l-msgwa').textContent = n ? 'Send this on WhatsApp' : 'Add a number to send';
+}
+$('l-msgs').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { msgK = b.dataset.m; drawMsg(); } };
+$('l-msgwa').onclick = () => { if (!editing) return; markSent(editing, msgK, TPL[msgK][0] + ' sent'); $('l-nextFU').value = editing.nextFU || ''; setTimeout(drawLeadBits, 300); flash(editing.nextFU && NEXT[msgK] != null ? `Sent. Next follow-up ${fmtShort(editing.nextFU)}` : 'Sent'); };
+$('l-msgcp').onclick = async () => { try { await navigator.clipboard.writeText($('l-msg').textContent); flash('Message copied'); } catch(e) { const rg = document.createRange(); rg.selectNodeContents($('l-msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); flash('Text selected, now copy it'); } };
+$('l-paid').onclick = () => { if (!editing) return; editing.undo = snap(editing); editing.advance = num(editing.amount); if (!editing.advanceOn) editing.advanceOn = today(); editing.actOn = today(); editing.actWhat = 'Paid in full'; editing.updated = Date.now(); $('l-advance').value = editing.advance; saveLeads(); drawLeadBits(); flash('Marked paid in full'); };
+function phoneFrom(t){ const m = String(t || '').replace(/[\s().-]/g, '').match(/(?:\+?91|0)?([6-9]\d{9})(?!\d)/); return m ? m[1] : ''; }
+$('l-paste').onclick = async () => {
+  let t = ''; try { t = await navigator.clipboard.readText(); } catch(e) { flash('Allow paste, or long-press the box and paste'); $('l-phone').focus(); return; }
+  const p = phoneFrom(t); if (!p) { flash('No phone number found in what you copied'); return; }
+  editing.phone = p; $('l-phone').value = p; editing.updated = Date.now(); saveLeads(); drawLeadBits(); flash('Number added');
+};
 function closeLead(){
   if (editing && !editing.name && !editing.phone && !editing.business && !editing.notes) { leads = leads.filter(l => l !== editing); saveLeads(); }
   editing = null; $('l-del').dataset.sure = '';
   $('l-del').textContent = 'Delete lead';
   if ($('led').open) { try { $('led').close(); } catch(e) { $('led').removeAttribute('open'); } }
+  document.body.classList.remove('dock');
   renderHome(); renderLeads();
 }
 $('led-done').onclick = closeLead;
@@ -740,6 +996,17 @@ function buildSheet(no){
     ${body}<p class="sh-foot">${esc(S.name)} · ${esc(S.brand)} · ${esc(S.contact)}</p>`;
 }
 
+
+function drawTpl(){
+  $('tplbody').innerHTML = Object.entries(TPL).map(([k, [name]]) => `<div class="tplbox"><b>${esc(name)}</b><textarea data-tpl="${k}" aria-label="${esc(name)} message">${esc(tplText(k))}</textarea></div>`).join('');
+  $('s-target').value = S.target || '';
+  const sa = matchMedia('(display-mode: standalone)').matches;
+  $('appstate').textContent = sa ? 'Installed. You are using Studio Desk as an app.' : 'Open Studio Desk from your home screen for the fastest start.';
+  $('instbtn2').hidden = sa || !instEvt;
+}
+$('tplbody').addEventListener('input', e => { const k = e.target.dataset.tpl; if (!k) return; S.tpl[k] = e.target.value === TPL[k][1] ? undefined : e.target.value; if (S.tpl[k] === undefined) delete S.tpl[k]; store(KP + 'settings', S); });
+$('tplreset').onclick = () => { const b = $('tplreset'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Sure? Tap again'; return; } S.tpl = {}; store(KP + 'settings', S); b.dataset.sure = ''; b.textContent = 'Put messages back to the starting text'; drawTpl(); flash('Messages reset'); };
+$('s-target').oninput = () => { S.target = num($('s-target').value); store(KP + 'settings', S); };
 /* ---------- settings: rates ---------- */
 function drawSettings(){
   let h = `<div class="grid2">
@@ -789,7 +1056,7 @@ $('sbody').addEventListener('click', e => {
   else if (d.rc != null) { if (S.cities.length > 1) S.cities.splice(+d.rc, 1); }
   else if (b.id === 'addcity') S.cities.push({ name: 'New city', travel: 0 });
   else if (d.ap) S.types[d.ap].packages.push({ name: 'New package', price: 0, extra: 0, note: '' });
-  else if (b.id === 'reset') { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Sure? Tap again'; return; } S = clone(DEFAULTS); flash('Rates reset'); }
+  else if (b.id === 'reset') { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Sure? Tap again'; return; } S = Object.assign(clone(DEFAULTS), { tpl: S.tpl || {}, target: S.target || 0 }); flash('Rates reset'); }
   else return;
   store(KP + 'settings', S); drawSettings();
 });
@@ -990,7 +1257,45 @@ drawSync();
 if (C.url && C.key) setTimeout(() => sync(true), 800);
 setInterval(() => { if (!syncing) drawSync(); }, 60000);
 
+
+/* ---------- v2: app shell ---------- */
+let instEvt = null;
+const TEST_COPY = false;
+const HOSTED = /(^|\.)thenaturalangle\.com$/.test(location.hostname) && /^\/desk-ce04eee564d7\//.test(location.pathname);
+if (!HOSTED && !TEST_COPY) $('oldcopy').hidden = false;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEvt = e; if (!load(KP + 'instno', 0) || Date.now() - load(KP + 'instno', 0) > 7 * 864e5) $('instbar').hidden = false; if (tab === 'set') drawTpl(); });
+addEventListener('appinstalled', () => { $('instbar').hidden = true; instEvt = null; flash('Installed. Open it from your home screen.'); });
+const doInstall = async () => { if (!instEvt) { flash('Chrome menu (⋮) > Add to Home screen > Install'); return; } instEvt.prompt(); try { await instEvt.userChoice; } catch(e) {} instEvt = null; $('instbar').hidden = true; if (tab === 'set') drawTpl(); };
+$('instbtn').onclick = doInstall; $('instbtn2').onclick = doInstall;
+$('instno').onclick = () => { $('instbar').hidden = true; store(KP + 'instno', Date.now()); };
+$('updbtn').onclick = () => location.reload();
+if ('serviceWorker' in navigator && location.protocol === 'https:' && HOSTED) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'updated') $('updbar').hidden = false; });
+}
+/* Android share: WhatsApp or Contacts > Share > Studio Desk makes a new lead */
+(() => {
+  const p = new URLSearchParams(location.search); if (!p.has('share')) return;
+  const text = [p.get('title'), p.get('text'), p.get('url')].filter(Boolean).join('\n').trim();
+  history.replaceState(null, '', location.pathname);
+  if (!text) return;
+  const ph = phoneFrom(text);
+  const first = text.split('\n').map(s => s.trim()).find(s => s && !/\d{6,}/.test(s.replace(/\s/g, ''))) || '';
+  const dup = ph && leads.find(l => waNum(l.phone) === waNum(ph));
+  if (dup) { setTimeout(() => { openLead(dup.id); flash('This number is already a lead'); }, 300); return; }
+  const l = { id: uid(), dateIn: today(), name: first.slice(0, 60), business: '', area: '', source: 'WhatsApp', phone: ph, email: '', pkg: '', amount: '', status: 'New', advance: '', shootDate: '', nextFU: today(), notes: text.slice(0, 500) };
+  leads.unshift(l); saveLeads(); setTimeout(() => { openLead(l.id, true); flash('New lead from share. Check the name.'); }, 300);
+})();
+/* laptop keys */
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,select') || e.ctrlKey || e.metaKey || e.altKey) { if (e.key === 'Escape' && $('led').open && $('led').classList.contains('dock')) closeLead(); return; }
+  if (e.key === 'Escape' && $('led').open) closeLead();
+  else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); newQuote(); show('quote'); }
+  else if (e.key === '/') { e.preventDefault(); show('leads'); $('search').focus(); }
+});
+
 show(load(KP + 'tab', 'home') === 'quote' ? 'quote' : 'home');
+if (location.hash === '#quote') { history.replaceState(null, '', location.pathname); newQuote(); show('quote'); }
 document.querySelector('nav.tabs').addEventListener('click', () => store(KP + 'tab', tab));
 }
 </script>
