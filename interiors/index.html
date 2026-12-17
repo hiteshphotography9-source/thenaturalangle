@@ -636,6 +636,16 @@ h2{font-weight:400!important;letter-spacing:-.022em!important}
 .words .q figcaption b{font-weight:600;letter-spacing:.02em}
 .words .q figcaption span{color:var(--mute);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:800px){.words .qs{grid-template-columns:1fr}}
+/* v11: hero never runs under the header on short screens */
+.hero{height:auto!important;min-height:max(100svh,620px)!important;display:flex!important;flex-direction:column;justify-content:flex-end}
+.hero .in{position:relative!important;inset:auto!important;width:100%;padding-top:clamp(112px,16vh,160px)!important}
+.hero h1{font-size:clamp(40px,min(6.2vw,9.6vh),118px)!important}
+.hero .kick{margin-bottom:clamp(12px,2.4vh,22px)}
+.hero .ctas{margin-top:clamp(18px,3.4vh,30px)}
+@media(max-height:760px) and (min-width:701px){.hero .lead{font-size:16px!important}.hero h1{margin-bottom:16px!important}.hero .cue{display:none!important}}
+@media(max-width:700px){.hero .in{padding-top:96px!important}.hero h1{font-size:clamp(36px,min(11vw,6.6vh),58px)!important}}
+.drawer{overflow-y:auto;visibility:hidden;transition:transform .6s var(--ease),visibility 0s linear .6s}
+.drawer.open{visibility:visible;transition:transform .6s var(--ease),visibility 0s}
 </style>
 </head>
 <body class="no-js">
