@@ -149,7 +149,7 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 /* ===== v2 ===== */
 .appbar{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #5A4B28;background:var(--goldl);border-radius:6px;padding:10px 12px}
 .appbar p{margin:0;font-size:15px;color:var(--ink)}.appbar .btnrow{flex:none}.appbar .gold,.appbar .ghost{min-height:44px;padding:4px 14px}
-.appbar.warn{border-color:#5A3027;background:#1E1613}
+.appbar.warn{border-color:#5A3027;background:#1E1613}.appbar[hidden]{display:none}
 .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.qhead h2{margin:0}
 .prog{font-size:14px;color:var(--soft)}.prog b{color:var(--ok)}
 .pbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 12px}.pbar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
@@ -324,7 +324,7 @@ nav.tabs button{position:relative}
 <p class="mini" id="c-state"></p>
 <button type="button" class="ghost" id="c-qr" style="width:100%;margin-top:6px" hidden>Connect your phone with a QR code</button>
 <div class="qrbox" id="qrbox" hidden><div class="qrimg" id="qrimg" aria-label="QR code to connect a phone"></div><p><b>Scan this with your phone camera or Google Lens.</b> Studio Desk opens already connected. Scan only with your own phone: this code holds your key.</p><p class="mini" id="qrleft"></p><button type="button" class="ghost" id="qrhide">Hide code</button></div>
-<p class="mini" style="opacity:.6">App version: 17 Dec, v2 + Lost reasons + QR setup</p>
+<p class="mini" style="opacity:.6">App version: 17 Dec, v2.1 (fix: 217 count, banners)</p>
 </section>
 <section aria-labelledby="h-app">
 <h2 id="h-app">App</h2>
@@ -564,7 +564,7 @@ function fill(k, l){
 }
 const soon = l => l.shootDate && (l.shootDate === today() || l.shootDate === addDays(1));
 function tplFor(l){
-  const s = l.status || 'New', qp = /^Quote page/.test(l.pkg || ''), fc = l.fuCount || 0;
+  const s = l.status || 'New', qp = /^Quote page:/.test(l.pkg || ''), fc = l.fuCount || 0;
   if (soon(l) && !['Shoot done','Delivered','Lost'].includes(s) && l.confirmed !== l.shootDate) return 'confirm';
   if (s === 'New') return qp ? 'qpage' : 'price';
   if (s === 'Quoted') return fc >= 2 ? 'last' : qp && fc === 0 ? 'qpage' : 'fu1';
@@ -579,8 +579,9 @@ function workItem(l){
   if (s === 'Lost') return null;
   if (soon(l) && !['Shoot done','Delivered'].includes(s) && l.confirmed !== l.shootDate)
     return { kind: 'shoot', p: 0, tpl: 'confirm', why: l.shootDate === t ? 'Shoot today' : 'Shoot tomorrow', act: 'Confirm shoot' };
-  if (l.fresh || (s === 'New' && !l.lastFU && (!l.nextFU || l.nextFU <= t)))
-    return { kind: 'new', p: 1, tpl: tplFor(l), why: l.fresh ? 'New lead, reply first' : 'New lead, send the price', act: tplFor(l) === 'price' ? 'Send price + link' : 'Send message' };
+  /* only a brand-new quote-page lead (last 2 days) or a New lead with no message yet; leads that only came over from the sheet are not new work */
+  if ((l.fresh && /^Quote page:/.test(l.pkg || '') && (l.dateIn || '') >= addDays(-2) && ['New','Replied','Quoted'].includes(s)) || (s === 'New' && !l.lastFU && (!l.nextFU || l.nextFU <= t)))
+    return { kind: 'new', p: 1, tpl: tplFor(l), why: l.fresh && s !== 'New' ? 'New quote-page lead, reply first' : 'New lead, send the price', act: tplFor(l) === 'price' ? 'Send price + link' : 'Send message' };
   if (isDue(l)) {
     const d = Math.round((pd(t) - pd(l.nextFU)) / 864e5), k = tplFor(l);
     return { kind: d > 0 ? 'over' : 'fu', p: d > 0 ? 2 : 3, tpl: k, why: d > 0 ? `Follow-up ${d} day${d > 1 ? 's' : ''} late` : 'Follow-up today', act: k === 'last' ? 'Send last message' : 'Send follow-up', late: d };
