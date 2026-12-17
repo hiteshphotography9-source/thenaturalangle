@@ -23,8 +23,61 @@ if(document.readyState==='complete')setTimeout(go,1500);else addEventListener('l
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://thenaturalangle.com/interiors/">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does hotel photography cost?", "acceptedAnswer": {"@type": "Answer", "text": "Less than most owners expect, and far less than one month of rooms sold at a discount. Packages are built for every size of property, from a 15-room hotel in Paharganj to a full resort. Send your number of room types on WhatsApp and you get an exact, fixed quote within 2-3 hours. No hidden charges."}}, {"@type": "Question", "name": "How does it work?", "acceptedAnswer": {"@type": "Answer", "text": "Three steps. 1. WhatsApp me your listing link and get a free audit with a fixed quote within 2-3 hours. 2. On session day I style and light every room, planned around your occupancy. 3. Hand-edited, listing-ready photos land in a shared folder within 3 days."}}, {"@type": "Question", "name": "How fast will I get my photos?", "acceptedAnswer": {"@type": "Answer", "text": "Final, hand-edited photos are delivered within 3 days of the session, in a shared folder you can download from anywhere. Need them sooner for a launch or an OTA deadline? Mention it when you enquire."}}, {"@type": "Question", "name": "Will the photo session disturb my guests or staff?", "acceptedAnswer": {"@type": "Answer", "text": "No. The session is planned room by room around your occupancy. Vacant rooms first, public areas at quiet hours. Check-ins, housekeeping and service carry on as normal."}}, {"@type": "Question", "name": "How long does the session take on the day?", "acceptedAnswer": {"@type": "Answer", "text": "Most hotels are covered in a few hours on a single day. Larger properties and resorts are planned in advance so nothing is rushed."}}, {"@type": "Question", "name": "Do I need to prepare the rooms?", "acceptedAnswer": {"@type": "Answer", "text": "Just keep them clean and made up. I style every frame myself: straightening linen, placing cushions, adjusting curtains and lights, and moving clutter out of frame. You will get a short checklist before the session."}}, {"@type": "Question", "name": "Will the photos work on MakeMyTrip, Booking.com and Google?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every photo is delivered in the right sizes for OTAs, Google Business Profile, Airbnb, your website and print. They are ready to upload the same day you receive them."}}, {"@type": "Question", "name": "Do you over-edit or fake the rooms?", "acceptedAnswer": {"@type": "Answer", "text": "Never. Guests who feel misled leave bad reviews. I correct light, colour and lines so the room looks exactly as good as it is in real life, at its best moment."}}, {"@type": "Question", "name": "What is the free photo audit?", "acceptedAnswer": {"@type": "Answer", "text": "Send your listing link on WhatsApp. I review your current photos and tell you honestly what is costing you clicks and what to fix first, with a fixed quote. No obligation to book."}}, {"@type": "Question", "name": "Can you photograph restaurants, offices and homes too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Alongside hotels I have photographed restaurants, corporate offices and residential projects, including work for Rajan Wadhwa Associates."}}, {"@type": "Question", "name": "Do you travel outside Delhi?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, across India. I have worked from Delhi NCR to Uttarakhand and Maharashtra, including V Resorts properties. Travel is planned into your quote upfront."}}, {"@type": "Question", "name": "Can I use the photos for ads and print?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The photos are yours to use on your listings, website, social media, ads, brochures and signage."}}]}</script>
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does hotel photography cost?", "acceptedAnswer": {"@type": "Answer", "text": "Less than most owners expect, and far less than one month of rooms sold at a discount. Packages are built for every size of property, from a 15-room hotel in Paharganj to a full resort. Send your number of room types on WhatsApp and you get an exact, fixed quote within 2-3 hours. No hidden charges."}}, {"@type": "Question", "name": "How does it work?", "acceptedAnswer": {"@type": "Answer", "text": "Three steps. 1. WhatsApp me your listing link and get a free audit with a fixed quote within 2-3 hours. 2. On session day I style and light every room, planned around your occupancy. 3. Hand-edited, listing-ready photos land in a shared folder within 3 days."}}, {"@type": "Question", "name": "How fast will I get my photos?", "acceptedAnswer": {"@type": "Answer", "text": "Final, hand-edited photos are delivered within 3 days of the session, in a shared folder you can download from anywhere. Need them sooner for a launch or an OTA deadline? Mention it when you enquire."}}, {"@type": "Question", "name": "Will the photo session disturb my guests or staff?", "acceptedAnswer": {"@type": "Answer", "text": "No. The session is planned room by room around your occupancy. Vacant rooms first, public areas at quiet hours. Check-ins, housekeeping and service carry on as normal."}}, {"@type": "Question", "name": "Do you over-edit or fake the rooms?", "acceptedAnswer": {"@type": "Answer", "text": "Never. Guests who feel misled leave bad reviews. I correct light, colour and lines so the room looks exactly as good as it is in real life, at its best moment."}}]}</script>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}/* ===== v7: cinematic ===== */
+:root{--p:clamp(20px,4vw,56px)}
+/* header floats over the film until scroll */
+.hd:not(.solid){background:linear-gradient(180deg,rgba(5,8,7,.55),rgba(5,8,7,0))!important;box-shadow:none}
+.hero{display:block!important;position:relative;height:100svh!important;min-height:620px!important;padding:0!important;background:#0b0f0d!important;overflow:hidden}
+.hero .film{position:absolute;inset:0;z-index:0;background:#0b0f0d}
+.hero .film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:filmIn 2.4s var(--ease) both}
+@keyframes filmIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.hero::after{display:block!important;content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(180deg,rgba(5,8,7,.5) 0%,rgba(5,8,7,0) 22%,rgba(5,8,7,0) 42%,rgba(5,8,7,.62) 72%,rgba(5,8,7,.9) 100%)!important}
+.hero .in{position:absolute!important;left:0;right:0;bottom:0;z-index:2;max-width:var(--wrap)!important;margin:0 auto!important;box-sizing:border-box;
+  padding:0 var(--p) clamp(44px,8vh,96px)!important;grid-column:auto!important}
+.hero .kick{display:inline-block;font:600 13px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:#F6E6C2;margin-bottom:22px;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.hero h1{font-size:clamp(44px,6.2vw,118px)!important;line-height:.98!important;letter-spacing:-.02em;max-width:13ch!important;margin:0 0 26px!important;color:#fff;
+  text-shadow:0 4px 50px rgba(0,0,0,.35)!important}
+.hero h1 em{display:block;color:#F1DDB0!important}
+.hero .lead{color:#EDE7DB!important;max-width:44ch!important;font-size:clamp(17px,1.25vw,21px)!important;text-shadow:0 1px 18px rgba(0,0,0,.5)!important}
+.hero .ctas{margin-top:30px}
+.hero .cue{display:block!important;z-index:3}
+@media(max-width:700px){
+  .hero{height:100svh!important;min-height:600px!important}
+  .hero .kick{font-size:10px;letter-spacing:.12em;margin-bottom:14px}
+  .hero h1{font-size:clamp(40px,11.5vw,58px)!important;line-height:1!important;margin-bottom:18px!important}
+  .hero .lead{font-size:16.5px!important}
+  .hero .ctas{margin-top:22px}
+  .hero .cue{display:none!important}
+}
+/* blue-hour break */
+.brk{position:relative;height:clamp(540px,92vh,920px);overflow:hidden;color:#fff;padding:0!important;background:#0b0f0d;display:flex;align-items:flex-end}
+.brk .bimg{position:absolute;inset:-10% 0;will-change:transform;transform:scale(1.12)}
+.brk .bimg img{width:100%;height:100%;object-fit:cover;display:block}
+.brk::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,7,.15) 0%,rgba(5,8,7,0) 35%,rgba(5,8,7,.78) 100%)}
+.brk .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(48px,9vh,110px)}
+.brk .eyebrow{color:#E9D3A4}
+.brk h2{color:#fff;font-size:clamp(36px,5.2vw,92px);line-height:1;max-width:16ch;margin-top:20px;letter-spacing:-.015em}
+.brk h2 em{display:block;color:#F1DDB0}
+/* gallery: living hover */
+.shot img{transition:transform 1.4s var(--ease),filter .6s}
+.shot:hover img{transform:scale(1.045)}
+/* films header */
+.reels h2{max-width:18ch}
+/* price strip */
+.prices{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);margin-top:10px}
+.prices>div{padding:30px 26px 32px 0;display:flex;flex-direction:column;gap:10px}
+.prices>div+div{padding-left:26px;border-left:1px solid var(--line)}
+.prices h3{font:400 clamp(22px,1.7vw,27px)/1.15 var(--disp);margin:0}
+.prices p{margin:0;font-size:15.5px;line-height:1.5;color:var(--soft);flex:1}
+.prices b{font:400 clamp(30px,2.4vw,40px)/1 var(--disp);color:var(--gold)}
+.prices b.sm{font-size:clamp(22px,1.6vw,26px);font-style:italic}
+.swipe{display:none!important}
+@media(max-width:1000px){.prices{grid-template-columns:1fr 1fr}.prices>div{padding:22px 18px 22px 0;border-bottom:1px solid var(--line)}.prices>div+div{padding-left:0;border-left:0}.prices>div:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}}
+@media(max-width:560px){.prices{grid-template-columns:1fr}.prices>div{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:18px 0!important;border-left:0!important}.prices h3{grid-column:1}.prices p{grid-column:1;font-size:14.5px}.prices b{grid-column:2;grid-row:1/3;align-self:center;font-size:28px}}
+
+</style>
 <title>Hotel &amp; Interior Photographer in Delhi NCR | Hitesh Chawla</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Hotel, resort and interior photographer in Delhi NCR since 2016. Photos that win the click on MakeMyTrip, Booking.com and Google. Free photo audit on WhatsApp.">
@@ -548,7 +601,7 @@ section{padding:clamp(64px,8vw,120px) 0}
     <ul class="nav">
       <li><a href="#services">Services</a></li>
       <li><a href="#work">Work</a></li>
-      <li><a href="#compare">Before &amp; after</a></li>
+      <li><a href="#videos">Films</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
@@ -563,7 +616,7 @@ section{padding:clamp(64px,8vw,120px) 0}
   <ul>
     <li><a href="#services">Services</a></li>
     <li><a href="#work">Work</a></li>
-    <li><a href="#compare">Before &amp; after</a></li>
+    <li><a href="#videos">Films</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -575,22 +628,17 @@ section{padding:clamp(64px,8vw,120px) 0}
 <main id="top">
 
   <section class="hero" aria-label="Introduction">
-    <div class="slides" id="slides">
-      <img class="on" src="img/room-4609.webp" alt="Hotel deluxe room with backlit headboard wall and crisp white bed" data-c="Deluxe room" fetchpriority="high">
-      <img data-src="img/resort-palace-front.webp" alt="Resort palace with domed pavilions across a wide lawn" data-c="Resort, palace front">
-      <img data-src="img/shimla-lobby.webp" alt="Shimla Heritage hotel lobby under a crystal chandelier" data-c="Shimla Heritage, lobby">
-      <img data-src="img/joystreet-pool.webp" alt="Joystreet resort pool lit at night" data-c="Joystreet, pool at night">
-      <img data-src="img/suite-0551.webp" alt="Hotel suite with leather headboard and warm cove lighting" data-c="Suite, cove-lit wall">
-    </div>
+    <div class="film"><video id="hero-v" muted loop playsinline preload="auto" aria-hidden="true"></video></div>
     <div class="wrap in">
+      <span class="kick rise r1">Hotel &amp; resort photographer &middot; Delhi NCR &middot; Since 2016</span>
       <h1 class="rise r2">Your spaces are beautiful. <em>Your photos should prove it.</em></h1>
-      <p class="lead rise r3">Hotels, resorts, Airbnb homes, restaurants and offices, photographed to win the booking. Since 2016.</p>
+      <p class="lead rise r3">Hotels, resorts, homestays and restaurants, photographed so guests stop scrolling and start booking.</p>
       <div class="ctas rise r4">
         <a class="btn btn-ivory btn-lg" href="/interiors-quote.html">Get an instant quote</a>
         <a class="btn btn-line btn-lg wa-audit" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Free photo audit</a>
       </div>
     </div>
-    <div class="meta" aria-hidden="true"><b id="cap">Deluxe room</b><div class="bars" id="bars"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+    
     <div class="cue" aria-hidden="true"></div>
   </section>
 
@@ -606,11 +654,42 @@ section{padding:clamp(64px,8vw,120px) 0}
           <button class="chip" aria-pressed="false" data-f="room">Rooms &amp; suites</button>
           <button class="chip" aria-pressed="false" data-f="outdoor">Pools &amp; rooftops</button>
           <button class="chip" aria-pressed="false" data-f="lobby">Lobbies &amp; dining</button>
-          <button class="chip" aria-pressed="false" data-f="office">Offices &amp; homes</button>
         </div>
       </div>
       <div class="grid clip" id="grid"></div>
       <div class="more" id="more"><button class="btn btn-line ink" id="more-btn">See all images</button></div>
+    </div>
+  </section>
+
+  <section class="brk" aria-label="Rooftop lounge after sunset">
+    <div class="bimg"><img src="img/pearl-rooftop.webp" alt="Hotel rooftop with a lit jacuzzi, loungers and a lawn strip after sunset" loading="lazy" decoding="async"></div>
+    <div class="wrap">
+      <span class="eyebrow">Blue hour</span>
+      <h2>The hour most photographers pack up. <em>The hour I start shooting.</em></h2>
+    </div>
+  </section>
+
+  <section class="dk reels" id="videos">
+    <div class="wrap">
+      <div class="top rv">
+        <div>
+          <span class="eyebrow">Property films</span>
+          <h2>Photos sell the room. <em>Films sell the stay.</em></h2>
+        </div>
+        <a class="tlink" href="https://www.instagram.com/hiteshchawla.interiors/" target="_blank" rel="noopener" style="color:#E9D3A4">More on Instagram @hiteshchawla.interiors</a>
+      </div>
+      <div class="vrow" id="vrow">
+        <figure class="vcard"><video controls playsinline preload="none" poster="social/film-sapphire-24h.jpg" aria-label="Guest house film: 24 hours, road to room"><source src="social/film-sapphire-24h.mp4" type="video/mp4"></video><figcaption>24 hours, road to room</figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="social/film-sapphire-amenities.jpg" aria-label="Guest house film: owner walks through the amenities"><source src="social/film-sapphire-amenities.mp4" type="video/mp4"></video><figcaption>Owner amenities tour</figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="social/film-pandawan-promo.jpg" aria-label="Resort film: promo"><source src="social/film-pandawan-promo.mp4" type="video/mp4"></video><figcaption>Resort promo</figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="social/film-pandawan-highlights.jpg" aria-label="Resort film: 7 reasons to stay"><source src="social/film-pandawan-highlights.mp4" type="video/mp4"></video><figcaption>Resort highlights</figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-1.jpg" aria-label="Hotel interior reel: Suites"><source src="social/reel2-1.mp4" type="video/mp4"></video><figcaption>Suites</figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-2.jpg" aria-label="Hotel interior reel: Lobby and reception"><source src="social/reel2-2.mp4" type="video/mp4"></video><figcaption>Lobby and reception</figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-3.jpg" aria-label="Hotel interior reel: Deluxe rooms"><source src="social/reel2-3.mp4" type="video/mp4"></video><figcaption>Deluxe rooms</figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-4.jpg" aria-label="Hotel interior reel: Art and walls"><source src="social/reel2-4.mp4" type="video/mp4"></video><figcaption>Art and walls</figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-5.jpg" aria-label="Hotel interior reel: Compact rooms"><source src="social/reel2-5.mp4" type="video/mp4"></video><figcaption>Compact rooms</figcaption></figure>
+        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-7.jpg" aria-label="Hotel interior reel: Corridors and lifts"><source src="social/reel2-7.mp4" type="video/mp4"></video><figcaption>Corridors and lifts</figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -619,47 +698,21 @@ section{padding:clamp(64px,8vw,120px) 0}
       <div class="top rv">
         <div>
           <span class="eyebrow">Services</span>
-          <h2>One photographer for <em>every space you sell.</em></h2>
+          <h2>Simple, fixed <em>starting prices.</em></h2>
         </div>
         <p class="lead" style="max-width:38ch">Starting rates for Delhi NCR. Your final quote depends on your room types and location.</p>
       </div>
-      <div class="cards">
-        <article class="card rv"><div class="ph"><img src="img/room-4609.webp" alt="" loading="lazy" decoding="async"></div><div class="bd"><h3>Hotels</h3><p>Rooms and suites, with lobby, reception and exterior at no extra cost. Up to 5 room categories.</p><div class="pr"><small>Starting at</small><b>&#8377;4,799</b></div></div></article>
-        <article class="card rv d1"><div class="ph"><img src="img/residence-living.webp" alt="" loading="lazy" decoding="async"></div><div class="bd"><h3>Airbnb &amp; homestays</h3><p>Listing Makeover: photos, the right photo order, title and description, and 1 reel, delivered in 72 hours.</p><div class="pr"><small>Starting at</small><b>&#8377;4,000</b></div></div></article>
-        <article class="card rv d2"><div class="ph"><img src="img/resort-palace-front.webp" alt="" loading="lazy" decoding="async"></div><div class="bd"><h3>Resorts</h3><p>Rooms, pools, dining and twilight exteriors across the whole property, with 1 promo video included.</p><div class="pr"><small>Starting at</small><b>&#8377;9,500</b></div></div></article>
-        <article class="card wide rv"><div class="ph"><img src="img/joystreet-pool.webp" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">&#9654;</span></div><div class="bd"><h3>Promo videos</h3><p>Short vertical videos for Instagram, Reels and ads. Add them to any photo package.</p><div class="pr"><small>Starting at</small><b>&#8377;1,200</b></div></div></article>
-        <article class="card wide rv d1"><div class="ph"><img src="img/restaurant.webp" alt="" loading="lazy" decoding="async"></div><div class="bd"><h3>Restaurants, offices &amp; homes</h3><p>Restaurants, corporate offices and residential design projects, including work for Rajan Wadhwa Associates.</p><div class="pr"><small>Pricing</small><b class="sm">Quote on request</b></div></div></article>
+      <div class="prices rv">
+        <div><h3>Hotels</h3><p>Rooms, lobby, reception and exterior. Up to 5 room types.</p><b>&#8377;4,799</b></div>
+        <div><h3>Airbnb &amp; homestays</h3><p>Photos, photo order, title, description and 1 reel in 72 hours.</p><b>&#8377;4,000</b></div>
+        <div><h3>Resorts</h3><p>Rooms, pools, dining and twilight exteriors, with 1 promo film.</p><b>&#8377;9,500</b></div>
+        <div><h3>Promo films</h3><p>Vertical films for Reels and ads. Add to any package.</p><b>&#8377;1,200</b></div>
+        <div><h3>Restaurants &amp; homes</h3><p>Restaurants, offices and residential design projects.</p><b class="sm">On request</b></div>
       </div>
-      <p class="swipe">Swipe to see all 5 services &rarr;</p>
       <div class="svc-cta rv">
         <a class="btn btn-green btn-lg" href="/interiors-quote.html">Get your final quote</a>
         <a class="tlink wa-audit" href="#" target="_blank" rel="noopener">Or get a free photo audit</a>
       </div>
-    </div>
-  </section>
-
-  <section class="cmp" id="compare">
-    <div class="wrap">
-      <div class="top rv">
-        <div>
-          <span class="eyebrow">The difference</span>
-          <h2>Same room. <em>A completely different booking.</em></h2>
-        </div>
-        <p class="lead" style="max-width:36ch">Drag the line across the photo.</p>
-      </div>
-      <div class="ba rv" id="ba">
-        <img id="ba-b" src="img/ba-small-before.webp" alt="Phone-style photo: dim, tilted and yellow" loading="lazy" decoding="async">
-        <img id="ba-a" class="after" src="img/ba-small-after.webp" alt="Professional photo of the same space" loading="lazy" decoding="async">
-        <span class="tag b">Phone photo</span><span class="tag a">Professional</span>
-        <div class="bar"></div><div class="knob" aria-hidden="true">&#8644;</div>
-        <input type="range" id="ba-range" min="0" max="100" value="50" aria-label="Compare phone photo and professional photo">
-      </div>
-      <div class="ba-nav">
-        <div class="ba-tabs" id="ba-tabs" role="tablist" aria-label="Choose a space"></div>
-        <button class="ba-arrow" id="ba-prev" aria-label="Previous space">&larr;</button>
-        <button class="ba-arrow" id="ba-next" aria-label="Next space">&rarr;</button>
-      </div>
-      <p class="note">The left side is a simulated phone-style version of the same frame, made for illustration.</p>
     </div>
   </section>
 
@@ -695,29 +748,6 @@ section{padding:clamp(64px,8vw,120px) 0}
     </div>
   </section>
 
-  <section class="dk reels" id="videos">
-    <div class="wrap">
-      <div class="top rv">
-        <div>
-          <span class="eyebrow">In motion</span>
-          <h2>Short reels hotels <em>post and book from.</em></h2>
-        </div>
-        <a class="tlink" href="https://www.instagram.com/hiteshchawla.interiors/" target="_blank" rel="noopener" style="color:#E9D3A4">More on Instagram @hiteshchawla.interiors</a>
-      </div>
-      <div class="vrow" id="vrow">
-        <figure class="vcard"><video controls playsinline preload="none" poster="social/film-sapphire-24h.jpg" aria-label="Guest house film: 24 hours, road to room"><source src="social/film-sapphire-24h.mp4" type="video/mp4"></video><figcaption>24 hours, road to room</figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="social/film-sapphire-amenities.jpg" aria-label="Guest house film: owner walks through the amenities"><source src="social/film-sapphire-amenities.mp4" type="video/mp4"></video><figcaption>Owner amenities tour</figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="social/film-pandawan-promo.jpg" aria-label="Resort film: promo"><source src="social/film-pandawan-promo.mp4" type="video/mp4"></video><figcaption>Resort promo</figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="social/film-pandawan-highlights.jpg" aria-label="Resort film: 7 reasons to stay"><source src="social/film-pandawan-highlights.mp4" type="video/mp4"></video><figcaption>Resort highlights</figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-1.jpg" aria-label="Hotel interior reel: Suites"><source src="social/reel2-1.mp4" type="video/mp4"></video><figcaption>Suites</figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-2.jpg" aria-label="Hotel interior reel: Lobby and reception"><source src="social/reel2-2.mp4" type="video/mp4"></video><figcaption>Lobby and reception</figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-3.jpg" aria-label="Hotel interior reel: Deluxe rooms"><source src="social/reel2-3.mp4" type="video/mp4"></video><figcaption>Deluxe rooms</figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-4.jpg" aria-label="Hotel interior reel: Art and walls"><source src="social/reel2-4.mp4" type="video/mp4"></video><figcaption>Art and walls</figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-5.jpg" aria-label="Hotel interior reel: Compact rooms"><source src="social/reel2-5.mp4" type="video/mp4"></video><figcaption>Compact rooms</figcaption></figure>
-        <figure class="vcard"><video controls playsinline preload="none" poster="social/poster-7.jpg" aria-label="Hotel interior reel: Corridors and lifts"><source src="social/reel2-7.mp4" type="video/mp4"></video><figcaption>Corridors and lifts</figcaption></figure>
-      </div>
-    </div>
-  </section>
 
   <section class="faq" id="faq" style="background:var(--paper)">
     <div class="wrap g">
@@ -731,14 +761,7 @@ section{padding:clamp(64px,8vw,120px) 0}
         <details><summary>How does it work?</summary><p>Three steps. 1. WhatsApp me your listing link and get a free audit with a fixed quote within 2-3 hours. 2. On session day I style and light every room, planned around your occupancy. 3. Hand-edited, listing-ready photos land in a shared folder within 3 days.</p></details>
         <details><summary>How fast will I get my photos?</summary><p>Final, hand-edited photos are delivered within 3 days of the session, in a shared folder you can download from anywhere. Need them sooner for a launch or an OTA deadline? Mention it when you enquire.</p></details>
         <details><summary>Will the session disturb my guests or staff?</summary><p>No. The session is planned room by room around your occupancy. Vacant rooms first, public areas at quiet hours. Check-ins, housekeeping and service carry on as normal.</p></details>
-        <details><summary>How long does the session take on the day?</summary><p>Most hotels are covered in a few hours on a single day. Larger properties and resorts are planned in advance so nothing is rushed.</p></details>
-        <details><summary>Do I need to prepare the rooms?</summary><p>Just keep them clean and made up. I style every frame myself: straightening linen, placing cushions, adjusting curtains and lights, and moving clutter out of frame. You will get a short checklist before the session.</p></details>
-        <details><summary>Will the photos work on MakeMyTrip, Booking.com and Google?</summary><p>Yes. Every photo is delivered in the right sizes for OTAs, Google Business Profile, Airbnb, your website and print. They are ready to upload the same day you receive them.</p></details>
         <details><summary>Do you over-edit or fake the rooms?</summary><p>Never. Guests who feel misled leave bad reviews. I correct light, colour and lines so the room looks exactly as good as it is in real life, at its best moment.</p></details>
-        <details><summary>What is the free photo audit?</summary><p>Send your listing link on WhatsApp. I review your current photos and tell you honestly what is costing you clicks and what to fix first, with a fixed quote. No obligation to book.</p></details>
-        <details><summary>Can you photograph restaurants, offices and homes too?</summary><p>Yes. Alongside hotels I have photographed restaurants, corporate offices and residential projects, including work for Rajan Wadhwa Associates.</p></details>
-        <details><summary>Do you travel outside Delhi?</summary><p>Yes, across India. I have worked from Delhi NCR to Uttarakhand and Maharashtra, including V Resorts properties. Travel is planned into your quote upfront.</p></details>
-        <details><summary>Can I use the photos for ads and print?</summary><p>Yes. The photos are yours to use on your listings, website, social media, ads, brochures and signage.</p></details>
       </div>
     </div>
   </section>
@@ -848,7 +871,9 @@ const PHOTOS=[
  ["joystreet-pool","outdoor","Joystreet · Pool at night","Joystreet resort swimming pool lit at night"],
  ["shimla-lobby","lobby","Shimla Heritage · Lobby","Shimla Heritage hotel lobby lounge under a crystal chandelier"]
 ];
-{const H=new Set(["room-4609","resort-palace-front","shimla-lobby","joystreet-pool","suite-0551"]);PHOTOS.sort((a,b)=>H.has(a[0])-H.has(b[0]));}
+PHOTOS.push(["goldsouk-suite","room","Gold Souk · Suite","Gold Souk suite with lounge seating, bed and warm wood panels"],["goldsouk-dining","lobby","Gold Souk · Dining","Gold Souk dining area with wicker chairs and warm pendant lights"],["mamra-pool","outdoor","Mamra · Courtyard pool","Courtyard pool with loungers and greenery at Mamra"]);
+{const K=["joystreet-pool","room-4733","goldsouk-suite","shimla-lobby","resort-palace-front","restaurant","suite-0551","dining-windows","mamra-pool","lobby-0481","goldsouk-dining","office-conference"];
+ const by=Object.fromEntries(PHOTOS.map(p=>[p[0],p]));PHOTOS.length=0;K.forEach(k=>by[k]&&PHOTOS.push(by[k]));}
 // header + phone bar
 const fab=document.querySelector('.fab'),hd=document.getElementById('hd'),mbar=document.getElementById('mbar');let tk=false;
 function onScroll(){tk=false;const y=scrollY;hd.classList.toggle('solid',y>60);mbar.classList.toggle('on',y>innerHeight*.6);fab.classList.toggle('on',y>innerHeight*.6);}
@@ -858,13 +883,10 @@ const dr=document.getElementById('drawer'),mb=document.getElementById('menu-btn'
 const setDr=o=>{dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',String(!o));mb.setAttribute('aria-expanded',String(o));document.body.style.overflow=o?'hidden':''};
 mb.onclick=()=>setDr(true);document.getElementById('menu-x').onclick=()=>setDr(false);
 dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setDr(false)));
-// hero slideshow
-const sl=[...document.querySelectorAll('#slides img')],bars=[...document.querySelectorAll('#bars i')],cap=document.getElementById('cap');let si=0;
-setTimeout(()=>sl.forEach(i=>{if(i.dataset.src){i.src=i.dataset.src;i.removeAttribute('data-src')}}),1500);
-function go(i){sl.forEach(x=>x.classList.remove('prev'));sl[si].classList.add('prev');sl[si].classList.remove('on');bars[si].classList.remove('on');si=(i+sl.length)%sl.length;sl[si].classList.add('on');void bars[si].offsetWidth;bars[si].classList.add('on');cap.classList.add('fade');const t=sl[si].dataset.c;setTimeout(()=>{cap.textContent=t;cap.classList.remove('fade')},450)}
-const qs=new URLSearchParams(location.search).get('s');
-if(qs!==null){sl.forEach(i=>{if(i.dataset.src){i.src=i.dataset.src;i.removeAttribute('data-src')}});go(+qs);sl.forEach(x=>x.classList.remove('prev'))}
-else if(!reduce)setInterval(()=>go(si+1),6500);
+// hero film
+const hv=document.getElementById('hero-v');
+if(hv){const m=matchMedia('(max-width:700px)').matches,b='social/hero-film'+(m?'-m':'');hv.poster=b+'.jpg';
+  if(!reduce){hv.src=b+'.mp4';hv.autoplay=true;const pl=()=>hv.play().catch(()=>{});pl();addEventListener('touchstart',pl,{once:true,passive:true})}}
 // gallery
 document.querySelectorAll('.chip').forEach(c=>{const f=c.dataset.f;const n=f==='all'?PHOTOS.length:PHOTOS.filter(p=>p[1]===f).length;});
 const grid=document.getElementById('grid'),more=document.getElementById('more'),moreBtn=document.getElementById('more-btn');
@@ -888,27 +910,13 @@ lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('s
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open'))setDr(false);if(lb.hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 let tx=null;li.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 li.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)step(dx<0?1:-1);tx=null});
-// before / after
-const BA=[["small","Compact room"],["suite","Suite"],["lobby","Lobby"],["dining","Restaurant"],["pool","Pool at night"],["ext","Exterior"]];
-let bi=0;const tabs=document.getElementById('ba-tabs'),ba=document.getElementById('ba'),rng=document.getElementById('ba-range');
-tabs.innerHTML=BA.map((x,i)=>`<button class="ba-tab" role="tab" aria-selected="${i===0}" data-i="${i}">${x[1]}</button>`).join('');
-const setPos=v=>{v=Math.max(0,Math.min(100,v));rng.value=v;ba.style.setProperty('--pos',v+'%')};
-function goBA(i){bi=(i+BA.length)%BA.length;ba.classList.add('swap');
-  setTimeout(()=>{document.getElementById('ba-b').src=`img/ba-${BA[bi][0]}-before.webp`;document.getElementById('ba-a').src=`img/ba-${BA[bi][0]}-after.webp`;ba.classList.remove('swap');setPos(50)},220);
-  tabs.querySelectorAll('.ba-tab').forEach((t,k)=>t.setAttribute('aria-selected',k===bi))}
-tabs.addEventListener('click',e=>{const t=e.target.closest('.ba-tab');if(t)goBA(+t.dataset.i)});
-document.getElementById('ba-next').onclick=()=>goBA(bi+1);document.getElementById('ba-prev').onclick=()=>goBA(bi-1);
-rng.addEventListener('input',()=>setPos(+rng.value));
-let dragging=false;const fromT=e=>{const r=ba.getBoundingClientRect();setPos((e.touches[0].clientX-r.left)/r.width*100)};
-ba.addEventListener('touchstart',e=>{dragging=true;fromT(e)},{passive:true});ba.addEventListener('touchmove',e=>{if(dragging)fromT(e)},{passive:true});ba.addEventListener('touchend',()=>dragging=false);
 // reveal + preload + demo sweep
 if('IntersectionObserver' in window&&!reduce){
   const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.rv').forEach(el=>rv.observe(el));
-  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();BA.forEach(x=>{new Image().src=`img/ba-${x[0]}-after.webp`;new Image().src=`img/ba-${x[0]}-before.webp`});
-    let t=0;const id=setInterval(()=>{t++;if(dragging||t>90){clearInterval(id);if(!dragging)setPos(50);return}setPos(50+Math.sin(t/13)*26)},16)},{threshold:.5});
-  io.observe(ba);
 }else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+// blue-hour break parallax
+{const bi=document.querySelector('.brk .bimg');if(bi&&!reduce){let tk2=false;const pf=()=>{tk2=false;const r=bi.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;bi.style.transform=`translate3d(0,${(k*-14).toFixed(2)}%,0) scale(1.12)`};addEventListener('scroll',()=>{if(!tk2){tk2=true;requestAnimationFrame(pf)}},{passive:true});pf()}}
 // copy + form
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(_){b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',1800)}));
 const form=document.getElementById('enq'),send=document.getElementById('send');
