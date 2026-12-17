@@ -323,3 +323,8 @@ mark.in{background-size:100% 100%;color:var(--ink)}
 .uprow .btn{grid-column:2;grid-row:2/4}
 .upn{margin-top:20px;color:var(--mut)}.upn a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .tc .chip.new{background:var(--gold);color:var(--ink)}
+/* screen-check fixes */
+@media (max-width:1399px){.tqa.prev{left:-6px}.tqa.next{right:-6px}}
+@media (max-width:370px){.btn.hwa{font-size:11px!important;padding:0 9px!important;letter-spacing:.06em!important;min-width:0!important}.logo span:last-child{font-size:16px!important}.logo .lg,.logo img{width:40px!important;height:40px!important}}
+@media (max-width:370px){html,body{overflow-x:clip}.tour .btn,.tc .btn{white-space:normal;max-width:100%}}
+.fti>*{min-width:0}.ft p{overflow-wrap:anywhere}
