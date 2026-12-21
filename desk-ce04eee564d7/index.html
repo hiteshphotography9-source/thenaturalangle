@@ -158,6 +158,8 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 .qi .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;cursor:pointer}
 .qi .top b{font-size:18px;display:block;font-weight:600;line-height:1.25}
 .qi small{color:var(--mute);display:block;font-size:14px}
+.qi.k-pend{border-left-color:var(--gold);border-color:#5A4B28;background:var(--goldl)}.k-pend .why{color:var(--hi)}.qi.k-cold{border-left-color:#7E8B84}
+.outs,.outs2{display:flex;flex-wrap:wrap;gap:8px}.outs .sm,.outs2 .sm{flex:1 1 auto}
 .why{font-size:15px;font-weight:600;color:var(--soft)}.k-over .why{color:var(--red)}.k-new .why{color:var(--hi)}.k-money .why{color:var(--ok)}
 .qa{display:grid;grid-template-columns:1fr 56px 56px;gap:8px}
 .qa .gold{min-height:52px;font-size:16px}
@@ -212,6 +214,11 @@ nav.tabs button{position:relative}
 <div class="pbar" id="pbar" hidden><i id="pbari"></i></div>
 <div class="list" id="today"></div>
 <details id="donewrap" hidden style="margin-top:10px"><summary id="donesum">Done today</summary><div class="donelist" id="donelist"></div></details>
+</section>
+<section aria-labelledby="h-cold" id="coldwrap" hidden>
+<div class="qhead"><h2 id="h-cold">Today's 10</h2><span class="prog" id="coldprog"></span></div>
+<p class="hint" style="margin-top:0" id="coldhint"></p>
+<div class="list" id="cold"></div>
 </section>
 </div>
 <div class="hcol">
@@ -444,18 +451,19 @@ const DEFAULTS = {
 /* ===== MESSAGES (Settings > Messages mein bhi badal sakte hain) ===== */
 const LINKS = { quote: 'https://thenaturalangle.com/interiors-quote.html', site: 'https://thenaturalangle.com/interiors/' };
 const TPL = {
-  price:   ['Price + link', '{hi}\n\nAapki property ke shoot ka price aap yahan turant dekh sakte hain: {link}\n\nProperty type aur rooms ya BHK bata dijiye, main aapko final quote bhej deta hoon.\n\n{me}\n{brand}'],
-  qpage:   ['Saw price', '{hi}\n\nAapne {property} ke shoot ka price dekha tha ({amount}). Koi sawal ho toh zaroor puchiye. Date fix karni ho toh bas din bata dijiye, main slot hold kar dunga.\n\n{me}\n{brand}'],
-  fu1:     ['Follow-up', '{hi}\n\nMaine aapko {property} ke shoot ka quote bheja tha ({amount}). Kya aapne date decide kar li? Aap convenient din bata dijiye, main slot fix kar deta hoon.\n\n{me}\n{brand}'],
-  last:    ['Last message', '{hi}\n\nBas ek last baar check kar raha tha. Agar abhi shoot plan nahi hai toh koi baat nahi. Jab bhi zaroorat ho, mujhe yahin message kar dijiye. Mera kaam yahan dekh sakte hain: {site}\n\n{me}\n{brand}'],
-  nudge:   ['Check in', '{hi}\n\n{Property} ke shoot ke baare mein follow up kar raha tha. Kya main aapke liye koi date hold kar doon?\n\n{me}\n{brand}'],
-  date:    ['Fix date', '{hi}\n\nAdvance ke liye shukriya. {Property} ke shoot ki date fix kar lete hain. Aapke liye kaunsa din theek rahega?\n\n{me}\n{brand}'],
-  confirm: ['Confirm shoot', '{hi}\n\n{date} ko {property} ka shoot confirm hai. Kya aap location pin aur property par milne wale person ka number share kar denge? Shoot se pehle rooms ready rakhiyega: bed set, lights on, extra saaman hata ke.\n\n{me}\n{brand}'],
-  balance: ['Balance', '{hi}\n\n{Property} ke shoot ke liye shukriya. Baaki payment {balance} hai, aap jab convenient ho bhej dijiye.\n\n{me}\n{brand}'],
-  review:  ['Review ask', '{hi}\n\nUmmeed hai photos aapko pasand aaye. Kya aap 2 line mein apna feedback bhej sakte hain? Main use apni website par aapke naam ke saath lagana chahta hoon. Aur kisi property owner ko shoot chahiye ho toh mera number zaroor share kijiye.\n\n{me}\n{brand}']
+  price:   ['Price + link', '{hi}\n\nThanks for your enquiry. You can check the shoot price for your property here: {link}\n\nShare the property type and the number of rooms or BHK, and I will send you the final quote.\n\n{me}\n{brand}'],
+  qpage:   ['Saw price', '{hi}\n\nYou checked the shoot price for {property} ({amount}). Happy to answer any questions. If you want to fix a date, just share a day and I will hold the slot for you.\n\n{me}\n{brand}'],
+  fu1:     ['Follow-up', '{hi}\n\nI had sent you the quote for the {property} shoot ({amount}). Have you decided on a date? Share a day that suits you and I will block the slot.\n\n{me}\n{brand}'],
+  last:    ['Last message', '{hi}\n\nJust checking in one last time. If the shoot is not planned right now, no problem at all. Whenever you need it, message me here. You can see my work here: {site}\n\n{me}\n{brand}'],
+  nudge:   ['Check in', '{hi}\n\nFollowing up on the {property} shoot. Should I hold a date for you?\n\n{me}\n{brand}'],
+  date:    ['Fix date', '{hi}\n\nThank you for the advance. Let us fix the date for the {property} shoot. Which day works best for you?\n\n{me}\n{brand}'],
+  confirm: ['Confirm shoot', '{hi}\n\nThe {property} shoot is confirmed for {date}. Could you share the location pin and the number of the person at the property on the day? Please keep the rooms ready before the shoot: beds made, lights on, extra items cleared.\n\n{me}\n{brand}'],
+  balance: ['Balance', '{hi}\n\nThank you for the {property} shoot. The balance payment of {balance} is pending. Please send it whenever convenient.\n\n{me}\n{brand}'],
+  review:  ['Review ask', '{hi}\n\nHope you liked the photos. Could you send 2 lines of feedback? I would like to add it to my website with your name. And if you know any property owner who needs a shoot, please share my number.\n\n{me}\n{brand}'],
+  revive:  ['Check-in (cold lead)', '{hi}\n\nChecking in on the photos for {property}. Are you still planning the shoot? If yes, share a day and I will hold the slot. Some recent work: {site}\n\n{me}\n{brand}']
 };
 /* days to the next follow-up after each message is sent */
-const NEXT = { price: 1, qpage: 2, fu1: 2, last: 14, nudge: 3, date: 2 };
+const NEXT = { price: 1, qpage: 2, fu1: 2, last: 14, nudge: 3, date: 2, revive: 4 };
 /* ===== END MESSAGES ===== */
 /* ===== CITIES: add a city here, e.g. { name: 'Goa', travel: 2000 } (travel = charge for shoots outside that city) ===== */
 const CITIES = [ { name: 'Delhi NCR', travel: 1500 } ];
@@ -557,8 +565,8 @@ const realName = n => (n || '').trim() && !/not in records|^no name$/i.test(n ||
 const bal = l => Math.max(0, num(l.amount) - num(l.advance));
 function fill(k, l){
   const n = realName(l.name), prop = (l.business || '').trim();
-  const v = { hi: n ? `Namaste ${n.split(/\s+/)[0]} ji,` : 'Namaste ji,', property: prop || 'aapki property', amount: num(l.amount) ? rs(num(l.amount)) : '',
-    balance: rs(bal(l)), date: l.shootDate ? fmtDate(l.shootDate) : 'Shoot ke din', link: LINKS.quote, site: LINKS.site, me: S.name, brand: S.brand };
+  const v = { hi: n ? `Namaste ${n.split(/\s+/)[0]} ji,` : 'Namaste,', property: prop || 'your property', amount: num(l.amount) ? rs(num(l.amount)) : '',
+    balance: rs(bal(l)), date: l.shootDate ? fmtDate(l.shootDate) : 'the shoot day', link: LINKS.quote, site: LINKS.site, me: S.name, brand: S.brand };
   return tplText(k).replace(/\{(\w+)\}/g, (m, w) => { const key = w.toLowerCase(); if (!(key in v)) return m; const s = String(v[key]); return w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase() ? cap(s) : s; })
     .replace(/[ \t]*\(\s*\)/g, '').replace(/\n{3,}/g, '\n\n');
 }
@@ -576,6 +584,7 @@ function tplFor(l){
 /* one item per lead, most urgent first */
 function workItem(l){
   const s = l.status || 'New', t = today();
+  if (l.pend) return { kind: 'pend', p: -1, tpl: l.pend.k, why: 'Waiting for your update', act: 'Open WhatsApp again' };
   if (s === 'Lost') return null;
   if (soon(l) && !['Shoot done','Delivered'].includes(s) && l.confirmed !== l.shootDate)
     return { kind: 'shoot', p: 0, tpl: 'confirm', why: l.shootDate === t ? 'Shoot today' : 'Shoot tomorrow', act: 'Confirm shoot' };
@@ -592,16 +601,38 @@ function workItem(l){
     return { kind: 'review', p: 5, tpl: 'review', why: 'Ask for a review and referral', act: 'Ask for review' };
   return null;
 }
+/* Today's 10: cold Replied/Quoted leads with no follow-up date, 10 a day */
+const coldOk = l => ['Replied','Quoted'].includes(l.status) && !l.nextFU && !l.pend && waNum(l.phone) && (!l.lastFU || l.lastFU <= addDays(-7));
+function coldPick(){
+  const all = leads.filter(coldOk).sort((a, b) => (b.dateIn || '').localeCompare(a.dateIn || ''));
+  let b = load(KP + 'b10', null);
+  if (!b || b.day !== today()) { b = { day: today(), ids: all.slice(0, 10).map(l => l.id) }; store(KP + 'b10', b); }
+  const byId = new Map(leads.map(l => [l.id, l]));
+  const left = b.ids.map(id => byId.get(id)).filter(l => l && coldOk(l));
+  return { left, done: b.ids.length - left.length, size: b.ids.length, backlog: all.length };
+}
 function todayWork(){
   return leads.map(l => ({ l, w: workItem(l) })).filter(x => x.w)
     .sort((a, b) => (a.w.p - b.w.p) || ((b.w.late || 0) - (a.w.late || 0)) || (a.l.nextFU || '').localeCompare(b.l.nextFU || ''));
+}
+/* a lead you just messaged or called stays on top until you say what happened */
+function setPend(l, k, how){ l.pend = { k: k || tplFor(l), how, at: Date.now() }; saveLeads(); }
+function outcome(l, o){
+  const k = l.pend ? l.pend.k : tplFor(l), who = realName(l.name) || l.business || 'Lead';
+  if (o === 'cancel') { delete l.pend; saveLeads(); flash('OK, nothing changed'); }
+  else if (o === 'noreply') { markSent(l, k, (TPL[k] ? TPL[k][0] : 'Message') + ' sent, no reply yet'); flash(l.nextFU && NEXT[k] != null ? `Next follow-up ${fmtShort(l.nextFU)}` : 'Marked as done'); }
+  else if (o === 'replied') { markSent(l, k, 'They replied'); if (l.status === 'New') l.status = 'Replied'; l.nextFU = addDays(1); l.updated = Date.now(); saveLeads(); openLead(l.id); flash('Add what they said in Notes'); }
+  else if (o === 'booked') { markSent(l, k, 'Booked'); if (['New','Replied','Quoted','On hold'].includes(l.status)) l.status = 'Advance paid'; l.nextFU = ''; l.updated = Date.now(); saveLeads(); openLead(l.id); flash('Booked. Add the advance and shoot date'); }
+  else if (o === 'hold') { markSent(l, k, 'Not now, on hold'); l.status = 'On hold'; l.nextFU = addDays(14); l.updated = Date.now(); saveLeads(); flash(`${who}: on hold, check again ${fmtShort(l.nextFU)}`); }
+  else if (o === 'lost') { markSent(l, k, 'Marked Lost'); l.status = 'Lost'; l.nextFU = ''; l.updated = Date.now(); saveLeads(); openLead(l.id); flash('Lost. Pick the reason.'); }
+  renderHome(); renderLeads();
 }
 /* what a sent message changes; snapshot kept so Undo puts it back */
 const UNDO_KEYS = ['nextFU','status','fuCount','lastFU','confirmed','balNext','reviewAsked','fresh','actOn','actWhat','advance','advanceOn','lostReason'];
 function snap(l){ const o = {}; UNDO_KEYS.forEach(k => o[k] = l[k]); return o; }
 function markSent(l, k, what){
   l.undo = snap(l);
-  l.lastFU = today(); l.fuCount = (l.fuCount || 0) + (['qpage','fu1','last','nudge','price','date'].includes(k) ? 1 : 0);
+  delete l.pend; l.lastFU = today(); l.fuCount = (l.fuCount || 0) + (['qpage','fu1','last','nudge','price','date','revive'].includes(k) ? 1 : 0);
   delete l.fresh;
   if (k === 'confirm') l.confirmed = l.shootDate;
   else if (k === 'balance') l.balNext = addDays(3);
@@ -638,12 +669,20 @@ function leadCard(l, opts = {}){
   if (l.status === 'Lost' && l.lostReason) info.push('Lost: ' + l.lostReason.replace(/^Other:\s*/, ''));
   let fu = '';
   if (l.nextFU && !CLOSED.includes(l.status)) fu = l.nextFU < today() ? `<span class="due">Follow-up ${fmtShort(l.nextFU)} overdue</span>` : l.nextFU === today() ? `<span class="due">Follow-up today</span>` : `Follow-up ${fmtShort(l.nextFU)}`;
-  return `<div class="lead"><div class="top" data-open="${esc(l.id)}" role="button" tabindex="0"><div>${l.fresh ? '<span class="tag new">New</span>' : ''}${/^Quote page/.test(l.pkg || '') ? '<span class="tag">Quote page</span>' : ''}<b>${esc(l.name || 'No name')}</b><small>${esc(sub)}</small>${info.length ? `<small>${esc(info.join(' · '))}</small>` : ''}${fu ? `<small>${fu}</small>` : ''}</div>${badge(l.status || 'New')}</div>
+  return `<div class="lead"><div class="top" data-open="${esc(l.id)}" role="button" tabindex="0"><div>${l.pend ? '<span class="tag new">Update pending</span>' : ''}${l.fresh ? '<span class="tag new">New</span>' : ''}${/^Quote page/.test(l.pkg || '') ? '<span class="tag">Quote page</span>' : ''}<b>${esc(l.name || 'No name')}</b><small>${esc(sub)}</small>${info.length ? `<small>${esc(info.join(' · '))}</small>` : ''}${fu ? `<small>${fu}</small>` : ''}</div>${badge(l.status || 'New')}</div>
   ${opts.actions ? `<div class="btnrow"><a class="gold sm" ${wa ? `href="${esc(wa)}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>WhatsApp</a><a class="ghost sm" ${tel ? `href="tel:${esc(tel)}"` : 'aria-disabled="true"'}>Call</a><button type="button" class="ghost sm" data-fdone="${esc(l.id)}">Done, next in 3 days</button></div>${!tel ? '<small>No number yet. Open the lead to add it.</small>' : ''}` : ''}</div>`;
 }
 function monthOf(s){ return (s || '').slice(0, 7); }
 
+function pendCard(l, w){
+  const n = waNum(l.phone), id = esc(l.id);
+  const how = l.pend.how === 'call' ? 'You called' : 'You opened WhatsApp';
+  return `<div class="qi k-pend"><div class="top" data-open="${id}" role="button" tabindex="0"><div><span class="why">Waiting for your update</span><b>${esc(realName(l.name) || l.business || 'No name')}</b><small>${esc(how)} at ${new Date(l.pend.at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}. What happened?</small></div>${badge(l.status || 'New')}</div>
+  <div class="outs"><button type="button" class="gold sm" data-out="${id}|noreply">Sent, no reply yet</button><button type="button" class="ghost sm" data-out="${id}|replied">They replied</button><button type="button" class="ghost sm" data-out="${id}|booked">Booked</button><button type="button" class="ghost sm" data-out="${id}|hold">Not now</button><button type="button" class="ghost sm" data-out="${id}|lost" style="color:var(--red)">Lost</button></div>
+  <div class="outs2">${n ? `<a class="ghost sm" data-again="${id}" href="${esc(waUrl(n, fill(w.tpl, l)))}" target="_blank" rel="noopener">Open WhatsApp again</a>` : ''}<button type="button" class="ghost sm" data-out="${id}|cancel">I did not send it</button></div></div>`;
+}
 function workCard(l, w){
+  if (w.kind === 'pend') return pendCard(l, w);
   const n = waNum(l.phone), tel = telNum(l.phone);
   const sub = [l.business, l.area].filter(Boolean).join(' · ');
   const info = [];
@@ -658,7 +697,7 @@ function workCard(l, w){
     : w.kind === 'shoot' ? `<button type="button" class="ghost sm" data-conf="${esc(l.id)}">Already confirmed</button><button type="button" class="ghost sm" data-open="${esc(l.id)}">Open lead</button>`
     : `<button type="button" class="ghost sm" data-snooze="${esc(l.id)}|1">Tomorrow</button><button type="button" class="ghost sm" data-snooze="${esc(l.id)}|3">3 days</button><button type="button" class="ghost sm" data-snooze="${esc(l.id)}|7">1 week</button><button type="button" class="ghost sm" data-lost="${esc(l.id)}" style="color:var(--red)">Lost</button>`;
   return `<div class="qi k-${w.kind}"><div class="top" data-open="${esc(l.id)}" role="button" tabindex="0"><div><span class="why">${esc(w.why)}</span><b>${esc(realName(l.name) || l.business || 'No name')}</b>${sub && realName(l.name) ? `<small>${esc(sub)}</small>` : ''}${info.length ? `<small>${esc(info.join(' · '))}</small>` : ''}</div>${badge(l.status || 'New')}</div>
-  <div class="qa">${main}<a class="ic" ${tel ? `href="tel:${esc(tel)}"` : 'aria-disabled="true"'} aria-label="Call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><button type="button" class="ic" data-later="${esc(l.id)}" aria-label="Later or other options" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></button></div>
+  <div class="qa">${main}<a class="ic" data-call="${esc(l.id)}" data-k="${esc(w.tpl)}" ${tel ? `href="tel:${esc(tel)}"` : 'aria-disabled="true"'} aria-label="Call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><button type="button" class="ic" data-later="${esc(l.id)}" aria-label="Later or other options" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></button></div>
   <div class="later" id="lt-${esc(l.id)}" hidden>${later}</div></div>`;
 }
 function moneyNow(){
@@ -686,6 +725,11 @@ function renderHome(){
   $('donewrap').hidden = !done.length; $('donesum').textContent = `Done today (${done.length})`;
   $('donelist').innerHTML = done.map(l => `<div class="dn"><span>${esc(realName(l.name) || l.business || 'No name')} · ${esc(l.actWhat || 'Done')}</span>${l.undo ? `<button type="button" data-undo="${esc(l.id)}">Undo</button>` : ''}</div>`).join('');
   $('nb').textContent = work.length ? String(work.length) : '';
+  const cp = coldPick();
+  $('coldwrap').hidden = !cp.size && !cp.backlog;
+  $('coldprog').innerHTML = cp.size ? `<b>${cp.done} done</b> · ${cp.left.length} left` : '';
+  $('coldhint').textContent = cp.backlog ? `Replied or quoted leads with no follow-up date. ${cp.backlog} waiting in total. Clear 10 a day.` : 'No cold leads left. Every open lead has a follow-up date.';
+  $('cold').innerHTML = cp.left.map(l => workCard(l, { kind: 'cold', p: 9, tpl: 'revive', why: 'Cold lead · in since ' + fmtShort(l.dateIn), act: 'Send check-in' })).join('') || (cp.size ? '<p class="empty">Today\'s 10 done. Great work.</p>' : '');
   const mn = moneyNow();
   $('money').innerHTML = [['In open quotes', mn.sum(mn.openQ, l => num(l.amount)), `${mn.openQ.length} lead${mn.openQ.length === 1 ? '' : 's'}`, '@open', ''],
     ['To collect', mn.sum(mn.coll, bal), `${mn.coll.length} client${mn.coll.length === 1 ? '' : 's'}`, '@coll', 'c'],
@@ -718,7 +762,12 @@ $('pipe').onclick = openFilter; $('stats').onclick = openFilter; $('money').oncl
 document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]'); if (o && !e.target.closest('[data-send],[data-later]')) { openLead(o.dataset.open); return; }
   const s = e.target.closest('[data-send]');
-  if (s) { const l = leads.find(x => x.id === s.dataset.send); if (l) { const k = s.dataset.k; markSent(l, k); flash(l.nextFU && NEXT[k] != null ? `Sent. Next follow-up ${fmtShort(l.nextFU)}` : 'Marked as done'); setTimeout(() => { renderHome(); renderLeads(); }, 300); } return; }
+  if (s) { const l = leads.find(x => x.id === s.dataset.send); if (l) { setPend(l, s.dataset.k, 'wa'); flash('Send it, then come back and tap what happened'); setTimeout(() => { renderHome(); renderLeads(); }, 300); } return; }
+  const cl = e.target.closest('[data-call]');
+  if (cl && cl.getAttribute('href')) { const l = leads.find(x => x.id === cl.dataset.call); if (l) { setPend(l, cl.dataset.k || tplFor(l), 'call'); setTimeout(() => { renderHome(); renderLeads(); }, 300); } return; }
+  if (e.target.closest('[data-again]')) return;
+  const ot = e.target.closest('[data-out]');
+  if (ot) { const [id, o] = ot.dataset.out.split('|'); const l = leads.find(x => x.id === id); if (l) outcome(l, o); return; }
   const lt = e.target.closest('[data-later]');
   if (lt) { const box = $('lt-' + lt.dataset.later); if (box) { box.hidden = !box.hidden; lt.setAttribute('aria-expanded', String(!box.hidden)); } return; }
   const sz = e.target.closest('[data-snooze]');
@@ -848,6 +897,8 @@ $('l-paste').onclick = async () => {
   const p = phoneFrom(t); if (!p) { flash('No phone number found in what you copied'); return; }
   editing.phone = p; $('l-phone').value = p; editing.updated = Date.now(); saveLeads(); drawLeadBits(); flash('Number added');
 };
+$('l-wa').addEventListener('click', () => { if (editing && $('l-wa').getAttribute('href')) setPend(editing, tplFor(editing), 'wa'); });
+$('l-call').addEventListener('click', () => { if (editing && $('l-call').getAttribute('href')) setPend(editing, tplFor(editing), 'call'); });
 function closeLead(){
   if (editing && !editing.name && !editing.phone && !editing.business && !editing.notes) { leads = leads.filter(l => l !== editing); saveLeads(); }
   editing = null; $('l-del').dataset.sure = '';
@@ -1375,7 +1426,17 @@ document.addEventListener('keydown', e => {
   else if (e.key === '/') { e.preventDefault(); show('leads'); $('search').focus(); }
 });
 
-show(load(KP + 'tab', 'home') === 'quote' ? 'quote' : 'home');
+const hasPend = () => leads.some(l => l.pend);
+const savePlace = () => store(KP + 'place', { tab, filter, q: $('search').value, y: scrollY, at: Date.now() });
+(() => { const pl = load(KP + 'place', null);
+  if (hasPend()) { show('home'); return; }
+  if (pl && Date.now() - (pl.at || 0) < 12 * 3600e3 && ['home','quote','leads'].includes(pl.tab)) {
+    if (pl.tab === 'leads') { filter = pl.filter || filter; $('search').value = pl.q || ''; }
+    show(pl.tab); setTimeout(() => scrollTo(0, pl.y || 0), 60);
+  } else show(load(KP + 'tab', 'home') === 'quote' ? 'quote' : 'home'); })();
+document.addEventListener('visibilitychange', () => { if (document.hidden) savePlace(); else if (hasPend() && tab !== 'home' && !$('led').open) { show('home'); } else if (tab === 'home') renderHome(); });
+addEventListener('pagehide', savePlace);
+$('search').addEventListener('input', () => store(KP + 'place', { tab, filter, q: $('search').value, y: 0, at: Date.now() }));
 if (location.hash === '#quote') { history.replaceState(null, '', location.pathname); newQuote(); show('quote'); }
 document.querySelector('nav.tabs').addEventListener('click', () => store(KP + 'tab', tab));
 }
