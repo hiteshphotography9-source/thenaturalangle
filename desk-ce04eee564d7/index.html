@@ -396,7 +396,7 @@ nav.tabs button{position:relative}
 <p class="mini" id="c-state"></p>
 <button type="button" class="ghost" id="c-qr" style="width:100%;margin-top:6px" hidden>Connect your phone with a QR code</button>
 <div class="qrbox" id="qrbox" hidden><div class="qrimg" id="qrimg" aria-label="QR code to connect a phone"></div><p><b>Scan this with your phone camera or Google Lens.</b> Studio Desk opens already connected. Scan only with your own phone: this code holds your key.</p><p class="mini" id="qrleft"></p><button type="button" class="ghost" id="qrhide">Hide code</button></div>
-<p class="mini" style="opacity:.6">App version: 21 Dec, v2.3 (GST bill)</p>
+<p class="mini" style="opacity:.6">App version: 21 Dec, v2.3.1 (GST bill, widget lead link)</p>
 </section>
 <section aria-labelledby="h-app">
 <h2 id="h-app">App</h2>
@@ -1549,6 +1549,13 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) saveP
 addEventListener('pagehide', savePlace);
 $('search').addEventListener('input', () => store(KP + 'place', { tab, filter, q: $('search').value, y: 0, at: Date.now() }));
 if (location.hash === '#quote') { history.replaceState(null, '', location.pathname); newQuote(); show('quote'); }
+/* Lead Desk widget: ?lead=ID opens that lead straight away (waits up to 10 s for the first sync) */
+(() => {
+  const id = new URLSearchParams(location.search).get('lead'); if (!id || !/^[A-Za-z0-9_-]{1,40}$/.test(id)) return;
+  history.replaceState(null, '', location.pathname);
+  let n = 0; const go = () => { const l = leads.find(x => x.id === id); if (l) { show('leads'); openLead(l.id); } else if (++n < 20) setTimeout(go, 500); else flash('This lead is not on this phone yet. Tap Sync now.'); };
+  setTimeout(go, 200);
+})();
 document.querySelector('nav.tabs').addEventListener('click', () => store(KP + 'tab', tab));
 /* ---------- GST bill ---------- */
 const GST_STATES = {'01':'Jammu and Kashmir','02':'Himachal Pradesh','03':'Punjab','04':'Chandigarh','05':'Uttarakhand','06':'Haryana','07':'Delhi','08':'Rajasthan','09':'Uttar Pradesh','10':'Bihar','11':'Sikkim','12':'Arunachal Pradesh','13':'Nagaland','14':'Manipur','15':'Mizoram','16':'Tripura','17':'Meghalaya','18':'Assam','19':'West Bengal','20':'Jharkhand','21':'Odisha','22':'Chhattisgarh','23':'Madhya Pradesh','24':'Gujarat','26':'Dadra and Nagar Haveli and Daman and Diu','27':'Maharashtra','29':'Karnataka','30':'Goa','31':'Lakshadweep','32':'Kerala','33':'Tamil Nadu','34':'Puducherry','35':'Andaman and Nicobar Islands','36':'Telangana','37':'Andhra Pradesh','38':'Ladakh','97':'Other Territory'};
