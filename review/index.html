@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF8F4">
+<title>Share your review | Hitesh Chawla Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FAF8F4;--paper:#FFFFFF;--stone:#F2EEE7;--ink:#151413;--soft:#45423D;--mute:#736E66;--line:#E2DCD1;--accent:#8E7350;--gold:#B8893B;--err:#A3361F;--disp:"Newsreader",Georgia,serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:6px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top .in{max-width:620px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:500 19px var(--disp);text-decoration:none}
+.brand small{display:block;font:600 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+main{max-width:620px;margin:0 auto;padding:28px 20px 60px}
+.kick{font:600 12.5px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font:500 clamp(30px,8vw,40px)/1.1 var(--disp);letter-spacing:-.01em;margin:0}
+.lead{color:var(--soft);margin:12px 0 0}
+form{margin-top:26px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 16px;margin:0 0 14px}
+.q>label,.q>.lab{display:block;font-weight:600;font-size:17px}
+.opt{font-weight:500;color:var(--mute);font-size:14px}
+.help{color:var(--mute);font-size:14.5px;margin:3px 0 10px}
+input[type=text],input[type=url],textarea{width:100%;font:17px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px}
+input:focus,textarea:focus{border-color:var(--ink);outline:none}
+textarea{min-height:104px;resize:vertical}
+.row2{display:grid;gap:12px}
+@media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+.row2 label{display:block;font-size:14.5px;font-weight:600;margin:0 0 5px}
+.stars{display:flex;gap:6px}
+.stars button{width:52px;height:52px;border:0;background:none;padding:0;cursor:pointer;color:#D9D2C5}
+.stars button svg{width:100%;height:100%}
+.stars button.on{color:var(--gold)}
+.slab{font-size:14.5px;color:var(--soft);margin-top:6px;min-height:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 15.5px var(--body);padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.more{margin-top:12px}
+.tick{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.tick:first-of-type{border-top:0;padding-top:4px}
+.tick input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+.tick span{font-size:15.5px;color:var(--soft)}
+.tick b{color:var(--ink);font-weight:600}
+.err{color:var(--err);font-size:14.5px;margin:8px 0 0;display:none}
+.q.bad .err{display:block}
+.q.bad{border-color:var(--err)}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:56px;border-radius:var(--r);font:600 17px var(--body);border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;margin-top:6px}
+.btn:disabled{opacity:.6}
+.small{font-size:13.5px;color:var(--mute);text-align:center;margin:12px 0 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{display:none;text-align:center;padding:40px 8px}
+.done .tickmark{width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;margin-bottom:18px}
+.done .tickmark svg{width:30px;height:30px}
+.done p{color:var(--soft)}
+.link2{display:inline-block;margin-top:18px;font-weight:600;color:var(--accent)}
+.hero{margin:0 0 18px;border-radius:10px;overflow:hidden;background:var(--stone);aspect-ratio:3/2}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px 18px;margin:20px 0 0}
+.note p{margin:0 0 12px;color:var(--soft)}
+.note .hi{font:500 22px var(--disp);color:var(--ink);margin-bottom:10px}
+.sig{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.sig img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--stone)}
+.sig b{display:block;font:500 18px var(--disp)}
+.sig small{color:var(--mute);font-size:13.5px}
+.done .sig{justify-content:center;border:0;text-align:left}
+body.sent form,body.sent .intro{display:none}
+body.sent .done{display:block}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="https://thenaturalangle.com/interiors/">Hitesh Chawla<small>Hotel &amp; interior photography</small></a></div></header>
+<main>
+<div class="intro">
+  <figure class="hero" id="hero" hidden><img id="heroImg" alt=""></figure>
+  <p class="kick" id="kick">Your feedback</p>
+  <h1 id="h1">How are your new photos working for you?</h1>
+  <div class="note">
+    <p class="hi" id="hi">Namaste,</p>
+    <p id="noteText">Thank you for trusting our team with your property. I hope the new photos are already bringing you good guests.</p>
+    <p>Could you tell me how it went? It takes about a minute, and I read every reply myself. Sirf 1 minute lagega.</p>
+    <div class="sig"><img src="https://thenaturalangle.com/interiors/img/t/hitesh.webp" alt="Hitesh Chawla" width="46" height="46"><div><b>Hitesh Chawla</b><small>The Natural Angle, hotel &amp; interior photography</small></div></div>
+  </div>
+</div>
+
+<form id="f" novalidate>
+  <div class="q" id="q-stars">
+    <span class="lab" id="starsLab">Your rating</span>
+    <p class="help">Stars par tap kariye.</p>
+    <div class="stars" role="radiogroup" aria-labelledby="starsLab" id="stars"></div>
+    <div class="slab" id="slab" aria-live="polite"></div>
+    <p class="err">Please pick a rating.</p>
+  </div>
+
+  <div class="q" id="q-text">
+    <label for="text">Your review in 1 or 2 lines</label>
+    <p class="help">Hindi ya English, jaise aapko aasaan lage. Photos, kaam ka tareeka, delivery, kuch bhi.</p>
+    <textarea id="text" maxlength="1000"></textarea>
+    <p class="err">Please write a line or two.</p>
+  </div>
+
+  <div class="q" id="q-who">
+    <div class="row2">
+      <div><label for="name">Your name</label><input type="text" id="name" autocomplete="name" maxlength="100"></div>
+      <div><label for="prop">Property name</label><input type="text" id="prop" autocomplete="organization" maxlength="150"></div>
+    </div>
+    <div style="margin-top:12px"><label for="city" style="display:block;font-size:14.5px;font-weight:600;margin:0 0 5px">City <span class="opt">(optional)</span></label><input type="text" id="city" maxlength="80" autocomplete="address-level2"></div>
+    <p class="err">Please add your name.</p>
+  </div>
+
+  <div class="q" id="q-result">
+    <span class="lab" id="resLab">After the new photos, did bookings or enquiries change? <span class="opt">(optional)</span></span>
+    <p class="help">Abhi pata nahi chala toh skip kar dijiye.</p>
+    <div class="chips" role="group" aria-labelledby="resLab" id="chips">
+      <button type="button" data-v="more_bookings" aria-pressed="false">More bookings</button>
+      <button type="button" data-v="more_enquiries" aria-pressed="false">More enquiries</button>
+      <button type="button" data-v="same" aria-pressed="false">About the same</button>
+      <button type="button" data-v="early" aria-pressed="false">Too early to tell</button>
+    </div>
+    <div class="more" id="moreBox" hidden>
+      <label for="resultText" style="display:block;font-size:14.5px;font-weight:600;margin:0 0 5px">Any numbers? <span class="opt">(optional)</span></label>
+      <input type="text" id="resultText" maxlength="300" placeholder="Example: 6 more bookings this month">
+    </div>
+  </div>
+
+  <div class="q" id="q-link">
+    <label for="link">Your listing link <span class="opt">(optional)</span></label>
+    <p class="help">Airbnb, Booking.com, Google ya website ka link, jahan nayi photos lagi hain.</p>
+    <input type="url" id="link" inputmode="url" maxlength="300" placeholder="https://">
+  </div>
+
+  <div class="q" id="q-ok">
+    <span class="lab">Can we show this? <span class="opt">(optional)</span></span>
+    <label class="tick"><input type="checkbox" id="showOk"><span><b>Yes, you can show my review</b> with my name and property name on your website.</span></label>
+    <label class="tick"><input type="checkbox" id="beforeAfterOk"><span><b>Yes, you can show my old listing photos</b> next to the new ones (before and after).</span></label>
+  </div>
+
+  <div class="hp" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+  <button class="btn" id="send" type="submit">Send review</button>
+  <p class="small">Your review comes only to me. Nothing goes on the website without your OK above.</p>
+</form>
+
+<div class="done" id="done" aria-live="polite">
+  <div class="tickmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1 id="thanks">Shukriya!</h1>
+  <p id="thanksText">Your words mean a lot to a small studio like ours. Thank you for taking the time.</p>
+  <div class="sig"><img src="https://thenaturalangle.com/interiors/img/t/hitesh.webp" alt="" width="46" height="46"><div><b>Hitesh Chawla</b><small>The Natural Angle</small></div></div>
+  <a class="link2" href="https://thenaturalangle.com/interiors/">See our recent work</a>
+</div>
+</main>
+<script>
+const SHEET_HOOK = 'https://script.google.com/macros/s/AKfycbwQgdogvA3G8stDvM9xpOu9P6YMdBvbB5XU5tkE_bX-ZigYdosRbsN6O4VPTLHvnEFOiQ/exec';
+function TEST_HOOK(){ return ''; }
+function TEST_SENT(){}
+const $ = id => document.getElementById(id);
+const P = new URLSearchParams(location.search);
+const clean = (v, n) => String(v || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n);
+const lead = String(P.get('l') || '').replace(/[^a-z0-9]/gi, '').slice(0, 30);
+const pre = { name: clean(P.get('n'), 100), prop: clean(P.get('p'), 150) };
+const first = pre.name.split(/\s+/)[0];
+const ji = first ? first + ' ji' : '';
+if (pre.name) $('name').value = pre.name;
+if (ji) $('hi').textContent = 'Namaste ' + ji + ',';
+if (pre.prop) {
+  $('prop').value = pre.prop;
+  $('kick').textContent = pre.prop;
+  $('h1').textContent = 'How are the new photos of ' + pre.prop + ' working for you?';
+  $('noteText').textContent = 'Thank you for trusting our team with ' + pre.prop + '. I hope the new photos are already bringing you good guests.';
+  document.title = pre.prop + ': share your review | Hitesh Chawla Photography';
+}
+/* optional: one of their own delivered photos, only from this site's /review/img/ folder */
+const ph = String(P.get('ph') || '');
+if (/^[a-z0-9-]{1,60}$/.test(ph)) { $('heroImg').src = '/review/img/' + ph + '.webp'; $('heroImg').alt = (pre.prop || 'Your property') + ', new photo';
+  $('heroImg').onload = () => { $('hero').hidden = false; }; $('heroImg').onerror = () => { $('hero').hidden = true; }; }
+
+const STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
+const WORDS = ['', 'Not happy', 'Could be better', 'Good', 'Very good', 'Excellent'];
+let stars = 0, result = '';
+$('stars').innerHTML = [1,2,3,4,5].map(i => `<button type="button" role="radio" aria-checked="false" aria-label="${i} star${i > 1 ? 's' : ''}" data-s="${i}">${STAR}</button>`).join('');
+function paint(){ $('stars').querySelectorAll('button').forEach(b => { const on = +b.dataset.s <= stars; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(+b.dataset.s === stars)); }); $('slab').textContent = WORDS[stars]; }
+$('stars').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stars = +b.dataset.s; paint(); $('q-stars').classList.remove('bad'); });
+$('stars').addEventListener('keydown', e => { if (!/Arrow(Left|Right|Up|Down)/.test(e.key)) return; e.preventDefault(); stars = Math.max(1, Math.min(5, (stars || 0) + (/Right|Up/.test(e.key) ? 1 : -1))); paint(); $('stars').querySelector(`[data-s="${stars}"]`).focus(); });
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; result = result === b.dataset.v ? '' : b.dataset.v;
+  $('chips').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === result)));
+  $('moreBox').hidden = !(result === 'more_bookings' || result === 'more_enquiries'); });
+['text', 'name'].forEach(id => $(id).addEventListener('input', () => $(id === 'text' ? 'q-text' : 'q-who').classList.remove('bad')));
+
+function hookUrl(){ return SHEET_HOOK || TEST_HOOK(); }
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  document.querySelectorAll('.q.bad').forEach(x => x.classList.remove('bad'));
+  const text = $('text').value.trim(), name = $('name').value.trim();
+  const bad = [['q-stars', !stars], ['q-text', text.length < 3], ['q-who', name.length < 2]].filter(x => x[1]).map(x => x[0]);
+  bad.forEach(id => $(id).classList.add('bad'));
+  if (bad.length) { $(bad[0]).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  const body = JSON.stringify({ kind: 'review', lead, hp: $('website').value, stars, text, name, prop: $('prop').value.trim(), city: $('city').value.trim(),
+    result, resultText: result === 'more_bookings' || result === 'more_enquiries' ? $('resultText').value.trim() : '',
+    link: $('link').value.trim(), showOk: $('showOk').checked, beforeAfterOk: $('beforeAfterOk').checked });
+  const url = hookUrl(); let ok = false;
+  if (/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) {
+    try { ok = navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=utf-8' })); } catch (err) {}
+    if (!ok) try { fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); ok = true; } catch (err) {}
+  }
+  TEST_SENT(ok, body);
+  if (!ok) { $('send').textContent = 'Network issue, please tap again'; return; }
+  const f1 = name.split(/\s+/)[0];
+  $('thanks').textContent = 'Shukriya, ' + f1 + ' ji!';
+  if (stars <= 3) $('thanksText').textContent = 'Thank you for being honest. Your feedback comes straight to me, and our team will use it to do better.';
+  document.body.classList.add('sent'); window.scrollTo(0, 0);
+});
+</script>
+</body>
+</html>
