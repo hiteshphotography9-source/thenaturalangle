@@ -396,7 +396,7 @@ nav.tabs button{position:relative}
 <p class="mini" id="c-state"></p>
 <button type="button" class="ghost" id="c-qr" style="width:100%;margin-top:6px" hidden>Connect your phone with a QR code</button>
 <div class="qrbox" id="qrbox" hidden><div class="qrimg" id="qrimg" aria-label="QR code to connect a phone"></div><p><b>Scan this with your phone camera or Google Lens.</b> Studio Desk opens already connected. Scan only with your own phone: this code holds your key.</p><p class="mini" id="qrleft"></p><button type="button" class="ghost" id="qrhide">Hide code</button></div>
-<p class="mini" style="opacity:.6">App version: 21 Dec, v2.5 (review link)</p>
+<p class="mini" style="opacity:.6">App version: 21 Dec, v2.6 (bill details filled)</p>
 </section>
 <section aria-labelledby="h-app">
 <h2 id="h-app">App</h2>
@@ -1570,7 +1570,10 @@ const BILL_DESC = 'Interior photography services (shoot and edited photos)';
 const SAC = '998382';
 const BK = KP + 'bills', MK = KP + 'billme';
 let bills = load(BK, []); if (!Array.isArray(bills)) bills = [];
-let me = Object.assign({ legal: '', trade: '', addr: '', gstin: '', contact: 'WhatsApp: 9899114998 | thenaturalangle.com', pay: '' }, load(MK, {}));
+/* your details on every bill (same as the 17 Dec bill); edit on the bill form if anything changes */
+const ME_DEFAULT = { legal: 'HITESH CHAWLA', trade: 'Veg Valley by The Natural Angle', addr: '', gstin: '07ANDPC4933G1ZB', contact: 'WhatsApp: 9899114998 | thenaturalangle.com', pay: '' };
+let me = Object.assign({}, ME_DEFAULT);
+for (const [k, v] of Object.entries(load(MK, {}) || {})) if (v) me[k] = v;   // a device's own edits win, blanks take the default
 let bd = null;   // the bill being made
 
 const r2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
