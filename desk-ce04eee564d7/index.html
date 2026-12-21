@@ -396,7 +396,7 @@ nav.tabs button{position:relative}
 <p class="mini" id="c-state"></p>
 <button type="button" class="ghost" id="c-qr" style="width:100%;margin-top:6px" hidden>Connect your phone with a QR code</button>
 <div class="qrbox" id="qrbox" hidden><div class="qrimg" id="qrimg" aria-label="QR code to connect a phone"></div><p><b>Scan this with your phone camera or Google Lens.</b> Studio Desk opens already connected. Scan only with your own phone: this code holds your key.</p><p class="mini" id="qrleft"></p><button type="button" class="ghost" id="qrhide">Hide code</button></div>
-<p class="mini" style="opacity:.6">App version: 21 Dec, v2.3.1 (GST bill, widget lead link)</p>
+<p class="mini" style="opacity:.6">App version: 21 Dec, v2.5 (review link)</p>
 </section>
 <section aria-labelledby="h-app">
 <h2 id="h-app">App</h2>
@@ -407,7 +407,7 @@ nav.tabs button{position:relative}
 </section>
 <section aria-labelledby="h-tpl">
 <h2 id="h-tpl">Messages</h2>
-<p class="hint" style="margin-top:0">Words in curly brackets fill in by themselves: {hi} greeting, {property}, {amount}, {balance}, {date}, {link} quote page, {site} portfolio page, {me}, {brand}.</p>
+<p class="hint" style="margin-top:0">Words in curly brackets fill in by themselves: {hi} greeting, {property}, {amount}, {balance}, {date}, {link} quote page, {site} portfolio page, {review} review link for that client, {me}, {brand}.</p>
 <div id="tplbody"></div>
 <button type="button" class="ghost" id="tplreset" style="width:100%;margin-top:12px">Put messages back to the starting text</button>
 </section>
@@ -559,7 +559,7 @@ const DEFAULTS = {
 };
 
 /* ===== MESSAGES (Settings > Messages mein bhi badal sakte hain) ===== */
-const LINKS = { quote: 'https://thenaturalangle.com/interiors-quote.html', site: 'https://thenaturalangle.com/interiors/' };
+const LINKS = { quote: 'https://thenaturalangle.com/interiors-quote.html', site: 'https://thenaturalangle.com/interiors/', review: 'https://thenaturalangle.com/review/' };
 const TPL = {
   price:   ['Price + link', '{hi}\n\nThanks for your enquiry. You can check the shoot price for your property here: {link}\n\nShare the property type and the number of rooms or BHK, and I will send you the final quote.\n\n{me}\n{brand}'],
   qpage:   ['Saw price', '{hi}\n\nYou checked the shoot price for {property} ({amount}). Happy to answer any questions. If you want to fix a date, just share a day and I will hold the slot for you.\n\n{me}\n{brand}'],
@@ -569,7 +569,7 @@ const TPL = {
   date:    ['Fix date', '{hi}\n\nThank you for the advance. Let us fix the date for the {property} shoot. Which day works best for you?\n\n{me}\n{brand}'],
   confirm: ['Confirm shoot', '{hi}\n\nThe {property} shoot is confirmed for {date}. Could you share the location pin and the number of the person at the property on the day? Please keep the rooms ready before the shoot: beds made, lights on, extra items cleared.\n\n{me}\n{brand}'],
   balance: ['Balance', '{hi}\n\nThank you for the {property} shoot. The balance payment of {balance} is pending. Please send it whenever convenient.\n\n{me}\n{brand}'],
-  review:  ['Review ask', '{hi}\n\nHope you liked the photos. Could you send 2 lines of feedback? I would like to add it to my website with your name. And if you know any property owner who needs a shoot, please share my number.\n\n{me}\n{brand}'],
+  review:  ['Review ask', '{hi}\n\nHope you liked the photos. Could you share a quick review here? It takes about 1 minute: {review}\n\nIf the new photos brought more bookings or enquiries, please mention that too. And if you know any property owner who needs a shoot, please share my number.\n\n{me}\n{brand}'],
   revive:  ['Check-in (cold lead)', '{hi}\n\nChecking in on the photos for {property}. Are you still planning the shoot? If yes, share a day and I will hold the slot. Some recent work: {site}\n\n{me}\n{brand}']
 };
 /* days to the next follow-up after each message is sent */
@@ -673,11 +673,17 @@ function waLink(l){ const n = waNum(l.phone); if (!n) return ''; return waUrl(n,
 const tplText = k => (S.tpl && S.tpl[k]) || TPL[k][1];
 const realName = n => (n || '').trim() && !/not in records|^no name$/i.test(n || '') ? n.trim() : '';
 const bal = l => Math.max(0, num(l.amount) - num(l.advance));
+/* review page link for one lead: prefills name + property, saves the answer against this lead in the Reviews tab */
+function reviewLink(l){ const q = []; if (l.id) q.push('l=' + encodeURIComponent(l.id)); const n = realName(l.name); if (n) q.push('n=' + encodeURIComponent(n));
+  if ((l.business || '').trim()) q.push('p=' + encodeURIComponent(l.business.trim().slice(0, 80))); return LINKS.review + (q.length ? '?' + q.join('&') : ''); }
+/* an older edited Review message without {review}: add the link line before the signature */
+const tplTextFor = k => { const t = tplText(k); if (k !== 'review' || /\{review\}/i.test(t)) return t;
+  const at = t.indexOf('\n\n{me}'); const line = '\n\nReview link (1 minute): {review}'; return at >= 0 ? t.slice(0, at) + line + t.slice(at) : t + line; };
 function fill(k, l){
   const n = realName(l.name), prop = (l.business || '').trim();
   const v = { hi: n ? `Namaste ${n.split(/\s+/)[0]} ji,` : 'Namaste,', property: prop || 'your property', amount: num(l.amount) ? rs(num(l.amount)) : '',
-    balance: rs(bal(l)), date: l.shootDate ? fmtDate(l.shootDate) : 'the shoot day', link: LINKS.quote, site: LINKS.site, me: S.name, brand: S.brand };
-  return tplText(k).replace(/\{(\w+)\}/g, (m, w) => { const key = w.toLowerCase(); if (!(key in v)) return m; const s = String(v[key]); return w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase() ? cap(s) : s; })
+    balance: rs(bal(l)), date: l.shootDate ? fmtDate(l.shootDate) : 'the shoot day', link: LINKS.quote, site: LINKS.site, review: reviewLink(l), me: S.name, brand: S.brand };
+  return tplTextFor(k).replace(/\{(\w+)\}/g, (m, w) => { const key = w.toLowerCase(); if (!(key in v)) return m; const s = String(v[key]); return w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase() ? cap(s) : s; })
     .replace(/[ \t]*\(\s*\)/g, '').replace(/\n{3,}/g, '\n\n');
 }
 const soon = l => l.shootDate && (l.shootDate === today() || l.shootDate === addDays(1));
