@@ -190,7 +190,7 @@ mark.in{background-size:100% 100%;color:var(--ink)}
 /* instagram with thumbs */
 .rl.hasimg{padding:0;overflow:hidden}.rl.hasimg img{width:100%;aspect-ratio:1;object-fit:cover}.rl.hasimg .kick,.rl.hasimg b,.rl.hasimg .go{margin:0 18px}.rl.hasimg .go{margin-bottom:18px}
 /* music prompt */
-#amb.wait{animation:ap 1.6s ease-in-out infinite}@keyframes ap{50%{box-shadow:inset 0 0 0 1px #3C5A46,0 0 0 8px rgba(201,164,92,.25)}}
+
 /* flip hero so the tiger sits clear of the headline */
 @media (min-width:900px){.hbg{animation-name:kbf}}
 @keyframes kbf{from{transform:scaleX(-1) scale(1.03)}to{transform:scaleX(-1) scale(1.14) translate(1.5%,1%)}}
@@ -206,7 +206,7 @@ mark.in{background-size:100% 100%;color:var(--ink)}
 #amb.on .eq i:nth-child(2){animation-delay:.2s}
 #amb.on .eq i:nth-child(3){animation-delay:.4s}
 @keyframes eq{0%,100%{height:4px}50%{height:14px}}
-#amb.wait{animation:ap 1.6s ease-in-out infinite}
+
 @keyframes ap{50%{box-shadow:inset 0 0 0 1px #3C5A46,0 0 0 8px rgba(201,164,92,.25)}}
 @media (min-width:980px){#amb{bottom:24px;left:24px}}
 
@@ -328,3 +328,7 @@ mark.in{background-size:100% 100%;color:var(--ink)}
 @media (max-width:370px){.btn.hwa{font-size:11px!important;padding:0 9px!important;letter-spacing:.06em!important;min-width:0!important}.logo span:last-child{font-size:16px!important}.logo .lg,.logo img{width:40px!important;height:40px!important}}
 @media (max-width:370px){html,body{overflow-x:clip}.tour .btn,.tc .btn{white-space:normal;max-width:100%}}
 .fti>*{min-width:0}.ft p{overflow-wrap:anywhere}
+
+@media (max-width:979px){#amb{width:44px;height:44px;padding:0;justify-content:center}#amb .lb{display:none}}
+#amb .eq{display:none}#amb.on .eq{display:flex}#amb .ambi{width:20px;height:20px;flex:none;position:static;opacity:1}#amb.on .ambi{display:none}
+@media (max-width:979px){#amb{left:auto;right:12px}}

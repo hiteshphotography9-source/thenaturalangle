@@ -120,5 +120,6 @@ body{padding-bottom:calc(80px + env(safe-area-inset-bottom)) !important}
 #tnaFoot .hn{color:#C9A45C !important;font-size:15px !important;margin:0}
 #tnaFoot .ln a{font-size:17px !important;min-height:40px}
 #tnaFoot p{font-size:14px !important}
-#amb.wait{animation:ap 1.6s ease-in-out infinite}@keyframes ap{50%{box-shadow:inset 0 0 0 1px #3C5A46,0 0 0 8px rgba(201,164,92,.25)}}
-@media (max-width:899px){#amb.wait{width:auto;padding:0 14px 0 10px}#amb.wait .lb{display:inline}}
+@media (max-width:899px){body.tna-cta #amb{bottom:calc(178px + env(safe-area-inset-bottom)) !important}}
+#amb .eq{display:none}#amb.on .eq{display:flex}#amb .ambi{width:20px;height:20px;flex:none;position:static;opacity:1}#amb.on .ambi{display:none}
+@media (max-width:899px){#amb{left:auto;right:12px}}

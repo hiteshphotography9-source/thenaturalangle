@@ -14,7 +14,8 @@ if(document.readyState==='complete')setTimeout(go,1500);else addEventListener('l
 <meta name="facebook-domain-verification" content="itxkntp29d176uwz6sxoobwt1qcieq" />
 <link rel="canonical" href="https://thenaturalangle.com/interiors/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230A1A24%27/%3E%3Ctext%20x%3D%2730%27%20y%3D%2745%27%20font-size%3D%2736%27%20font-family%3D%27Arial%2Csans-serif%27%20font-weight%3D%27800%27%20text-anchor%3D%27middle%27%20fill%3D%27%23fff%27%3EH%3C/text%3E%3Ccircle%20cx%3D%2749%27%20cy%3D%2715%27%20r%3D%276%27%20fill%3D%27%23D93D14%27/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="img/room-4609.webp" fetchpriority="high">
+<link rel="preload" as="image" href="social/hero-film-m.jpg" media="(max-width:700px)" fetchpriority="high">
+<link rel="preload" as="image" href="social/hero-film.jpg" media="(min-width:701px)" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hitesh Chawla | Hotel &amp; Interior Photographer, Delhi NCR">
 <meta property="og:description" content="10 years of hotel interiors. Photos that win the booking. Free photo audit on WhatsApp.">
@@ -686,7 +687,7 @@ h2{font-weight:400!important;letter-spacing:-.022em!important}
 <main id="top">
 
   <section class="hero" aria-label="Introduction">
-    <div class="film"><video id="hero-v" muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+    <div class="film"><video id="hero-v" muted loop playsinline preload="none" aria-hidden="true"></video></div>
     <div class="wrap in">
       <span class="kick rise r1">Hospitality &amp; interior photography <span class="ks">&middot; Est. 2016</span></span>
       <h1 class="rise r2">Hotels and interiors, <em>photographed with precision.</em></h1>
@@ -968,15 +969,20 @@ dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setDr(false))
 // hero film
 const hv=document.getElementById('hero-v');
 if(hv){const m=matchMedia('(max-width:700px)').matches,b='social/hero-film'+(m?'-m':'');hv.poster=b+'.jpg';
-  if(!reduce){hv.src=b+'.mp4';hv.autoplay=true;const pl=()=>hv.play().catch(()=>{});pl();addEventListener('touchstart',pl,{once:true,passive:true})}}
+  // the still shows at once; the film loads after the page is ready, and never on data saver or 2G
+  const cn=navigator.connection||{},slow=cn.saveData||/2g/.test(cn.effectiveType||'');
+  if(!reduce&&!slow){const go=()=>{hv.src=b+'.mp4';hv.autoplay=true;const pl=()=>hv.play().catch(()=>{});pl();addEventListener('touchstart',pl,{once:true,passive:true})};
+    if(document.readyState==='complete')go();else addEventListener('load',go,{once:true})}}
 // gallery
 document.querySelectorAll('.chip').forEach(c=>{const f=c.dataset.f;const n=f==='all'?PHOTOS.length:PHOTOS.filter(p=>p[1]===f).length;});
+// photos that also have an 800px copy for small tiles: name -> full width
+const SM={"dining-windows":1600,"goldsouk-dining":1600,"goldsouk-suite":1800,"joystreet-pool":1600,"lobby-0481":1600,"mamra-pool":1024,"office-conference":1600,"resort-palace-front":1536,"restaurant":1600,"room-4733":1600,"shimla-lobby":1600,"suite-0551":1600};
 const grid=document.getElementById('grid'),more=document.getElementById('more'),moreBtn=document.getElementById('more-btn');
-grid.innerHTML=PHOTOS.map((p,i)=>`<figure class="shot" data-c="${p[1]}"><img src="img/${p[0]}.webp" alt="${p[3]}" loading="lazy" decoding="async"><figcaption>${p[2]}</figcaption><button aria-label="View ${p[2]} full size" data-i="${i}"></button></figure>`).join('');
+grid.innerHTML=PHOTOS.map((p,i)=>`<figure class="shot" data-c="${p[1]}"><img${SM[p[0]]?` srcset="img/${p[0]}-800.webp 800w, img/${p[0]}.webp ${SM[p[0]]}w" sizes="(max-width:700px) 50vw, 33vw"`:''} src="img/${p[0]}.webp" alt="${p[3]}" loading="lazy" decoding="async"><figcaption>${p[2]}</figcaption><button aria-label="View ${p[2]} full size" data-i="${i}"></button></figure>`).join('');
 const PAT=['xl','t','','','','w','w'];
 let visible=[],cur=0;
 function layout(f){const lim=innerWidth<700?7:9;visible=[];let k=0;
-  grid.querySelectorAll('.shot').forEach((el,i)=>{const on=f==='all'||el.dataset.c===f;el.hidden=!on;el.className='shot';if(!on)return;visible.push(i);const c=PAT[k%PAT.length];if(c)el.classList.add(c);if(k>=lim)el.classList.add('extra');k++});
+  grid.querySelectorAll('.shot').forEach((el,i)=>{const on=f==='all'||el.dataset.c===f;el.hidden=!on;el.className='shot';if(!on)return;visible.push(i);const c=PAT[k%PAT.length];if(c)el.classList.add(c);const im=el.querySelector('img');if(im.srcset)im.sizes=c==='xl'?'(max-width:700px) 80vw, 66vw':c==='w'?'(max-width:700px) 50vw, 50vw':'(max-width:700px) 50vw, 33vw';if(k>=lim)el.classList.add('extra');k++});
   grid.classList.add('clip');more.hidden=k<=lim;moreBtn.textContent='See all images'}
 layout('all');
 moreBtn.onclick=()=>{grid.classList.remove('clip');more.hidden=true};
