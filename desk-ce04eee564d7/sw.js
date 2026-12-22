@@ -1,12 +1,13 @@
 /* TNA Studio Desk: always opens the newest version when online, the saved copy when offline. Sheet sync calls are never cached. */
-const CACHE = 'tna-desk-v5';
+const CACHE = 'tna-desk-v6';
 const SHELL = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim())
     // pages still showing an older version reload themselves once, so nobody has to clear anything
-    .then(() => self.clients.matchAll({ type: 'window' })).then(cs => Promise.all(cs.map(c => c.navigate(c.url).catch(() => {})))));
+    // (not awaited: the reload needs this worker active, so waiting for it here would freeze the page)
+    .then(() => self.clients.matchAll({ type: 'window' })).then(cs => { cs.forEach(c => c.navigate(c.url).catch(() => {})); }));
 });
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
