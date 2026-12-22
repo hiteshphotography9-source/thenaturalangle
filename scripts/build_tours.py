@@ -181,8 +181,8 @@ def story(name, alt):
 TOURS = [
     dict(key='pilibhit', file='PilibhitTour.html', name='Pilibhit Tiger Reserve', dbl=19900, sgl=21900, og='assets/img/pilibhit-og.jpg',
          title='Pilibhit Tiger Photography Tour | 3D/2N from Delhi',
-         desc='Small-group Pilibhit Tiger Reserve photography tour, 3 days and 2 nights with Delhi pickup. Maximum 4 photographers per gypsy, from ₹19,900 per person.',
-         line='3D/2N · DELHI PICKUP · FEB AND MAR 2027', drives=('Safaris', '4 safaris'), group='Max 4 / gypsy', dates='19 to 21 Feb 2027, 20 to 22 Mar 2027',
+         desc='Small-group Pilibhit Tiger Reserve photography tour, 3 days and 2 nights with Delhi pickup. Maximum 4 photographers per tour, from ₹19,900 per person.',
+         line='3D/2N · DELHI PICKUP · FEB AND MAR 2027', drives=('Safaris', '4 safaris'), group='Max 4 people', dates='19 to 21 Feb 2027, 20 to 22 Mar 2027',
          hero=('pili', 'Tiger walking head-on along a road in Pilibhit', '50% 22%'),
          expect='Tigers in tall sal forest, Terai grassland and water, all in one reserve. Pilibhit won the global TX2 award for doubling its tigers. It is home to the tigers from my films, and I keep going back.',
          media=[story('pilibhit-team', 'Pilibhit tour group standing together at the camp'), story('pilibhit-6th', 'Sixth Pilibhit group, photographed after the trip')] + [(a, 240, 318) for a, _, _ in GYPSY[:2]],
@@ -194,8 +194,8 @@ TOURS = [
          faq=[F_BEG, F_SEE('tiger'), ('Why not go in January?', 'Fog. January mornings in the Terai can stay white for hours. February and March give cleaner light and better visibility.'), F_NON]),
     dict(key='rajaji', file='RajajiTour.html', name='Rajaji National Park', dbl=18500, sgl=21000, og='assets/img/rajaji-og.jpg',
          title='Rajaji Leopard Photography Tour | 3D/2N, Delhi or Dehradun',
-         desc='Leopards and elephants in the Shivalik foothills. Rajaji photography tour, 3 days and 2 nights from Delhi or Dehradun, max 4 per gypsy, from ₹18,500.',
-         line='3D/2N · DELHI OR DEHRADUN · JAN TO MAR 2027', drives=('Safaris', '4 safaris'), group='Max 4 / gypsy', dates='1 to 3 Jan 2027, 5 to 7 Feb 2027, 5 to 7 Mar 2027',
+         desc='Leopards and elephants in the Shivalik foothills. Rajaji photography tour, 3 days and 2 nights from Delhi or Dehradun, max 4 per tour, from ₹18,500.',
+         line='3D/2N · DELHI OR DEHRADUN · FEB AND MAR 2027', drives=('Safaris', '4 safaris'), group='Max 4 people', dates='5 to 7 Feb 2027, 5 to 7 Mar 2027',
          hero=('leo1', 'Leopard standing among purple wildflowers in Rajaji', '50% 40%'),
          expect='Leopards and elephants share the same forest roads here, in the Shivalik foothills. You learn to look slowly: a tail in a tree, a shape in the leaves, an alarm call that gives it all away.',
          media=[(img('leo2', 'Leopard walking through teak forest, Rajaji', '50% 60%'), 180, 240)] + [(a, 240, 240) for a, _, _ in GYPSY], cap='RAJAJI, AND LIFE ON A NATURAL ANGLE SAFARI',
@@ -203,14 +203,14 @@ TOURS = [
          wild=['Leopard', 'Asian elephant', 'Tiger', 'Sambar', 'Goral', 'Great hornbill', 'Spotted deer'],
          ops=[(('leo2', 'Leopard in teak forest', '50% 62%'), 'Leopards in the leaves', 'Spots vanish in dry leaves. Look for the shape first, then the eyes.'), (None, 'Elephants on the move', 'Go wide. Dust, family and foothills in one frame.'), (None, 'Birds of the foothills', 'Quiet hours between drives are for birds.')],
          when='The season opens on 15 November. January is cold and clear for elephants and birds. By February and March it warms up, and waterholes get busier.',
-         kit=KIT + [('Clothing', 'Warm layers', 'January mornings are cold')], shape='3 days, 2 nights, 4 safaris', inc=['4 guided safaris', '2 nights stay, twin sharing', 'Meals', 'Pickup from Delhi or Dehradun', 'Photo guidance'], exc=['Travel to Delhi or Dehradun', 'Personal expenses'],
+         kit=KIT + [('Clothing', 'Warm layers', 'February mornings are cold')], shape='3 days, 2 nights, 4 safaris', inc=['4 guided safaris', '2 nights stay, twin sharing', 'Meals', 'Pickup from Delhi or Dehradun', 'Photo guidance'], exc=['Travel to Delhi or Dehradun', 'Personal expenses'],
          rev=[('It was nice doing a fourth tour with you in a year. My passion is not so much photography, it is discovering new jungles of India, and I still enjoyed it. You are really a down to earth person. Every year, Rajaji is for sure with you.', 'Gautam · 4 tours in a year')],
          vids=[('NVSYdSTjrV8', 'A leopard cub alone for two days. Where did the mother go?')],
          faq=[F_BEG, F_SEE('leopard'), ('Should I start from Delhi or Dehradun?', 'Either works. Choose whichever is easier to reach, and tell us when you book.'), F_NON]),
     dict(key='bharatpur', file='BharatpurTour.html', name='Bharatpur (Keoladeo)', dbl=14000, sgl=16000, og='assets/img/bharatpur-og.jpg',
          title='Bharatpur Bird Photography Tour | 3 Days in Keoladeo',
          desc='Three-day Bharatpur bird photography tour in Keoladeo National Park, a UNESCO wetland with 350+ species. Shoot from a cycle-rickshaw, from ₹14,000.',
-         line='3 DAYS · RAJASTHAN · JAN TO MAR 2027', drives=('Getting around', 'Cycle-rickshaw'), group='Small group', dates='15 to 17 Jan 2027, 12 to 14 Feb 2027, 12 to 14 Mar 2027',
+         line='3 DAYS · RAJASTHAN · JAN TO MAR 2027', drives=('Getting around', 'Cycle-rickshaw'), group='Max 4 people', dates='15 to 17 Jan 2027, 12 to 14 Feb 2027, 12 to 14 Mar 2027',
          hero=('sarus', 'Sarus crane pair, adult and juvenile', '50% 25%'),
          expect='No jeeps inside. You move by cycle-rickshaw or on foot, and the birds let you come close. This is the best place I know to learn framing, light and action, and I have been photographing here since 2012.',
          media=[(img('darter', 'Two darters fighting over a fish'), 180, 240), (img('heron', 'Grey heron lifting off with a fish'), 300, 240), (img('jackal', 'Jackal sitting in a tunnel of arching trees, Bharatpur', '30% 60%'), 220, 240), (img('tern', 'Tern diving at a darter holding a fish'), 200, 240)],
@@ -224,8 +224,8 @@ TOURS = [
          faq=[F_BEG, ('Do I need a very big lens?', 'No. A 100–400mm covers cranes, herons and darters well. A 500 or 600mm only helps with the smaller birds.'), ('How much walking is there?', 'You can cover most of the park by cycle-rickshaw. Short walks help you get lower and closer, and the pace is slow.'), ('Can a non-photographer come along?', 'Yes. The photography guidance is part of the trip, but you are welcome to simply watch the birds.')]),
     dict(key='dudhwa', file='DudhwaTour.html', name='Dudhwa + Kishanpur', dbl=30000, sgl=34000, og='assets/img/dudhwa-og.jpg',
          title='Dudhwa and Kishanpur Photography Tour | 4 Days from Delhi',
-         desc='Tigers, swamp deer and one-horned rhinos. Four-day Dudhwa and Kishanpur photography tour with Delhi pickup, max 4 per gypsy, from ₹30,000 per person.',
-         line='4 DAYS · DELHI PICKUP · FEB AND MAR 2027', drives=('Safaris', '6 safaris'), group='Max 4 / gypsy', dates='25 to 28 Feb 2027, 25 to 28 Mar 2027',
+         desc='Tigers, swamp deer and one-horned rhinos. Four-day Dudhwa and Kishanpur photography tour with Delhi pickup, max 4 per tour, from ₹30,000 per person.',
+         line='4 DAYS · DELHI PICKUP · FEB AND MAR 2027', drives=('Safaris', '6 safaris'), group='Max 4 people', dates='25 to 28 Feb 2027, 25 to 28 Mar 2027',
          hero=('dud', 'Tigress in the water with her cubs', '42% 50%'),
          expect='Two forests in one trip. Kishanpur for tigers and swamp deer around open water, Dudhwa for deep sal forest and one-horned rhinos, brought back here in 1984. Four days gives both places a fair chance.',
          media=GYPSY, cap='ON A NATURAL ANGLE SAFARI', wild=['Bengal tiger', 'Swamp deer', 'One-horned rhino', 'Hog deer', 'Sloth bear', 'Smooth-coated otter', 'Bengal florican'],
@@ -271,7 +271,7 @@ def about():
 {fact('Years in the field', '14')}
 {fact('Indian locations', '50+')}
 {fact('Tour destinations', '11')}
-{fact('Per gypsy, maximum', '4 people')}
+{fact('Per tour, maximum', '4 people')}
 </div>
 </section>
 '''
@@ -283,7 +283,7 @@ def about():
 </div>
 <a class="li" href="Learn.html" style="border-bottom: 0">See how these frames were made<span class="m mut">→</span></a>''')
     o += sec('How I run a tour', '\n'.join(f'<div class="op"{x}><div class="n" aria-hidden="true">{n}</div><div style="display: flex; flex-direction: column; gap: 3px"><h3 class="h4">{h}</h3><span class="sm mut">{s}</span></div></div>' for n, h, s, x in [
-        ('01', 'Small groups', 'Maximum 4 photographers per gypsy, so everyone gets a clear angle.', ''),
+        ('01', 'Small groups', 'Maximum 4 photographers per tour, so everyone gets a clear angle.', ''),
         ('02', 'Settings before the first drive', 'Beginners start ready. No learning menus while a tiger walks past.', ''),
         ('03', 'Honest about sightings', 'No one can promise you a tiger. I can promise the effort, the reading of the forest and the light.', ' style="border-bottom: 0"')]), ' style="gap: 0"')
     o += sec('Guests, in their own words', '\n'.join(f'<blockquote class="rev"><p>“{q}”</p><span class="m mut">{w}</span></blockquote>' for q, w in [
