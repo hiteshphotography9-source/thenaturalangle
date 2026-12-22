@@ -321,6 +321,8 @@ mark.in{background-size:100% 100%;color:var(--ink)}
 .upt b{font-family:var(--disp);font-weight:400;font-size:22px}.upt small{color:#BFE0C8;font-family:var(--lab);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-left:6px}.upt em{font-style:normal;color:var(--mut);font-size:14px;margin-left:8px}
 .upp{grid-column:1;font-size:15px;color:var(--mut)}.upp b{color:var(--fg);font-weight:600}.upp small{margin:0 10px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .uprow .btn{grid-column:2;grid-row:2/4}
+.ups{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:15px;color:#CFC9BD}.ups.go{color:#8FD3A4}.ups.full{color:#A9A498}
+.ups .dots{display:inline-flex;gap:5px}.ups .dots i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor}.ups .dots i.on{background:currentColor}
 .upn{margin-top:20px;color:var(--mut)}.upn a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .tc .chip.new{background:var(--gold);color:var(--ink)}
 /* screen-check fixes */
