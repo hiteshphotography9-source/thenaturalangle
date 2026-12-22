@@ -123,3 +123,4 @@ body{padding-bottom:calc(80px + env(safe-area-inset-bottom)) !important}
 @media (max-width:899px){body.tna-cta #amb{bottom:calc(178px + env(safe-area-inset-bottom)) !important}}
 #amb .eq{display:none}#amb.on .eq{display:flex}#amb .ambi{width:20px;height:20px;flex:none;position:static;opacity:1}#amb.on .ambi{display:none}
 @media (max-width:899px){#amb{left:auto;right:12px}}
+@media (max-width:379px){#tnaNav a{font-size:11px !important;letter-spacing:0 !important}#tnaNav .in{padding-left:2px !important;padding-right:2px !important}}

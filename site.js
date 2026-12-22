@@ -12,7 +12,7 @@
     else if(/youtube\.com|instagram\.com|x\.com|facebook\.com/.test(h)) fbq('trackCustom','SocialClick',{network:a.hostname});
   },true);
 })();
-/* Website layer: scroll reveals, counters, map links, forest ambience. */
+/* Website layer: scroll reveals, counters, map links. */
 (function(){
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ready(f){document.readyState!=='loading'?f():document.addEventListener('DOMContentLoaded',f);}
@@ -43,23 +43,5 @@
         c.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
       });
     });
-    // ambience
-    if(/Splash|Onboard/.test(location.pathname))return;
-    var b=document.createElement('button'); b.id='amb'; b.type='button';
-    b.innerHTML='<svg class="ambi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#C9A45C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span class="eq"><i></i><i></i><i></i></span><span class="lb">FOREST SOUNDS</span>';
-    b.setAttribute('aria-pressed','false'); b.setAttribute('aria-label','Play forest ambience');
-    document.body.appendChild(b);
-    var a=new Audio(); a.loop=true; a.volume=0; a.preload='none';
-    function ensure(){ if(!a.getAttribute('src')) a.src='assets/audio/forest.mp3'; }
-    var fade; function to(v,done){clearInterval(fade);fade=setInterval(function(){var d=v-a.volume;if(Math.abs(d)<.02){a.volume=v;clearInterval(fade);done&&done();}else a.volume=Math.max(0,Math.min(1,a.volume+d*.15));},60);}
-    function set(on){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);try{sessionStorage.setItem('tna_amb_on',on?'1':'0');}catch(e){}}
-    function play(){ ensure(); try{var t=+sessionStorage.getItem('tna_amb_t'); if(t) a.currentTime=t;}catch(e){} a.play().then(function(){set(true);to(.35);}).catch(function(){}); }
-    function stop(){ set(false); to(0,function(){a.pause();}); }
-    b.addEventListener('click',function(){ b.classList.contains('on')?stop():play(); });
-    // Off until the visitor taps the button. Nothing is downloaded before that.
-    // If they switched it on, it carries on to the next page of the same visit.
-    var want=false; try{want=sessionStorage.getItem('tna_amb_on')==='1';}catch(e){}
-    if(want) play();
-    addEventListener('pagehide',function(){try{sessionStorage.setItem('tna_amb_t',a.currentTime||0);}catch(e){}});
   });
 })();

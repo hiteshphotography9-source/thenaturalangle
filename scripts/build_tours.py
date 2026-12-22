@@ -41,6 +41,7 @@ def rs(n):
 
 def head(file, title, desc, image, ld, preload=None):
     h = re.sub(r'<title>.*?</title>', f'<title>{e(title)}</title>', HEAD)
+    h = re.sub(r'<script type="application/ld\+json">.*?</script>', '', h, flags=re.S)  # the template page's own data
     h = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{e(desc)}">', h)
     h = h.replace(SITE + 'TourDetail.html', SITE + file)
     h = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m[1] + e(title), h)
@@ -100,8 +101,8 @@ def tour(t):
 </div>
 </div>
 <div style="position: absolute; left: 20px; right: 20px; bottom: 8px; display: flex; flex-direction: column; gap: 10px; z-index: 3">
-<span class="bd bdf" style="align-self: flex-start">Photography-focused</span>
-<h1 class="d1">{e(t['name'])}</h1>
+<span class="bd bdf" style="align-self: flex-start">{e(t['name'])}, {t['state']}</span>
+<h1 class="d1">{e(t['h1'])}</h1>
 <span class="m" style="color: #CFC9BD">{t['line']}</span>
 </div>
 </div>
@@ -179,7 +180,7 @@ def story(name, alt):
 
 
 TOURS = [
-    dict(key='pilibhit', file='PilibhitTour.html', name='Pilibhit Tiger Reserve', dbl=19900, sgl=21900, og='assets/img/pilibhit-og.jpg',
+    dict(key='pilibhit', file='PilibhitTour.html', h1='Pilibhit tiger photography tour', state='Uttar Pradesh', name='Pilibhit Tiger Reserve', dbl=19900, sgl=21900, og='assets/img/pilibhit-og.jpg',
          title='Pilibhit Tiger Photography Tour | 3D/2N from Delhi',
          desc='Small-group Pilibhit Tiger Reserve photography tour, 3 days and 2 nights with Delhi pickup. Maximum 4 photographers per tour, from ₹19,900 per person.',
          line='3D/2N · DELHI PICKUP · FEB AND MAR 2027', drives=('Safaris', '4 safaris'), group='Max 4 people', dates='19 to 21 Feb 2027, 20 to 22 Mar 2027',
@@ -192,7 +193,7 @@ TOURS = [
          kit=KIT + [('Clothing', 'Warm layers', 'February drives start cold')], shape='3 days, 2 nights, 4 safaris', inc=['4 guided safaris', '2 nights stay, twin sharing', 'Meals', 'Delhi pickup', 'Photo guidance'], exc=['Travel to Delhi', 'Personal expenses'],
          vids=[('hSirzf-95UE', 'Barahi Tigress, Rocket and S3: 3 real tiger stories from Pilibhit'), ('id_IViAsJZw', 'S3 lost to S2. Now one of India’s biggest tigers')],
          faq=[F_BEG, F_SEE('tiger'), ('Why not go in January?', 'Fog. January mornings in the Terai can stay white for hours. February and March give cleaner light and better visibility.'), F_NON]),
-    dict(key='rajaji', file='RajajiTour.html', name='Rajaji National Park', dbl=18500, sgl=21000, og='assets/img/rajaji-og.jpg',
+    dict(key='rajaji', file='RajajiTour.html', h1='Rajaji leopard photography tour', state='Uttarakhand', name='Rajaji National Park', dbl=18500, sgl=21000, og='assets/img/rajaji-og.jpg',
          title='Rajaji Leopard Photography Tour | 3D/2N, Delhi or Dehradun',
          desc='Leopards and elephants in the Shivalik foothills. Rajaji photography tour, 3 days and 2 nights from Delhi or Dehradun, max 4 per tour, from ₹18,500.',
          line='3D/2N · DELHI OR DEHRADUN · FEB AND MAR 2027', drives=('Safaris', '4 safaris'), group='Max 4 people', dates='5 to 7 Feb 2027, 5 to 7 Mar 2027',
@@ -207,7 +208,7 @@ TOURS = [
          rev=[('It was nice doing a fourth tour with you in a year. My passion is not so much photography, it is discovering new jungles of India, and I still enjoyed it. You are really a down to earth person. Every year, Rajaji is for sure with you.', 'Gautam · 4 tours in a year')],
          vids=[('NVSYdSTjrV8', 'A leopard cub alone for two days. Where did the mother go?')],
          faq=[F_BEG, F_SEE('leopard'), ('Should I start from Delhi or Dehradun?', 'Either works. Choose whichever is easier to reach, and tell us when you book.'), F_NON]),
-    dict(key='bharatpur', file='BharatpurTour.html', name='Bharatpur (Keoladeo)', dbl=14000, sgl=16000, og='assets/img/bharatpur-og.jpg',
+    dict(key='bharatpur', file='BharatpurTour.html', h1='Bharatpur bird photography tour', state='Rajasthan', name='Bharatpur (Keoladeo)', dbl=14000, sgl=16000, og='assets/img/bharatpur-og.jpg',
          title='Bharatpur Bird Photography Tour | 3 Days in Keoladeo',
          desc='Three-day Bharatpur bird photography tour in Keoladeo National Park, a UNESCO wetland with 350+ species. Shoot from a cycle-rickshaw, from ₹14,000.',
          line='3 DAYS · RAJASTHAN · JAN TO MAR 2027', drives=('Getting around', 'Cycle-rickshaw'), group='Max 4 people', dates='15 to 17 Jan 2027, 12 to 14 Feb 2027, 12 to 14 Mar 2027',
@@ -222,7 +223,7 @@ TOURS = [
          rev=[('Best birding trip for me so far. Most productive one.', 'Guest · Bharatpur trip'), ('For me too, it was the best bird photography trip. I got beautiful pics with guidance from Hitesh.', 'Guest · Bharatpur trip')],
          vids=[('2KOvLxvaNxI', 'A perfect morning, then the camera fell: Bharatpur gear lesson')],
          faq=[F_BEG, ('Do I need a very big lens?', 'No. A 100–400mm covers cranes, herons and darters well. A 500 or 600mm only helps with the smaller birds.'), ('How much walking is there?', 'You can cover most of the park by cycle-rickshaw. Short walks help you get lower and closer, and the pace is slow.'), ('Can a non-photographer come along?', 'Yes. The photography guidance is part of the trip, but you are welcome to simply watch the birds.')]),
-    dict(key='dudhwa', file='DudhwaTour.html', name='Dudhwa + Kishanpur', dbl=30000, sgl=34000, og='assets/img/dudhwa-og.jpg',
+    dict(key='dudhwa', file='DudhwaTour.html', h1='Dudhwa wildlife photography tour', state='Uttar Pradesh', name='Dudhwa + Kishanpur', dbl=30000, sgl=34000, og='assets/img/dudhwa-og.jpg',
          title='Dudhwa and Kishanpur Photography Tour | 4 Days from Delhi',
          desc='Tigers, swamp deer and one-horned rhinos. Four-day Dudhwa and Kishanpur photography tour with Delhi pickup, max 4 per tour, from ₹30,000 per person.',
          line='4 DAYS · DELHI PICKUP · FEB AND MAR 2027', drives=('Safaris', '6 safaris'), group='Max 4 people', dates='25 to 28 Feb 2027, 25 to 28 Mar 2027',
