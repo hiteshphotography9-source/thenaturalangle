@@ -60,6 +60,7 @@ CSS = '''
 .li{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;border-bottom:1px solid #1F221D;color:#EDE8DF;font-weight:600}.li:hover{color:#EDE8DF}
 .tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tg .ph{height:130px}.tg .b{padding:12px 14px;display:flex;flex-direction:column;gap:3px}
 .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gal .ph{height:210px;border-radius:12px}.gal .w{grid-column:span 2}
+table.rt{width:100%;border-collapse:collapse}.rt th,.rt td{text-align:left;vertical-align:top;padding:14px 10px 14px 0;border-bottom:1px solid #1F221D;font-size:15px;line-height:1.5;color:#CFC9BD}.rt thead th{font-size:13px;color:#A9A498;font-weight:500}.rt tbody th{width:38%;color:#EDE8DF;font-weight:600}
 @media(min-width:900px){.tg{grid-template-columns:repeat(3,minmax(0,1fr))}.tg .ph{height:240px}.gal{grid-template-columns:repeat(4,minmax(0,1fr))}.gal .ph{height:300px}}
 '''
 YES = '<svg class="ic" style="width: 16px; height: 16px; color: #6E9A7C; margin-top: 3px" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
@@ -114,7 +115,7 @@ def tour(t):
 {fact('Next batches', t['dates'], f' data-nb="{t["key"]}"')}
 {fact('Level', 'All levels')}
 </div>
-<p class="sm mut" style="margin: 0">Prices are per person. Dates are subject to final confirmation.</p>
+<p class="sm mut" style="margin: 0">Prices are per person. Dates are subject to final confirmation. <a href="BookingPolicy.html" style="text-decoration: underline; text-underline-offset: 3px">Booking and cancellation policy</a></p>
 </section>
 ''')
     media = ''.join(f'<div class="ph" style="width: {w}px; height: {h}px; border-radius: 12px; flex: none">{x}</div>' for x, w, h in t['media'])
@@ -305,8 +306,40 @@ def about():
     (ROOT / 'About.html').write_text(o + TAIL)
 
 
+POLICY_TERMS = [
+    ('Booking your seat', ['Pay a 25% advance to confirm your seat. Seats are first come, first served.', 'The balance is due 30 days before the trip starts.', 'If you book within 30 days of the trip, full payment is due at booking.']),
+    ('Changing or passing on your seat', ['You can give your seat to someone else up to 15 days before the trip, if park permit rules allow it. Any permit change fee is extra.', 'You can move to another batch once, up to 30 days before the trip, if seats are available. Any price difference applies.']),
+    ('If we cancel', ['You choose: a full refund of what you paid us, or a seat on another batch.', 'We cannot refund flights, trains or hotels you booked yourself.']),
+    ('Weather, park closures and sightings', ['If the forest department closes a gate or cancels a safari, we will try to arrange another drive. If we cannot, we refund whatever we recover for that safari.', 'No sighting is ever guaranteed, so there is no refund for not seeing an animal.']),
+]
+POLICY_REFUND = [('45 or more', 'Everything you paid, minus payment gateway charges and any safari permits already booked in your name'),
+                 ('30 to 44', 'Everything except the 25% advance'), ('15 to 29', '50% of the trip price'), ('Less than 15, or no-show', 'No refund')]
+
+
+def policy():
+    title, desc = 'Booking and Cancellation Policy | The Natural Angle', 'How booking, balance payment, cancellations and refunds work on The Natural Angle wildlife photography tours.'
+    o = head('BookingPolicy.html', title, desc, 'assets/img/22789f77a00bc6d5113807b48600b740.jpg', {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'description': desc, 'url': SITE + 'BookingPolicy.html'})
+
+    def block(h, items):
+        return sec(h, '<ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 10px">' + ''.join(f'<li class="p">{x}</li>' for x in items) + '</ul>')
+    o += '''<div class="s" style="width: 390px; gap: 36px">
+<header class="sec" style="padding-top: 28px">
+<a class="ib" href="Tours.html" aria-label="Back to tours" style="background: #161815"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<h1 class="d1">Booking and cancellation policy</h1>
+<p class="p">For our multi-day safari tours. The 1-on-1 bird walk has its own terms on <a href="DawnFieldWalk.html">its page</a>.</p>
+<span class="m mut">FOR BOOKINGS MADE FROM 22 DECEMBER 2026</span>
+</header>
+'''
+    o += block(*POLICY_TERMS[0])
+    o += sec('If you cancel', '<table class="rt"><thead><tr><th scope="col">Days before the trip</th><th scope="col">What you get back</th></tr></thead><tbody>' + ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in POLICY_REFUND) + '</tbody></table>\n<p class="p">Please send cancellations on WhatsApp. The date of your message counts. Refunds are sent within 7 working days.</p>')
+    o += ''.join(block(*x) for x in POLICY_TERMS[1:])
+    o += sec('Questions?', f'<a class="btn bp" href="{wa("Hi Hitesh, I have a question about the booking policy.")}">Ask on WhatsApp</a>') + '\n</div>\n'
+    (ROOT / 'BookingPolicy.html').write_text(o + TAIL)
+
+
 if __name__ == '__main__':
     for t in TOURS:
         tour(t)
     about()
+    policy()
     print('built', ', '.join(t['file'] for t in TOURS), 'and About.html')
