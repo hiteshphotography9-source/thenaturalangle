@@ -115,7 +115,7 @@ def tour(t):
 {fact('Next batches', t['dates'], f' data-nb="{t["key"]}"')}
 {fact('Level', 'All levels')}
 </div>
-<p class="sm mut" style="margin: 0">Prices are per person, GST extra. Dates are tentative until we confirm your batch. For details, message us on WhatsApp or DM on Instagram. <a href="BookingPolicy.html" style="text-decoration: underline; text-underline-offset: 3px">Booking and cancellation policy</a></p>
+<p class="sm mut" style="margin: 0">Prices are per person, GST extra. Dates are tentative. A batch is confirmed once 3 people sign up. For details, message us on WhatsApp or DM on Instagram. <a href="BookingPolicy.html" style="text-decoration: underline; text-underline-offset: 3px">Booking and cancellation policy</a></p>
 </section>
 ''')
     media = ''.join(f'<div class="ph" style="width: {w}px; height: {h}px; border-radius: 12px; flex: none">{x}</div>' for x, w, h in t['media'])
@@ -307,7 +307,7 @@ def about():
 
 
 POLICY_TERMS = [
-    ('Booking your seat', ['Message us first. We ask for payment only after we confirm that your batch is running.', 'Tour prices do not include GST. We share the final amount with GST before you pay.', 'Pay a 25% advance to confirm your seat. Seats are first come, first served.', 'The balance is due 30 days before the trip starts.', 'If you book within 30 days of the trip, full payment is due at booking.']),
+    ('Booking your seat', ['Message us first. A batch is confirmed once 3 people sign up, and we take a maximum of 4 people per tour.', 'We ask for payment only after your batch is confirmed.', 'Tour prices do not include GST. We share the final amount with GST before you pay.', 'Pay a 25% advance to confirm your seat. Seats are first come, first served.', 'The balance is due 30 days before the trip starts.', 'If you book within 30 days of the trip, full payment is due at booking.']),
     ('Changing or passing on your seat', ['You can give your seat to someone else up to 15 days before the trip, if park permit rules allow it. Any permit change fee is extra.', 'You can move to another batch once, up to 30 days before the trip, if seats are available. Any price difference applies.']),
     ('If we cancel', ['You choose: a full refund of what you paid us, or a seat on another batch.', 'We cannot refund flights, trains or hotels you booked yourself.']),
     ('Weather, park closures and sightings', ['If the forest department closes a gate or cancels a safari, we will try to arrange another drive. If we cannot, we refund whatever we recover for that safari.', 'No sighting is ever guaranteed, so there is no refund for not seeing an animal.']),
