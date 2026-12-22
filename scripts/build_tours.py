@@ -308,13 +308,12 @@ def about():
 
 
 POLICY_TERMS = [
-    ('Booking your seat', ['Message us first. A batch is confirmed once 3 people sign up, and we take a maximum of 4 people per tour.', 'We ask for payment only after your batch is confirmed.', 'Tour prices do not include GST. We share the final amount with GST before you pay.', 'Pay a 25% advance to confirm your seat. Seats are first come, first served.', 'The balance is due 30 days before the trip starts.', 'If you book within 30 days of the trip, full payment is due at booking.']),
-    ('Changing or passing on your seat', ['You can give your seat to someone else up to 15 days before the trip, if park permit rules allow it. Any permit change fee is extra.', 'You can move to another batch once, up to 30 days before the trip, if seats are available. Any price difference applies.']),
+    ('Booking your seat', ['Message us first. A batch is confirmed once 3 people sign up, and we take a maximum of 4 people per tour.', 'We ask for payment only after your batch is confirmed.', 'Tour prices do not include GST. We share the final amount with GST before you pay.', 'Pay a 25% advance to confirm your seat. Seats are first come, first served.', 'The balance is due 7 days before the trip starts.', 'If you book within 7 days of the trip, full payment is due at booking.']),
+    ('Changing or passing on your seat', ['You can give your seat to someone else before the trip, if park permit rules allow it. Any permit change fee is extra.', 'You can move to another batch once, up to 30 days before the trip, if seats are available. Any price difference applies.']),
     ('If we cancel', ['You choose: a full refund of what you paid us, or a seat on another batch.', 'We cannot refund flights, trains or hotels you booked yourself.']),
     ('Weather, park closures and sightings', ['If the forest department closes a gate or cancels a safari, we will try to arrange another drive. If we cannot, we refund whatever we recover for that safari.', 'No sighting is ever guaranteed, so there is no refund for not seeing an animal.']),
 ]
-POLICY_REFUND = [('45 or more', 'Everything you paid, minus payment gateway charges and any safari permits already booked in your name'),
-                 ('30 to 44', 'Everything except the 25% advance'), ('15 to 29', '50% of the trip price'), ('Less than 15, or no-show', 'No refund')]
+POLICY_REFUND = [('15 or more', '50% of what you have paid'), ('Less than 15, or no-show', 'No refund, because permits and stay are already booked')]
 
 
 def policy():
@@ -332,7 +331,7 @@ def policy():
 </header>
 '''
     o += block(*POLICY_TERMS[0])
-    o += sec('If you cancel', '<table class="rt"><thead><tr><th scope="col">Days before the trip</th><th scope="col">What you get back</th></tr></thead><tbody>' + ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in POLICY_REFUND) + '</tbody></table>\n<p class="p">Please send cancellations on WhatsApp. The date of your message counts. Refunds are sent within 7 working days.</p>')
+    o += sec('If you cancel', '<table class="rt"><thead><tr><th scope="col">Days before the trip</th><th scope="col">What you get back</th></tr></thead><tbody>' + ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in POLICY_REFUND) + '</tbody></table>\n<p class="p">If you send a replacement traveller in your place, the refund applies.</p>\n<p class="p">Please send cancellations on WhatsApp. The date of your message counts. Refunds are sent within 7 working days.</p>')
     o += ''.join(block(*x) for x in POLICY_TERMS[1:])
     o += sec('Questions?', f'<a class="btn bp" href="{wa("Hi Hitesh, I have a question about the booking policy.")}">Ask on WhatsApp</a>') + '\n</div>\n'
     (ROOT / 'BookingPolicy.html').write_text(o + TAIL)
