@@ -26,7 +26,7 @@ Builds Instagram content that looks like a photographer's portfolio, not an ad. 
 2. **Frame 01** (e.g. Lobby): matted photo, one-line craft note, settings.
 3. **Frame 02** (e.g. Room): same layout.
 4. **Frame 03** (a detail crop): same layout, add "(cropped)" in the notes if the crop changes the focal length.
-5. **Closing** on ink background: strip of 3 square thumbnails, "Your property, framed *like this.*", "Free photo audit: send your listing link in DM.", location line, name and @hiteshchawla.interiors. **No phone number.**
+5. **Closing** on ink background: strip of 3 square thumbnails, "Your property, framed *like this.*", "Fixed quote: send your listing link in DM.", location line, name and @hiteshchawla.interiors. **No phone number.**
 
 ## Single post
 One strong photo, full-bleed, two-line title bottom-left ("Warm wood. One clean frame."), settings bottom-right.
@@ -47,7 +47,7 @@ One strong photo, full-bleed, two-line title bottom-left ("Warm wood. One clean 
 ## Caption rules
 - Line 1 is the hook (same words as the cover or post title).
 - 2-3 short sentences about the photography (straight lines, true colour, light), not about price.
-- One soft call to action: "Send your listing link in DM for a free photo audit."
+- One soft call to action: "Send your listing link in DM for a fixed quote."
 - Location line: "Delhi NCR, shooting across India since 2016."
 - **6-8 hashtags only**, no hashtag walls. Core set: #hotelphotography #interiorphotography #hospitalityphotography #hotelphotographer #delhihotels #interiordesign #architecturephotography #roomdesign. Swap in #resortphotography #aerialphotography for resorts, #restaurantphotography for dining.
 - Hinglish only if the user asks. Default is English, matching the account.
@@ -62,6 +62,7 @@ One strong photo, full-bleed, two-line title bottom-left ("Warm wood. One clean 
 7. Resort at golden hour (aerial / villas)
 
 ## Never do
+- Offer a free photo audit. That offer has ended; the call to action is a fixed quote.
 - Put a phone number, price or discount on an organic image.
 - Name a hotel without being asked.
 - Publish without the user's approval of that exact content.

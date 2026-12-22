@@ -151,7 +151,7 @@ def render(cfg,out):
     def endcard(d):
         cx=W/2; d.text((cx,720),'Hitesh Chawla',font=serif,fill=CREAM,anchor='mm'); spaced(d,(cx,830),'HOTEL & INTERIOR PHOTOGRAPHER',sans,TEAL,sp=5,anchor='m')
         d.line((cx-70,905,cx+70,905),fill=CORAL,width=3); d.text((cx,990),'@hiteshchawla.interiors',font=sansB,fill=CREAM,anchor='mm')
-        d.text((cx,1090),'FREE PHOTO AUDIT',font=sansB,fill=TEAL,anchor='mm'); d.text((cx,1160),'Send your listing link in DM',font=sans2,fill=(225,228,230,255),anchor='mm')
+        d.text((cx,1090),'GET A FIXED QUOTE',font=sansB,fill=TEAL,anchor='mm'); d.text((cx,1160),'Send your listing link in DM',font=sans2,fill=(225,228,230,255),anchor='mm')
     END=layer(endcard)
     yy,xx=np.mgrid[0:H,0:W].astype(np.float32); r=np.sqrt(((xx-W/2)/(W/2))**2+((yy-H/2)/(H/2))**2)
     VIG=(1-0.20*np.clip(r-0.55,0,1)**1.6)[...,None].astype(np.float32); SH=np.clip((yy-980)/600,0,1)[...,None]*0.55

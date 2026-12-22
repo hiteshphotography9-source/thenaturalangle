@@ -17,7 +17,7 @@ def spec(i,d):
     for k,(im,cx_,cy_,lab,t) in enumerate(d['frames'],1):
         slides.append(dict(layout='mat',image=im,crop=crop(im,cx_,cy_),n=f'0{k}',label=lab,title=t))
     slides.append(dict(layout='close',thumbs=[dict(image=t,x=.4) for t in d['thumbs']],title='Your property,<br>framed <i>like this.</i>',
-        body='Hotels, resorts, restaurants and offices.<br><b>Free photo audit:</b> send your listing link in DM.',line='Delhi NCR · Across India · Since 2016'))
+        body='Hotels, resorts, restaurants and offices.<br><b>Fixed quote:</b> send your listing link in DM.',line='Delhi NCR · Across India · Since 2016'))
     pi,pcx,pt=d['post'][:3]; pcy=d['post'][3] if len(d['post'])>3 else .5
     post=dict(layout='full',image=pi,crop=crop(pi,pcx,pcy),title=pt)
     cap=d['cap']+'\n\n'+CTA+'\n'+LOC+'\n\n'+d['tags']
@@ -28,8 +28,8 @@ def reelcfg(i,d):
     caps=[]; ts=[(3.7,5.2),(5.3,7.4),(7.5,9.6),(9.7,11.8),(11.9,13.9)]
     for (c0,c1),(a,b) in zip(ts,r['caps']): caps.append([c0,c1,a,b,[]])
     return dict(name=f'd{i+1}',track=r['track'],images=r['imgs'],labels=r['labels'],bpm=bpm,beats=beats,audio_start=st,h1=r['h1'],
-      hook_t=[0.29,1.35,2.0,3.35],cap=caps,btn='FREE PHOTO AUDIT',end=['DM your listing link for a free photo audit','Delhi NCR, shooting across India since 2016'],
-      end_chips=['HOTELS  ·  RESORTS  ·  RESTAURANTS','FREE PHOTO AUDIT'])
+      hook_t=[0.29,1.35,2.0,3.35],cap=caps,btn='GET A FIXED QUOTE',end=['DM your listing link for a fixed quote','Delhi NCR, shooting across India since 2016'],
+      end_chips=['HOTELS  ·  RESORTS  ·  RESTAURANTS','GET A FIXED QUOTE'])
 if __name__=='__main__':
     what=sys.argv[1]; idx=[int(x) for x in sys.argv[2:]] or range(14)
     for i in idx:

@@ -6,7 +6,7 @@ A lobby, a room and a detail from one day's shoot. A guest decides in three seco
 Hotels · Resorts · Restaurants · Offices
 Delhi NCR, shooting across India since 2016.
 
-Send your listing link in DM for a free photo audit.
+Send your listing link in DM for a fixed quote.
 
 #hotelphotography #interiorphotography #hospitalityphotography #hotelphotographer #delhihotels #interiordesign #architecturephotography #roomdesign
 
@@ -15,6 +15,6 @@ Warm wood. One clean frame.
 
 11mm, f/7.1, 1/5 sec. Rooms look more expensive when the lines are straight and the colour is true.
 
-Photo audit for your property, free. DM your listing link.
+Get a fixed quote for your property. DM your listing link.
 
 #hotelphotography #interiorphotography #hotelroom #hotelphotographer #hospitalityindia #delhincr

@@ -69,7 +69,7 @@ def render2(cfg,out):
     nm=plain('Hitesh Chawla',FT(FD+'SourceSerifPro-Semibold.ttf',96),CREAMc+(255,))
     sb=mk(900,50,lambda d:tl(d,(0,6),'HOTEL & INTERIOR PHOTOGRAPHER',ISB,TEALc+(255,),sp=6))
     sbw=int(sum(ImageDraw.Draw(Image.new('RGBA',(5,5))).textlength(c,font=ISB)+6 for c in 'HOTEL & INTERIOR PHOTOGRAPHER'))
-    btn=mk(780,128,lambda d:(d.rounded_rectangle((0,0,779,127),radius=64,fill=MARK+(255,)),d.text((390,64),cfg.get('btn','FREE PHOTO AUDIT'),font=IXB,fill=INK+(255,),anchor='mm')))
+    btn=mk(780,128,lambda d:(d.rounded_rectangle((0,0,779,127),radius=64,fill=MARK+(255,)),d.text((390,64),cfg.get('btn','GET A FIXED QUOTE'),font=IXB,fill=INK+(255,),anchor='mm')))
     t1=plain(cfg['end'][0],IMD,CREAMc+(255,)); t2=plain(cfg['end'][1],IMD,(190,205,212,255))
     echips=[pill(s_,ISB,CREAMc,line=TEALc) for s_ in cfg['end_chips']]
     hd=plain('@hiteshchawla.interiors',ISB2,TEALc+(255,))
