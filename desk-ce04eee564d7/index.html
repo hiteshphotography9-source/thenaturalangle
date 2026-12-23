@@ -397,7 +397,7 @@ nav.tabs button{position:relative}
 <p class="mini" id="c-state"></p>
 <button type="button" class="ghost" id="c-qr" style="width:100%;margin-top:6px" hidden>Connect your phone with a QR code</button>
 <div class="qrbox" id="qrbox" hidden><div class="qrimg" id="qrimg" aria-label="QR code to connect a phone"></div><p><b>Scan this with your phone camera or Google Lens.</b> Studio Desk opens already connected. Scan only with your own phone: this code holds your key.</p><p class="mini" id="qrleft"></p><button type="button" class="ghost" id="qrhide">Hide code</button></div>
-<p class="mini" style="opacity:.6">App version: 22 Dec, v2.8 (photo and old-client reminders)</p>
+<p class="mini" style="opacity:.6">App version: 23 Dec, v2.9 (follow-up steps, leads leave the list)</p>
 </section>
 <section aria-labelledby="h-app">
 <h2 id="h-app">App</h2>
@@ -571,7 +571,8 @@ const TPL = {
   price:   ['Price + link', '{hi}\n\nThanks for your enquiry. You can check the shoot price for your property here: {link}\n\nShare the property type and the number of rooms or BHK, and I will send you the final quote.\n\n{me}\n{brand}'],
   qpage:   ['Saw price', '{hi}\n\nYou checked the shoot price for {property} ({amount}). Happy to answer any questions. If you want to fix a date, just share a day and I will hold the slot for you.\n\n{me}\n{brand}'],
   fu1:     ['Follow-up', '{hi}\n\nI had sent you the quote for the {property} shoot ({amount}). Have you decided on a date? Share a day that suits you and I will block the slot.\n\n{me}\n{brand}'],
-  last:    ['Last message', '{hi}\n\nJust checking in one last time. If the shoot is not planned right now, no problem at all. Whenever you need it, message me here. You can see my work here: {site}\n\n{me}\n{brand}'],
+  final:   ['Final reminder', '{hi}\n\n{Property} ke shoot ke baare mein yeh final reminder hai. Agar shoot karwana hai toh koi ek din bata dijiye, main date hold kar dunga. Rate ya package par koi sawal ho toh yahin pooch lijiye.\n\n{me}\n{brand}'],
+  last:    ['Closing message', '{hi}\n\nLagta hai abhi shoot ka plan nahi hai, isliye main {property} ki enquiry abhi ke liye close kar raha hoon. Jab bhi photos ki zaroorat ho, yahin message kar dijiye. Mera kaam yahan dekh sakte hain: {site}\n\n{me}\n{brand}'],
   nudge:   ['Check in', '{hi}\n\nFollowing up on the {property} shoot. Should I hold a date for you?\n\n{me}\n{brand}'],
   date:    ['Fix date', '{hi}\n\nThank you for the advance. Let us fix the date for the {property} shoot. Which day works best for you?\n\n{me}\n{brand}'],
   confirm: ['Confirm shoot', '{hi}\n\nThe {property} shoot is confirmed for {date}. Could you share the location pin and the number of the person at the property on the day? Please keep the rooms ready before the shoot: beds made, lights on, extra items cleared.\n\n{me}\n{brand}'],
@@ -582,7 +583,7 @@ const TPL = {
   revive:  ['Check-in (cold lead)', '{hi}\n\nChecking in on the photos for {property}. Are you still planning the shoot? If yes, share a day and I will hold the slot. Some recent work: {site}\n\n{me}\n{brand}']
 };
 /* days to the next follow-up after each message is sent */
-const NEXT = { price: 1, qpage: 2, fu1: 2, last: 14, nudge: 3, date: 2, revive: 4 };
+const NEXT = { price: 1, qpage: 2, fu1: 2, final: 3, last: 14, nudge: 3, date: 2, revive: 4 };
 /* reminder gaps in days, also in Settings > Reminders: photos due after the shoot, first ask to an old client after the review ask, then again every */
 const GAPS = { dlvDays: 3, rep1: 60, rep2: 180 };
 /* ===== END MESSAGES ===== */
@@ -646,6 +647,10 @@ if (!Array.isArray(leads)) {
   leads = Array.isArray(old) ? old : [];   // a new device starts empty; the sheet fills it after connecting
   leads.forEach(l => { l.id = l.id || uid(); });
 }
+if (!load(KP + 'pendfix', 0)) {   // v2.9: you had already picked Lost or a later date for these
+  leads.forEach(l => { if (l.pend && (l.status === 'Lost' || (l.nextFU > today() && l.updated > l.pend.at))) delete l.pend; });
+  store(KP + 'pendfix', 1);
+}
 const saveLeads = () => { store(KP + 'leads', leads); if (window.__tnaDirty) window.__tnaDirty(); };
 saveLeads();
 
@@ -699,18 +704,57 @@ const tplTextFor = k => { const t = tplText(k); if (k !== 'review' || /\{review\
   const at = t.indexOf('\n\n{me}'); const line = '\n\nReview link (1 minute): {review}'; return at >= 0 ? t.slice(0, at) + line + t.slice(at) : t + line; };
 function fill(k, l){
   const n = firstName(l), prop = (l.business || '').trim();
-  const v = { hi: n ? `Namaste ${n} ji,` : 'Namaste,', property: prop || (['deliver','repeat'].includes(k) ? 'aapki property' : 'your property'), baaki: bal(l) > 0 ? `Balance payment ${rs(bal(l))} baaki hai. Jab convenient ho, bhej dijiye.` : '', amount: num(l.amount) ? rs(num(l.amount)) : '',
+  const v = { hi: n ? `Namaste ${n} ji,` : 'Namaste,', property: prop || (['final','last','deliver','repeat'].includes(k) ? 'aapki property' : 'your property'), baaki: bal(l) > 0 ? `Balance payment ${rs(bal(l))} baaki hai. Jab convenient ho, bhej dijiye.` : '', amount: num(l.amount) ? rs(num(l.amount)) : '',
     balance: rs(bal(l)), date: l.shootDate ? fmtDate(l.shootDate) : 'the shoot day', link: LINKS.quote, site: LINKS.site, review: reviewLink(l), me: S.name, brand: S.brand };
   return tplTextFor(k).replace(/\{(\w+)\}/g, (m, w) => { const key = w.toLowerCase(); if (!(key in v)) return m; const s = String(v[key]); return w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase() ? cap(s) : s; })
     .replace(/[ \t]*\(\s*\)/g, '').replace(/\n{3,}/g, '\n\n');
 }
 const soon = l => l.shootDate && (l.shootDate === today() || l.shootDate === addDays(1));
+/* ---------- follow-up steps: first message > final reminder > closing message, never the same one again ----------
+   What was already sent is one line in Notes, "[Msgs sent: Follow-up, Final reminder · 23 Dec]", so the sheet carries it to
+   every device. A "/" starts a new round: the client replied, or a new quote went out. */
+const CHAT = ['New','Replied','Quoted','On hold','Advance paid'];
+const MSG = { price: 'Price', qpage: 'Saw price', fu1: 'Follow-up', nudge: 'Check in', revive: 'Cold check-in', date: 'Fix date', final: 'Final reminder', last: 'Closing' };
+const MARK = /\n?\[Msgs sent: ([^\]]*?) · [^\]·]*\]/;
+const getMark = l => { const m = String(l.notes || '').match(MARK); return m ? m[0] : ''; };
+function setMark(l, s){ const n = String(l.notes || ''), at = n.search(MARK);   // changed in place, the rest of Notes stays as it is
+  l.notes = at >= 0 ? n.replace(MARK, () => s && at === 0 ? s.replace(/^\n/, '') : s) : n ? n + s : s.replace(/^\n/, '');
+  if (editing === l) $('l-notes').value = l.notes; }
+function sentLog(l){
+  const m = String(l.notes || '').match(MARK), key = n => Object.keys(MSG).find(k => MSG[k] === n.trim());
+  if (m) return m[1].split('/').map(p => p.split(',').map(key).filter(Boolean)).reduce((a, p, i) => i ? [...a, '/', ...p] : p, []);
+  if (!l.fuCount) return [];   // sent from this device before v2.9: only the last action is known
+  const was = String(l.actWhat || '').replace(/^Last message/, 'Closing message'), k = Object.keys(MSG).find(x => was.startsWith(TPL[x][0] + ' sent'));
+  if (k === 'last') return ['final','last'];
+  if (/^(They replied|Not now)/.test(was)) return [l.status === 'Quoted' ? 'fu1' : 'nudge', '/'];
+  return [k || (l.status === 'Quoted' ? 'fu1' : l.status === 'Advance paid' ? 'date' : l.status === 'New' ? 'price' : 'nudge')];
+}
+function putLog(l, log){
+  const txt = log.reduce((a, k) => k === '/' ? a + ' /' : a + (!a ? '' : a.endsWith('/') ? ' ' : ', ') + MSG[k], '').trim();
+  setMark(l, txt ? `\n[Msgs sent: ${txt} · ${fmtShort(today())}]` : '');
+}
+/* the client answered or got a new quote: reminders start again, but an opening message already used is not repeated */
+function newRound(l){ const log = sentLog(l).filter(k => !['final','last','/'].includes(k)); if (log.length) putLog(l, [...log, '/']); }
+function logSent(l, k){
+  if (!MSG[k]) return;
+  if (!['final','last'].includes(k) && thisRound(l).some(x => ['final','last'].includes(x))) newRound(l);
+  const log = sentLog(l); if (!thisRound(l).includes(k)) log.push(k); putLog(l, log);
+}
+const thisRound = l => { const g = sentLog(l); return g.slice(g.lastIndexOf('/') + 1); };
+/* '' = every step is done and there is still no reply */
+function nextMsg(l){
+  const s = l.status || 'New', qp = /^Quote page:/.test(l.pkg || ''), log = sentLog(l), now = thisRound(l);
+  if (s === 'Advance paid') return (l.shootDate ? ['nudge'] : ['date','nudge']).find(k => !now.includes(k)) || '';
+  if (now.includes('last')) return '';
+  if (now.includes('final')) return 'last';
+  if (now.some(k => k !== 'price')) return 'final';
+  const first = s === 'New' ? (qp ? ['qpage'] : ['price','nudge']) : s === 'Quoted' ? (qp ? ['qpage','fu1','nudge'] : ['fu1','nudge']) : ['nudge','revive'];
+  return first.find(k => !log.includes(k)) || 'final';
+}
 function tplFor(l){
-  const s = l.status || 'New', qp = /^Quote page:/.test(l.pkg || ''), fc = l.fuCount || 0;
+  const s = l.status || 'New';
   if (soon(l) && !['Shoot done','Delivered','Lost'].includes(s) && l.confirmed !== l.shootDate) return 'confirm';
-  if (s === 'New') return qp ? 'qpage' : 'price';
-  if (s === 'Quoted') return fc >= 2 ? 'last' : qp && fc === 0 ? 'qpage' : 'fu1';
-  if (s === 'Advance paid') return l.shootDate ? 'nudge' : 'date';
+  if (CHAT.includes(s)) return nextMsg(l) || 'revive';
   if (s === 'Shoot done') return 'deliver';
   if (s === 'Delivered') return bal(l) > 0 ? 'balance' : l.reviewAsked || repeatOn(l) || noRep(l) ? 'repeat' : 'review';
   return 'nudge';
@@ -744,8 +788,8 @@ function repeatLead(l){
 /* one item per lead, most urgent first */
 function workItem(l){
   const s = l.status || 'New', t = today();
-  if (l.pend) return { kind: 'pend', p: -1, tpl: l.pend.k, why: 'Waiting for your update', act: 'Open WhatsApp again' };
   if (s === 'Lost') return null;
+  if (l.pend) return { kind: 'pend', p: -1, tpl: l.pend.k, why: 'Waiting for your update', act: 'Open WhatsApp again' };
   if (soon(l) && !['Shoot done','Delivered'].includes(s) && l.confirmed !== l.shootDate)
     return { kind: 'shoot', p: 0, tpl: 'confirm', why: l.shootDate === t ? 'Shoot today' : 'Shoot tomorrow', act: 'Confirm shoot' };
   if (s === 'Shoot done') return deliverItem(l);   // photos first; the balance shows on the same card
@@ -754,7 +798,8 @@ function workItem(l){
     return { kind: 'new', p: 1, tpl: tplFor(l), why: l.fresh && s !== 'New' ? 'New quote-page lead, reply first' : 'New lead, send the price', act: tplFor(l) === 'price' ? 'Send price + link' : 'Send message' };
   if (isDue(l)) {
     const d = Math.round((pd(t) - pd(l.nextFU)) / 864e5), k = tplFor(l);
-    return { kind: d > 0 ? 'over' : 'fu', p: d > 0 ? 2 : 3, tpl: k, why: d > 0 ? `Follow-up ${d} day${d > 1 ? 's' : ''} late` : 'Follow-up today', act: k === 'last' ? 'Send last message' : 'Send follow-up', late: d };
+    return { kind: d > 0 ? 'over' : 'fu', p: d > 0 ? 2 : 3, tpl: k, end: CHAT.includes(s) && k !== 'confirm' && !nextMsg(l), why: d > 0 ? `Follow-up ${d} day${d > 1 ? 's' : ''} late` : 'Follow-up today',
+      act: k === 'price' ? 'Send price + link' : k === 'final' ? 'Send final reminder' : k === 'last' ? 'Send closing message' : 'Send follow-up', late: d };
   }
   if (s === 'Delivered' && bal(l) > 0 && (!l.balNext || l.balNext <= t))
     return { kind: 'money', p: 4, tpl: 'balance', why: `${rs(bal(l))} to collect`, act: 'Ask for balance' };
@@ -784,21 +829,38 @@ function setPend(l, k, how){ l.pend = { k: k || tplFor(l), how, at: Date.now() }
 function outcome(l, o){
   const k = l.pend ? l.pend.k : tplFor(l), who = realName(l.name) || l.business || 'Lead';
   if (o === 'cancel') { delete l.pend; saveLeads(); flash('OK, nothing changed'); }
-  else if (o === 'noreply') { markSent(l, k, (TPL[k] ? TPL[k][0] : 'Message') + ' sent, no reply yet'); flash(k === 'deliver' && l.status === 'Delivered' ? 'Photos sent. Status: Delivered' : ['review','repeat'].includes(k) && repeatOn(l) ? `Done. Ask again ${fmtShort(repeatOn(l))}` : l.nextFU && NEXT[k] != null ? `Next follow-up ${fmtShort(l.nextFU)}` : 'Marked as done'); }
+  else if (o === 'noreply') { markSent(l, k, l.pend && l.pend.how === 'call' ? 'Called, no answer yet' : (TPL[k] ? TPL[k][0] : 'Message') + ' sent, no reply yet'); flash(k === 'deliver' && l.status === 'Delivered' ? 'Photos sent. Status: Delivered' : ['review','repeat'].includes(k) && repeatOn(l) ? `Done. Ask again ${fmtShort(repeatOn(l))}` : l.nextFU && NEXT[k] != null ? `Next follow-up ${fmtShort(l.nextFU)}` : 'Marked as done'); }
   else if (o === 'later') { markSent(l, k, 'Not now'); flash(`${who}: ask again ${fmtShort(l.nextFU)}`); }
   else if (o === 'again') { markSent(l, k, 'Wants a new shoot'); const n = repeatLead(l); l.undo.made = n.id; saveLeads(); openLead(n.id); flash('New lead made. The old shoot stays as it is'); }
-  else if (o === 'replied') { markSent(l, k, 'They replied'); if (l.status === 'New') l.status = 'Replied'; if (l.status !== 'Delivered') l.nextFU = addDays(1); else if (k === 'repeat') l.nextFU = addDays(3); l.updated = Date.now(); saveLeads(); openLead(l.id); flash('Add what they said in Notes'); }
-  else if (o === 'booked') { markSent(l, k, 'Booked'); if (['New','Replied','Quoted','On hold'].includes(l.status)) l.status = 'Advance paid'; l.nextFU = ''; l.updated = Date.now(); saveLeads(); openLead(l.id); flash('Booked. Add the advance and shoot date'); }
-  else if (o === 'hold') { markSent(l, k, 'Not now, on hold'); l.status = 'On hold'; l.nextFU = addDays(14); l.updated = Date.now(); saveLeads(); flash(`${who}: on hold, check again ${fmtShort(l.nextFU)}`); }
+  else if (o === 'replied') { markSent(l, k, 'They replied'); newRound(l); if (l.status === 'New') l.status = 'Replied'; if (l.status !== 'Delivered') l.nextFU = l.autoFU = addDays(1); else if (k === 'repeat') l.nextFU = addDays(3); l.updated = Date.now(); saveLeads(); openLead(l.id); flash('Add what they said in Notes'); }
+  else if (o === 'booked') { markSent(l, k, 'Booked'); newRound(l); if (['New','Replied','Quoted','On hold'].includes(l.status)) l.status = 'Advance paid'; l.nextFU = ''; l.updated = Date.now(); saveLeads(); openLead(l.id); flash('Booked. Add the advance and shoot date'); }
+  else if (o === 'hold') { markSent(l, k, 'Not now, on hold'); newRound(l); l.status = 'On hold'; l.nextFU = addDays(14); l.updated = Date.now(); saveLeads(); flash(`${who}: on hold, check again ${fmtShort(l.nextFU)}`); }
   else if (o === 'lost') { markSent(l, k, 'Marked Lost'); l.status = 'Lost'; l.nextFU = ''; l.updated = Date.now(); saveLeads(); openLead(l.id); flash('Lost. Pick the reason.'); }
   renderHome(); renderLeads();
 }
 /* what a sent message changes; snapshot kept so Undo puts it back */
 const UNDO_KEYS = ['nextFU','status','fuCount','lastFU','confirmed','balNext','reviewAsked','fresh','actOn','actWhat','advance','advanceOn','lostReason','dlvNext','deliveredOn'];
-function snap(l){ const o = {}; UNDO_KEYS.forEach(k => o[k] = l[k]); return o; }
+function snap(l){ const o = {}; UNDO_KEYS.forEach(k => o[k] = l[k]); o.mark = getMark(l); return o; }
+/* a status picked in the lead: the lead is dealt with, so it leaves today's list and gets its next date */
+function setStatus(l, s){
+  const was = workItem(l) || coldOk(l), old = l.status;
+  if (was && !(l.actOn === today() && l.undo && /^Status: /.test(l.actWhat || ''))) l.undo = snap(l);
+  if (l.pend) { if (l.pend.how !== 'call') { logSent(l, l.pend.k); if (MSG[l.pend.k]) l.fuCount = (l.fuCount || 0) + 1; } l.lastFU = today(); delete l.pend; }
+  if (s !== old && ['Replied','Quoted','On hold','Advance paid'].includes(s)) newRound(l);
+  l.status = s;
+  if (CLOSED.includes(s)) l.nextFU = '';
+  if (s !== 'Lost' && l.lostReason) l.lostReason = '';
+  if (s === 'Quoted' && !l.nextFU) l.nextFU = l.autoFU = addDays(1);
+  if (s === 'Delivered' && old !== s) { l.deliveredOn = today(); delete l.dlvNext; if (bal(l) > 0) l.balNext = addDays(2); }   // same wait as after "Photos sent"
+  if (CHAT.includes(s) && (was ? !l.nextFU || l.nextFU <= today() : false) || (l.nextFU && l.nextFU === l.autoFU && s !== old))
+    l.nextFU = l.autoFU = s === 'On hold' ? addDays(14) : s === 'Advance paid' && l.shootDate || s === 'Shoot done' ? '' : addDays(1);
+  if (was || (l.actOn === today() && l.undo)) { l.actOn = today(); l.actWhat = 'Status: ' + s; }
+  l.updated = Date.now();
+}
 function markSent(l, k, what){
   l.undo = snap(l);
-  delete l.pend; l.lastFU = today(); l.fuCount = (l.fuCount || 0) + (['qpage','fu1','last','nudge','price','date','revive'].includes(k) ? 1 : 0);
+  const called = l.pend && l.pend.how === 'call' && l.pend.k === k; if (!called) logSent(l, k);   // a call is not a message
+  delete l.pend; l.lastFU = today(); l.fuCount = (l.fuCount || 0) + (!called && ['qpage','fu1','final','last','nudge','price','date','revive'].includes(k) ? 1 : 0);
   delete l.fresh;
   if (k === 'confirm') l.confirmed = l.shootDate;
   else if (k === 'balance') l.balNext = addDays(3);
@@ -806,10 +868,12 @@ function markSent(l, k, what){
   else if (k === 'repeat') { if (l.status === 'Delivered') l.nextFU = addDays(gap('rep2')); }
   else if (k === 'deliver') { if (['Advance paid','Shoot done'].includes(l.status)) { l.status = 'Delivered'; l.nextFU = ''; l.deliveredOn = today(); delete l.dlvNext; if (bal(l) > 0) l.balNext = addDays(2); } }
   else if (NEXT[k] != null && !CLOSED.includes(l.status)) l.nextFU = addDays(NEXT[k]);
+  if (isDue(l) && l.status !== 'Shoot done') l.nextFU = l.status === 'Advance paid' && l.shootDate ? '' : addDays(3);   // whatever was sent, today's card is done
   l.actOn = today(); l.actWhat = what || (TPL[k] ? TPL[k][0] + ' sent' : 'Done');
   l.updated = Date.now(); saveLeads();
 }
 function undoLead(l){ if (!l || !l.undo) return; const u = l.undo; UNDO_KEYS.forEach(k => { if (u[k] === undefined) delete l[k]; else l[k] = u[k]; });
+  if ('mark' in u) setMark(l, u.mark);
   if (u.norep) setNoRep(l, false);
   if (u.made) { const n = leads.find(x => x.id === u.made); if (n && !n.updated && !n.lastFU) leads = leads.filter(x => x !== n); }   // the new lead goes too, unless you already worked on it
   delete l.undo; l.updated = Date.now(); saveLeads(); }
@@ -864,7 +928,9 @@ function workCard(l, w){
   if (num(l.advance)) info.push('Paid ' + rs(num(l.advance)));
   if (l.shootDate) info.push('Shoot ' + fmtShort(l.shootDate));
   if (l.lastFU) info.push('Last message ' + fmtShort(l.lastFU));
-  const main = n ? `<a class="gold" data-send="${esc(l.id)}" data-k="${esc(w.tpl)}" href="${esc(waUrl(n, fill(w.tpl, l)))}" target="_blank" rel="noopener">${esc(w.act)}</a>`
+  const main = w.end ? (l.status === 'Advance paid' ? (tel ? `<a class="gold" data-call="${esc(l.id)}" data-k="${esc(w.tpl)}" href="tel:${esc(tel)}">Call them</a>` : `<button type="button" class="gold" data-open="${esc(l.id)}">Add number</button>`)
+      : `<button type="button" class="gold" data-noresp="${esc(l.id)}">Mark Lost: no response</button>`)
+    : n ? `<a class="gold" data-send="${esc(l.id)}" data-k="${esc(w.tpl)}" href="${esc(waUrl(n, fill(w.tpl, l)))}" target="_blank" rel="noopener">${esc(w.act)}</a>`
                  : `<button type="button" class="gold" data-open="${esc(l.id)}">Add number</button>`;
   const later = w.kind === 'money' ? `<button type="button" class="ghost sm" data-paid="${esc(l.id)}">Paid in full</button><button type="button" class="ghost sm" data-bal="${esc(l.id)}|3">Ask in 3 days</button><button type="button" class="ghost sm" data-bal="${esc(l.id)}|7">In 1 week</button>`
     : w.tpl === 'deliver' ? `<button type="button" class="ghost sm" data-dlv="${esc(l.id)}|0">Already sent</button><button type="button" class="ghost sm" data-dlv="${esc(l.id)}|1">Tomorrow</button><button type="button" class="ghost sm" data-dlv="${esc(l.id)}|2">In 2 days</button>${bal(l) > 0 ? `${n ? `<a class="ghost sm" data-send="${esc(l.id)}" data-k="balance" href="${esc(waUrl(n, fill('balance', l)))}" target="_blank" rel="noopener">Ask for balance</a>` : ''}<button type="button" class="ghost sm" data-paid="${esc(l.id)}">Paid in full</button>` : ''}`
@@ -872,7 +938,7 @@ function workCard(l, w){
     : w.kind === 'review' ? `<button type="button" class="ghost sm" data-skip="${esc(l.id)}">Don't ask</button><button type="button" class="ghost sm" data-open="${esc(l.id)}">Open lead</button>`
     : w.kind === 'shoot' ? `<button type="button" class="ghost sm" data-conf="${esc(l.id)}">Already confirmed</button><button type="button" class="ghost sm" data-open="${esc(l.id)}">Open lead</button>`
     : `<button type="button" class="ghost sm" data-snooze="${esc(l.id)}|1">Tomorrow</button><button type="button" class="ghost sm" data-snooze="${esc(l.id)}|3">3 days</button><button type="button" class="ghost sm" data-snooze="${esc(l.id)}|7">1 week</button><button type="button" class="ghost sm" data-lost="${esc(l.id)}" style="color:var(--red)">Lost</button>`;
-  return `<div class="qi k-${w.kind}"><div class="top" data-open="${esc(l.id)}" role="button" tabindex="0"><div><span class="why">${esc(w.why)}</span><b>${esc(realName(l.name) || l.business || 'No name')}</b>${sub && realName(l.name) ? `<small>${esc(sub)}</small>` : ''}${info.length ? `<small>${esc(info.join(' · '))}</small>` : ''}</div>${badge(l.status || 'New')}</div>
+  return `<div class="qi k-${w.kind}"><div class="top" data-open="${esc(l.id)}" role="button" tabindex="0"><div><span class="why">${esc(w.why)}${w.end ? ', all messages sent' : ''}</span><b>${esc(realName(l.name) || l.business || 'No name')}</b>${sub && realName(l.name) ? `<small>${esc(sub)}</small>` : ''}${info.length ? `<small>${esc(info.join(' · '))}</small>` : ''}</div>${badge(l.status || 'New')}</div>
   <div class="qa">${main}<a class="ic" data-call="${esc(l.id)}" data-k="${esc(w.tpl)}" ${tel ? `href="tel:${esc(tel)}"` : 'aria-disabled="true"'} aria-label="Call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><button type="button" class="ic" data-later="${esc(l.id)}" aria-label="Later or other options" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></button></div>
   <div class="later" id="lt-${esc(l.id)}" hidden>${later}</div></div>`;
 }
@@ -966,9 +1032,11 @@ document.addEventListener('click', e => {
   const cf = e.target.closest('[data-conf]');
   if (cf) { const l = leads.find(x => x.id === cf.dataset.conf); if (l) { l.undo = snap(l); l.confirmed = l.shootDate; l.actOn = today(); l.actWhat = 'Shoot confirmed'; saveLeads(); renderHome(); } return; }
   const ls = e.target.closest('[data-lost]');
-  if (ls) { const l = leads.find(x => x.id === ls.dataset.lost); if (l) { l.undo = snap(l); l.status = 'Lost'; l.nextFU = ''; l.actOn = today(); l.actWhat = 'Marked Lost'; l.updated = Date.now(); saveLeads(); openLead(l.id); flash('Lost. Pick the reason.'); } return; }
+  if (ls) { const l = leads.find(x => x.id === ls.dataset.lost); if (l) { l.undo = snap(l); l.status = 'Lost'; l.nextFU = ''; l.actOn = today(); l.actWhat = 'Marked Lost'; l.updated = Date.now(); saveLeads(); openLead(l.id); renderHome(); renderLeads(); flash('Lost. Pick the reason.'); } return; }
+  const nr = e.target.closest('[data-noresp]');
+  if (nr) { const l = leads.find(x => x.id === nr.dataset.noresp); if (l) { l.undo = snap(l); l.status = 'Lost'; l.lostReason = 'No response received'; l.nextFU = ''; l.actOn = today(); l.actWhat = 'Lost: no response'; l.updated = Date.now(); saveLeads(); flash('Lost: no response received'); renderHome(); renderLeads(); } return; }
   const un = e.target.closest('[data-undo]');
-  if (un) { const l = leads.find(x => x.id === un.dataset.undo); if (l) { undoLead(l); flash('Undone'); renderHome(); renderLeads(); } return; }
+  if (un) { const l = leads.find(x => x.id === un.dataset.undo); if (l) { undoLead(l); if (editing === l) openLead(l.id); flash('Undone'); renderHome(); renderLeads(); } return; }
   const f = e.target.closest('[data-fdone]');
   if (f) { const l = leads.find(x => x.id === f.dataset.fdone); if (l) { l.nextFU = addDays(3); l.updated = Date.now(); saveLeads(); flash(`Next follow-up ${fmtShort(l.nextFU)}`); renderHome(); renderLeads(); } }
 });
@@ -1045,38 +1113,39 @@ $('led').addEventListener('input', e => {
   const i = e.target, f = i.dataset.f; if (!f || !editing) return;
   const prevAdv = num(editing.advance);
   editing[f] = i.type === 'number' ? (i.value === '' ? '' : num(i.value)) : i.value;
-  if (f === 'nextFU') fuNote();
-  if (f === 'advance' && !prevAdv && num(editing.advance)) { editing.advanceOn = today(); if (['New','Replied','Quoted','On hold'].includes(editing.status)) { editing.status = 'Advance paid'; } }
+  if (f === 'nextFU') { fuNote(); if (editing.nextFU > today()) pendDone(editing); }
+  if (f === 'advance' && !prevAdv && num(editing.advance)) { editing.advanceOn = today(); if (['New','Replied','Quoted','On hold'].includes(editing.status)) { setStatus(editing, 'Advance paid'); if (editing.undo) Object.assign(editing.undo, { advance: prevAdv || '', advanceOn: undefined }); $('l-nextFU').value = editing.nextFU || ''; } }
   editing.updated = Date.now(); saveLeads(); drawLeadBits();
 });
 $('l-status').onclick = e => {
   const b = e.target.closest('[data-s]'); if (!b) return;
-  editing.status = b.dataset.s;
-  if (CLOSED.includes(editing.status)) { editing.nextFU = ''; $('l-nextFU').value = ''; }
-  if (editing.status !== 'Lost' && editing.lostReason) editing.lostReason = '';
-  if (editing.status === 'Quoted' && !editing.nextFU) { editing.nextFU = addDays(1); $('l-nextFU').value = editing.nextFU; }
-  editing.updated = Date.now(); saveLeads(); drawLeadBits();
+  setStatus(editing, b.dataset.s); $('l-nextFU').value = editing.nextFU || '';
+  msgK = ''; saveLeads(); drawLeadBits(); renderHome(); renderLeads();   // the list behind the lead on a laptop too
   flash(editing.status === 'Lost' && !editing.lostReason ? 'Status: Lost. Pick the reason below.' : 'Status: ' + editing.status);
   if (editing.status === 'Lost') $('l-lostbox').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 };
+/* you opened WhatsApp and then gave the lead its next date: that is the answer, no need to ask again */
+function pendDone(l){ if (!l.pend) return; const w = l.pend, at = l.nextFU; l.undo = snap(l); if (w.how !== 'call') { logSent(l, w.k); if (MSG[w.k]) l.fuCount = (l.fuCount || 0) + 1; }
+  delete l.pend; l.lastFU = l.actOn = today(); l.actWhat = at ? 'Next follow-up ' + fmtShort(at) : 'Follow-up removed'; }
 function fuNote(){ if (editing && editing.status === 'Delivered' && noRep(editing) !== !editing.nextFU) { setNoRep(editing, !editing.nextFU); $('l-notes').value = editing.notes; } }
 document.querySelectorAll('[data-fu]').forEach(b => b.onclick = () => {
-  editing.nextFU = b.dataset.fu === '-' ? '' : addDays(+b.dataset.fu); $('l-nextFU').value = editing.nextFU; fuNote();
-  saveLeads(); flash(editing.nextFU ? 'Follow-up ' + fmtShort(editing.nextFU) : 'Follow-up removed');
+  editing.nextFU = b.dataset.fu === '-' ? '' : addDays(+b.dataset.fu); $('l-nextFU').value = editing.nextFU; fuNote(); pendDone(editing);
+  editing.updated = Date.now(); saveLeads(); renderHome(); renderLeads(); flash(editing.nextFU ? 'Follow-up ' + fmtShort(editing.nextFU) : 'Follow-up removed');
 });
 
 let msgK = '';
 function drawMsg(){
   const l = editing; if (!l) return;
   if (!msgK || !TPL[msgK]) msgK = tplFor(l);
-  $('l-msgs').innerHTML = Object.keys(TPL).map(k => `<button type="button" class="chip" data-m="${k}" aria-pressed="${k === msgK}">${esc(TPL[k][0])}</button>`).join('');
+  const sent = sentLog(l);
+  $('l-msgs').innerHTML = Object.keys(TPL).map(k => `<button type="button" class="chip" data-m="${k}" aria-pressed="${k === msgK}">${esc(TPL[k][0])}${sent.includes(k) ? ' ✓' : ''}</button>`).join('');
   const t = fill(msgK, l); $('l-msg').textContent = t;
   const n = waNum(l.phone);
   setLink($('l-msgwa'), n ? waUrl(n, t) : '');
   $('l-msgwa').textContent = n ? 'Send this on WhatsApp' : 'Add a number to send';
 }
 $('l-msgs').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { msgK = b.dataset.m; drawMsg(); } };
-$('l-msgwa').onclick = () => { if (!editing) return; markSent(editing, msgK, TPL[msgK][0] + ' sent'); $('l-nextFU').value = editing.nextFU || ''; setTimeout(drawLeadBits, 300); flash(editing.nextFU && NEXT[msgK] != null ? `Sent. Next follow-up ${fmtShort(editing.nextFU)}` : 'Sent'); };
+$('l-msgwa').onclick = () => { if (!editing) return; markSent(editing, msgK, TPL[msgK][0] + ' sent'); $('l-nextFU').value = editing.nextFU || ''; setTimeout(() => { if (editing) drawLeadBits(); renderHome(); renderLeads(); }, 300); flash(editing.nextFU && NEXT[msgK] != null ? `Sent. Next follow-up ${fmtShort(editing.nextFU)}` : 'Sent'); };
 $('l-msgcp').onclick = async () => { try { await navigator.clipboard.writeText($('l-msg').textContent); flash('Message copied'); } catch(e) { const rg = document.createRange(); rg.selectNodeContents($('l-msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); flash('Text selected, now copy it'); } };
 $('l-paid').onclick = () => { if (!editing) return; editing.undo = snap(editing); editing.advance = num(editing.amount); if (!editing.advanceOn) editing.advanceOn = today(); editing.actOn = today(); editing.actWhat = 'Paid in full'; editing.updated = Date.now(); $('l-advance').value = editing.advance; saveLeads(); drawLeadBits(); flash('Marked paid in full'); };
 function phoneFrom(t){ const m = String(t || '').replace(/[\s().-]/g, '').match(/(?:\+?91|0)?([6-9]\d{9})(?!\d)/); return m ? m[1] : ''; }
@@ -1251,7 +1320,8 @@ function saveAsLead(){
   if (st.loc.trim()) l.area = st.loc.trim();
   if (st.sdate) l.shootDate = st.sdate;
   if (!r.custom && !r.unset) { l.amount = r.total; l.pkg = pkgText(r); }
-  if (!['Advance paid','Shoot done','Delivered'].includes(l.status)) { l.status = 'Quoted'; l.nextFU = addDays(1); }
+  if (l.pend) { if (l.pend.how !== 'call') logSent(l, l.pend.k); l.lastFU = today(); delete l.pend; }
+  if (!['Advance paid','Shoot done','Delivered'].includes(l.status)) { if (thisRound(l).length) newRound(l); l.status = 'Quoted'; l.nextFU = addDays(1); }
   l.quotedOn = today(); l.quote = clone(st); l.updated = Date.now();
   saveLeads(); render(true);
   return l;
@@ -1453,7 +1523,7 @@ function drawSync(msg, err){
   $('syncbtn').innerHTML = syncing ? '<span class="spin">↻</span>' : 'Sync';
   if ($('c-url')) { $('c-state').textContent = on ? `Connected. Last sync ${ago(C.last)}.` : 'Not connected.'; if ($('qrbox') && $('qrbox').hidden) $('c-qr').hidden = !on; }
 }
-let syncStart = 0;
+let syncStart = 0, missed = false;
 async function sync(quiet){
   const say = (m, err) => { drawSync(m, err); if (!quiet) flash(m); };
   if (!C.url || !C.key) { if (!quiet) flash('Not connected. Add your key in Settings.'); return; }
@@ -1465,7 +1535,7 @@ async function sync(quiet){
   syncing = true; syncStart = Date.now();
   try {
     drawSync('Syncing with the lead sheet…');
-    const first = !C.last;
+    const first = !C.last, was = new Map(leads.map(l => [l.id, fp(l)]));   // how each lead looked when this sync began
     let known = C.snap || {};
     let ups, dels;
     if (first) {
@@ -1496,22 +1566,25 @@ async function sync(quiet){
     const r = await jsonp({ action: 'list' });
     if (!r || !r.ok) throw new Error(r && r.error === 'key' ? 'key' : 'list');
     const byId = new Map(leads.map(l => [l.id, l]));
-    const fresh = [], merged = [];
+    const fresh = [], merged = [], snapNow = {}, sheetFp = sl => { const o = {}; SYNC_FIELDS.forEach(k => o[k] = sl[k] == null ? '' : sl[k]); if (o.amount === 0) o.amount = ''; if (o.advance === 0) o.advance = ''; return fp(o); };
     for (const sl of r.leads || []) {
       if (!sl.id) continue;
       const loc = byId.get(sl.id);
+      if (!loc && was.has(sl.id)) { snapNow[sl.id] = 'gone'; missed = true; continue; }   // deleted here meanwhile
+      if (loc && fp(loc) !== (was.get(sl.id) || fp(loc))) { snapNow[sl.id] = sheetFp(sl); missed = true; byId.delete(sl.id); merged.push(loc); continue; }
+      if (loc && loc.pend && ((sl.status || '') !== (loc.status || '') || (sl.nextFU || '') !== (loc.nextFU || ''))) delete loc.pend;   // answered on another device or in the sheet
       const o = loc || { id: sl.id };
       SYNC_FIELDS.forEach(k => { if (k === 'lostReason' && loc && !(k in sl)) return; o[k] = sl[k] == null ? '' : sl[k]; });
       if (o.amount === 0) o.amount = ''; if (o.advance === 0) o.advance = '';
       if (!loc) { o.fresh = true; if (o.status === 'Quoted' && !o.quotedOn) o.quotedOn = o.dateIn; fresh.push(o); }
-      byId.delete(sl.id); merged.push(o);
+      byId.delete(sl.id); merged.push(o); snapNow[sl.id] = fp(o);
     }
     // local leads the sheet doesn't have: keep if never synced (sheet was busy), drop if deleted in the sheet
     for (const [id, l] of byId) if (!known[id]) merged.push(l);
     const order = new Map(leads.map((l, i) => [l.id, i]));
     merged.sort((a, b) => (order.has(a.id) ? order.get(a.id) : -1) - (order.has(b.id) ? order.get(b.id) : -1));
     leads = merged;
-    C.snap = {}; leads.forEach(l => C.snap[l.id] = fp(l));
+    C.snap = snapNow;   // only what the sheet really has
     C.last = Date.now(); C.note = fresh.length ? `${fresh.length} new` : ''; saveC();
     store(KP + 'leads', leads);
     syncing = false;
@@ -1523,7 +1596,7 @@ async function sync(quiet){
     const msg = (e && e.message) || String(e);
     const m = msg === 'key' ? 'Key is wrong. Check Settings.' : msg === 'blocked' ? (location.protocol === 'file:' || location.protocol === 'content:' || /(^|\.)thenaturalangle\.com$/.test(location.hostname) ? 'Could not reach the sheet. Check your internet and try again.' : 'Sync works in the downloaded app, not on this page.') : msg === 'timeout' ? 'Sheet did not answer in time. Tap Sync again.' : 'Sync failed: ' + msg;
     say(m, true);
-  } finally { syncing = false; }
+  } finally { syncing = false; if (missed) { missed = false; window.__tnaDirty(); } }
 }
 $('syncbtn').onclick = () => sync(false);
 $('c-sync').onclick = () => sync(false);
@@ -1574,7 +1647,7 @@ $('c-off').onclick = () => { C = { url: '', key: '', last: 0, snap: {}, note: ''
 addEventListener('online', () => sync(true));
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - C.last > 5 * 60000) sync(true); });
 let pushT = 0;
-window.__tnaDirty = () => { if (!C.url || !C.key || syncing) return; clearTimeout(pushT); pushT = setTimeout(() => sync(true), 20000); };
+window.__tnaDirty = () => { if (!C.url || !C.key) return; if (syncing) { missed = true; return; } clearTimeout(pushT); pushT = setTimeout(() => sync(true), 20000); };
 drawSync();
 if (C.url && C.key) setTimeout(() => sync(true), 800);
 setInterval(() => { if (!syncing) drawSync(); }, 60000);
