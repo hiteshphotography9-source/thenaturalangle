@@ -397,7 +397,7 @@ nav.tabs button{position:relative}
 <p class="mini" id="c-state"></p>
 <button type="button" class="ghost" id="c-qr" style="width:100%;margin-top:6px" hidden>Connect your phone with a QR code</button>
 <div class="qrbox" id="qrbox" hidden><div class="qrimg" id="qrimg" aria-label="QR code to connect a phone"></div><p><b>Scan this with your phone camera or Google Lens.</b> Studio Desk opens already connected. Scan only with your own phone: this code holds your key.</p><p class="mini" id="qrleft"></p><button type="button" class="ghost" id="qrhide">Hide code</button></div>
-<p class="mini" style="opacity:.6">App version: 23 Dec, v2.9 (follow-up steps, leads leave the list)</p>
+<p class="mini" style="opacity:.6">App version: 23 Dec, v2.10 (your change stays, also with two copies open)</p>
 </section>
 <section aria-labelledby="h-app">
 <h2 id="h-app">App</h2>
@@ -603,7 +603,7 @@ const rs = n => 'Rs ' + Math.round(n).toLocaleString('en-IN');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clone = o => JSON.parse(JSON.stringify(o));
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch(e) { return d; } };
-const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e) { return false; } };
 const pad = n => String(n).padStart(2, '0');
 const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const today = () => iso(new Date());
@@ -651,8 +651,49 @@ if (!load(KP + 'pendfix', 0)) {   // v2.9: you had already picked Lost or a late
   leads.forEach(l => { if (l.pend && (l.status === 'Lost' || (l.nextFU > today() && l.updated > l.pend.at))) delete l.pend; });
   store(KP + 'pendfix', 1);
 }
-const saveLeads = () => { store(KP + 'leads', leads); if (window.__tnaDirty) window.__tnaDirty(); };
-saveLeads();
+/* ---------- saving, also when the app is open twice (installed app + browser tab) ----------
+   Every open copy writes to the same place on this device. A copy never writes its whole old list over another copy's change:
+   per lead the newest change wins. 'recent' keeps the last days' changes apart, so a copy still running an older version can't undo them. */
+const RAW = () => { try { return localStorage.getItem(KP + 'leads'); } catch(e) { return null; } };
+const stamp = l => Math.max(l.ts || 0, l.updated || 0, l.pend ? l.pend.at || 0 : 0);
+let lastRaw = RAW(), base = new Map(leads.map(l => [l.id, JSON.stringify(l)]));   // what this copy last read or saved
+let recentMem = {};
+function pullLeads(){   // take over what other copies saved; true when something on screen changed
+  const mine = new Set(leads.filter(l => base.get(l.id) !== JSON.stringify(l)).map(l => l.id)), here = new Map(leads.map(l => [l.id, l]));
+  const raw = RAW(), rec = recentMem = Object.assign({}, recentMem, load(KP + 'recent', {}) || {}); let other = [], hit = false;
+  if (raw !== lastRaw) { try { other = JSON.parse(raw); } catch(e) {} if (!Array.isArray(other)) other = []; }
+  const cand = new Map(); for (const o of [...other, ...Object.values(rec).filter(x => !x.gone)]) if (o && o.id) { const c = cand.get(o.id); if (!c || stamp(o) > stamp(c)) cand.set(o.id, o); }
+  const add = [];
+  for (const [id, o] of cand) {
+    const m = here.get(id), g = rec[id];
+    if (g && g.gone && g.ts >= stamp(o)) continue;
+    if (!m) { if (!base.has(id)) { add.push(o); hit = true; } continue; }   // in base but not here: deleted in this copy just now
+    if (mine.has(id) || stamp(m) > stamp(o)) continue;
+    const s = JSON.stringify(o); if (s === JSON.stringify(m)) continue;
+    for (const k in m) delete m[k]; Object.assign(m, JSON.parse(s)); base.set(id, s); hit = true;
+  }
+  const n0 = leads.length; leads = leads.filter(l => mine.has(l.id) || !(rec[l.id] && rec[l.id].gone && rec[l.id].ts >= stamp(l)));
+  if (leads.length !== n0) hit = true;
+  for (const id of [...base.keys()]) if (rec[id] && rec[id].gone && !mine.has(id)) base.delete(id);
+  if (add.length) { add.forEach(o => base.set(o.id, JSON.stringify(o))); leads = [...add, ...leads]; }
+  lastRaw = raw; return hit;
+}
+function putLeads(){   // this copy's own changes on top, then save
+  const now = Date.now(), ids = new Set(leads.map(l => l.id)), own = {};
+  for (const l of leads) if (base.get(l.id) !== JSON.stringify(l)) { l.ts = now; own[l.id] = l; }
+  for (const id of base.keys()) if (!ids.has(id)) own[id] = { id, gone: true, ts: now };
+  pullLeads();
+  const rec = Object.assign({}, recentMem, load(KP + 'recent', {}) || {}, own);
+  for (const id in rec) if ((rec[id].ts || 0) < now - 3 * 864e5) delete rec[id];
+  recentMem = JSON.parse(JSON.stringify(rec));
+  store(KP + 'recent', rec);
+  base = new Map(leads.map(l => [l.id, JSON.stringify(l)]));
+  const good = store(KP + 'leads', leads); lastRaw = RAW(); return good;
+}
+const wasGone = id => { const g = recentMem[id]; return !!(g && g.gone); };
+const saveLeads = () => { const good = putLeads(); if (window.__tnaDirty) window.__tnaDirty(good ? 0 : 1);
+  if (!good) setTimeout(() => flash('Not saved: this phone\'s storage is full. Sending it to the sheet now, keep the app open.'), 60); };
+pullLeads(); saveLeads();
 
 const BLANK = { type:'hotel', card:0, city:0, where:'delhi', cat:4, pkg:0, units:1, area:0, vid:0, travel:0, disc:0, disct:'rs', gst:false, client:'', phone:'', prop:'', loc:'', sdate:'', leadId:'' };
 let st = Object.assign(clone(BLANK), load(KP + 'state', {}));
@@ -1535,6 +1576,7 @@ async function sync(quiet){
   syncing = true; syncStart = Date.now();
   try {
     drawSync('Syncing with the lead sheet…');
+    pullLeads(); takeSnap();
     const first = !C.last, was = new Map(leads.map(l => [l.id, fp(l)]));   // how each lead looked when this sync began
     let known = C.snap || {};
     let ups, dels;
@@ -1549,7 +1591,7 @@ async function sync(quiet){
       dels = [];
     } else {
       ups = leads.filter(l => known[l.id] !== fp(l)).map(l => { const o = { id: l.id }; SYNC_FIELDS.forEach(k => o[k] = l[k] == null ? '' : l[k]); return o; });
-      dels = Object.keys(known).filter(id => !leads.some(l => l.id === id));
+      dels = Object.keys(known).filter(id => wasGone(id) && !leads.some(l => l.id === id));   // only what you really deleted
     }
     // send changes in small parts so the web address never gets too long
     let part = { upserts: [], deletes: dels };
@@ -1565,6 +1607,7 @@ async function sync(quiet){
     drawSync('Getting leads from the sheet…');
     const r = await jsonp({ action: 'list' });
     if (!r || !r.ok) throw new Error(r && r.error === 'key' ? 'key' : 'list');
+    pullLeads();   // another copy may have saved something while the sheet was answering
     const byId = new Map(leads.map(l => [l.id, l]));
     const fresh = [], merged = [], snapNow = {}, sheetFp = sl => { const o = {}; SYNC_FIELDS.forEach(k => o[k] = sl[k] == null ? '' : sl[k]); if (o.amount === 0) o.amount = ''; if (o.advance === 0) o.advance = ''; return fp(o); };
     for (const sl of r.leads || []) {
@@ -1586,7 +1629,7 @@ async function sync(quiet){
     leads = merged;
     C.snap = snapNow;   // only what the sheet really has
     C.last = Date.now(); C.note = fresh.length ? `${fresh.length} new` : ''; saveC();
-    store(KP + 'leads', leads);
+    putLeads();
     syncing = false;
     try { renderHome(); renderLeads(); } catch (e) {}
     drawSync();
@@ -1596,6 +1639,7 @@ async function sync(quiet){
     const msg = (e && e.message) || String(e);
     const m = msg === 'key' ? 'Key is wrong. Check Settings.' : msg === 'blocked' ? (location.protocol === 'file:' || location.protocol === 'content:' || /(^|\.)thenaturalangle\.com$/.test(location.hostname) ? 'Could not reach the sheet. Check your internet and try again.' : 'Sync works in the downloaded app, not on this page.') : msg === 'timeout' ? 'Sheet did not answer in time. Tap Sync again.' : 'Sync failed: ' + msg;
     say(m, true);
+    if (unsent()) { clearTimeout(pushT); pushT = setTimeout(() => sync(true), 60000); }   // tries again by itself
   } finally { syncing = false; if (missed) { missed = false; window.__tnaDirty(); } }
 }
 $('syncbtn').onclick = () => sync(false);
@@ -1617,7 +1661,7 @@ const DESK_URL = 'https://thenaturalangle.com/desk-ce04eee564d7/';
 const DEF_URL = 'https://script.google.com/macros/s/AKfycbwQgdogvA3G8stDvM9xpOu9P6YMdBvbB5XU5tkE_bX-ZigYdosRbsN6O4VPTLHvnEFOiQ/exec';
 let qrT = 0;
 /* a device set up before 22 Dec 2026 may hold only the old starting list: drop it so the sheet fills this device and no old lead comes back */
-function seedOnly(){ if (!C.last && leads.length && leads.every(l => /^s\d+$/.test(l.id) && !l.updated)) { leads = []; store(KP + 'leads', leads); } }
+function seedOnly(){ if (!C.last && leads.length && leads.every(l => /^s\d+$/.test(l.id) && !l.updated)) { leads = []; base = new Map(); store(KP + 'leads', leads); lastRaw = RAW(); } }
 function hideQr(){ clearInterval(qrT); $('qrbox').hidden = true; $('qrimg').innerHTML = ''; $('c-qr').hidden = !(C.url && C.key); }
 function drawQrBtn(){ if ($('c-qr')) $('c-qr').hidden = !(C.url && C.key) || !$('qrbox').hidden; }
 $('c-qr').onclick = () => {
@@ -1647,7 +1691,22 @@ $('c-off').onclick = () => { C = { url: '', key: '', last: 0, snap: {}, note: ''
 addEventListener('online', () => sync(true));
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - C.last > 5 * 60000) sync(true); });
 let pushT = 0;
-window.__tnaDirty = () => { if (!C.url || !C.key) return; if (syncing) { missed = true; return; } clearTimeout(pushT); pushT = setTimeout(() => sync(true), 20000); };
+window.__tnaDirty = fast => { if (!C.url || !C.key) return; if (syncing) { missed = true; return; } clearTimeout(pushT); pushT = setTimeout(() => sync(true), fast ? 100 : 4000); };
+const unsent = () => !!C.last && leads.some(l => C.snap[l.id] !== fp(l));
+/* a sync done by another open copy counts here too */
+function takeSnap(){ const c = load(KP + 'sync', null); if (c && c.url === C.url && c.key === C.key && (c.last || 0) > (C.last || 0)) { C.last = c.last; C.snap = c.snap || {}; C.note = c.note || ''; } }
+/* another copy saved something, or you came back to this one: show the newest */
+function refresh(){
+  const before = editing && JSON.stringify(editing); if (!syncing) takeSnap();
+  if (!pullLeads()) return;
+  if (leads.some(l => stamp(l) > 0) && RAW() !== JSON.stringify(leads)) putLeads();   // an older copy had written over a newer change: put it back
+  if (editing && !leads.includes(editing)) closeLead();
+  else if (editing && JSON.stringify(editing) !== before) { document.querySelectorAll('#led [data-f]').forEach(i => { if (i !== document.activeElement) i.value = editing[i.dataset.f] ?? ''; }); drawLeadBits(); }
+  renderHome(); renderLeads();
+}
+addEventListener('storage', e => { if (e.key === KP + 'leads') refresh(); });
+addEventListener('pageshow', refresh); addEventListener('focus', refresh);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); if (unsent()) { clearTimeout(pushT); sync(true); } });   // sent when you leave for WhatsApp, and again when you are back
 drawSync();
 if (C.url && C.key) setTimeout(() => sync(true), 800);
 setInterval(() => { if (!syncing) drawSync(); }, 60000);
