@@ -220,13 +220,13 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 .prog{font-size:14px;color:var(--soft)}.prog b{color:var(--ok)}
 .pbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 12px}.pbar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
 .qi{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px;background:var(--tint);padding:12px 14px;display:grid;gap:10px}
-.qi.k-shoot{border-left-color:#86C7BE}.qi.k-new{border-left-color:var(--gold)}.qi.k-over{border-left-color:var(--red)}.qi.k-fu{border-left-color:#9DBCE3}.qi.k-money{border-left-color:var(--ok)}.qi.k-review{border-left-color:#C2B3E3}
+.qi.k-shoot{border-left-color:#86C7BE}.qi.k-new{border-left-color:var(--gold)}.qi.k-over{border-left-color:var(--red)}.qi.k-fu{border-left-color:#9DBCE3}.qi.k-money{border-left-color:var(--ok)}.qi.k-review{border-left-color:#C2B3E3}.qi.k-dlv{border-left-color:#E3B28A}.qi.k-late{border-left-color:var(--red)}.qi.k-rep{border-left-color:#D8A3C4}
 .qi .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;cursor:pointer}
 .qi .top b{font-size:18px;display:block;font-weight:600;line-height:1.25}
 .qi small{color:var(--mute);display:block;font-size:14px}
 .qi.k-pend{border-left-color:var(--gold);border-color:#5A4B28;background:var(--goldl)}.k-pend .why{color:var(--hi)}.qi.k-cold{border-left-color:#7E8B84}
 .outs,.outs2{display:flex;flex-wrap:wrap;gap:8px}.outs .sm,.outs2 .sm{flex:1 1 auto}
-.why{font-size:15px;font-weight:600;color:var(--soft)}.k-over .why{color:var(--red)}.k-new .why{color:var(--hi)}.k-money .why{color:var(--ok)}
+.why{font-size:15px;font-weight:600;color:var(--soft)}.k-over .why{color:var(--red)}.k-new .why{color:var(--hi)}.k-money .why{color:var(--ok)}.k-late .why{color:var(--red)}
 .qa{display:grid;grid-template-columns:1fr 56px 56px;gap:8px}
 .qa .gold{min-height:52px;font-size:16px}
 .ic{min-height:52px;border-radius:4px;border:1px solid #4A4D45;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;font:600 13px var(--body);padding:0}
@@ -397,12 +397,18 @@ nav.tabs button{position:relative}
 <p class="mini" id="c-state"></p>
 <button type="button" class="ghost" id="c-qr" style="width:100%;margin-top:6px" hidden>Connect your phone with a QR code</button>
 <div class="qrbox" id="qrbox" hidden><div class="qrimg" id="qrimg" aria-label="QR code to connect a phone"></div><p><b>Scan this with your phone camera or Google Lens.</b> Studio Desk opens already connected. Scan only with your own phone: this code holds your key.</p><p class="mini" id="qrleft"></p><button type="button" class="ghost" id="qrhide">Hide code</button></div>
-<p class="mini" style="opacity:.6">App version: 22 Dec, v2.7 (no password)</p>
+<p class="mini" style="opacity:.6">App version: 22 Dec, v2.8 (photo and old-client reminders)</p>
 </section>
 <section aria-labelledby="h-app">
 <h2 id="h-app">App</h2>
 <p class="hint" style="margin-top:0" id="appstate"></p>
 <div class="acts" style="margin-top:12px"><button type="button" class="gold" id="instbtn2">Install on this device</button></div>
+<span class="lbl">Reminders (days)</span>
+<div class="grid2">
+<div><label for="s-dlvDays">Photos due after shoot</label><input id="s-dlvDays" data-gap="dlvDays" type="number" inputmode="numeric" min="1"></div>
+<div><label for="s-rep1">Old client: after review ask</label><input id="s-rep1" data-gap="rep1" type="number" inputmode="numeric" min="1"></div>
+<div><label for="s-rep2">Old client: then again every</label><input id="s-rep2" data-gap="rep2" type="number" inputmode="numeric" min="1"></div>
+</div>
 <label for="s-target">Monthly target (Rs, 0 = hide)</label><input id="s-target" type="number" inputmode="numeric" min="0">
 <p class="kbd" id="kbdhint">Laptop shortcuts: N new quote, / search leads, Esc close a lead.</p>
 </section>
@@ -571,10 +577,14 @@ const TPL = {
   confirm: ['Confirm shoot', '{hi}\n\nThe {property} shoot is confirmed for {date}. Could you share the location pin and the number of the person at the property on the day? Please keep the rooms ready before the shoot: beds made, lights on, extra items cleared.\n\n{me}\n{brand}'],
   balance: ['Balance', '{hi}\n\nThank you for the {property} shoot. The balance payment of {balance} is pending. Please send it whenever convenient.\n\n{me}\n{brand}'],
   review:  ['Review ask', '{hi}\n\nHope you liked the photos. Could you share a quick review here? It takes about 1 minute: {review}\n\nIf the new photos brought more bookings or enquiries, please mention that too. And if you know any property owner who needs a shoot, please share my number.\n\n{me}\n{brand}'],
+  deliver: ['Photos ready', '{hi}\n\n{Property} ke edited photos taiyaar hain. Folder ka link main agle message mein bhej raha hoon.\n\n{baaki}\n\nKuch poochhna ho toh yahin message kar dijiye.\n\n{me}\n{brand}'],
+  repeat:  ['Old client', '{hi}\n\nUmmeed hai {property} ke photos achhe se kaam aa rahe hain. Naye room, nayi property ya naye season ke liye fresh photos chahiye hon toh bata dijiye, main price aur available dates bhej dunga.\n\nAur agar aapke jaanne mein kisi hotel ya Airbnb owner ko shoot chahiye, toh mera number share kar dijiye.\n\n{me}\n{brand}'],
   revive:  ['Check-in (cold lead)', '{hi}\n\nChecking in on the photos for {property}. Are you still planning the shoot? If yes, share a day and I will hold the slot. Some recent work: {site}\n\n{me}\n{brand}']
 };
 /* days to the next follow-up after each message is sent */
 const NEXT = { price: 1, qpage: 2, fu1: 2, last: 14, nudge: 3, date: 2, revive: 4 };
+/* reminder gaps in days, also in Settings > Reminders: photos due after the shoot, first ask to an old client after the review ask, then again every */
+const GAPS = { dlvDays: 3, rep1: 60, rep2: 180 };
 /* ===== END MESSAGES ===== */
 /* ===== CITIES: add a city here, e.g. { name: 'Goa', travel: 2000 } (travel = charge for shoots outside that city) ===== */
 const CITIES = [ { name: 'Delhi NCR', travel: 1500 } ];
@@ -597,6 +607,7 @@ const pad = n => String(n).padStart(2, '0');
 const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const today = () => iso(new Date());
 const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const plusDays = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return iso(d); };
 const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const fmtDate = s => s ? pd(s).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 const fmtShort = s => s ? pd(s).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '';
@@ -673,6 +684,12 @@ function waLink(l){ const n = waNum(l.phone); if (!n) return ''; return waUrl(n,
 /* ---------- v2: messages ---------- */
 const tplText = k => (S.tpl && S.tpl[k]) || TPL[k][1];
 const realName = n => (n || '').trim() && !/not in records|^no name$/i.test(n || '') ? n.trim() : '';
+/* first name for the greeting, '' when the name is a property, a place or a business */
+const NOT_NAME = /\b(hotels?|property|properties|airbnb|homestay|home ?stay|resorts?|villas?|apartments?|flats?|studio|suites?|rooms?|stays?|inn|lodge|hostel|guest ?house|hospitality|interiors?|team|client|owner|manager|bhk|rk|nagar|vihar|sector|noida|delhi|gurugram|gurgaon)\b|[,\/\d]/i;
+function firstName(l){ const n = realName(l.name).replace(/\(.*?\)/g, ' ').trim(); if (!n || NOT_NAME.test(n)) return '';
+  const w = n.split(/\s+/), i = /^(mr|mrs|ms|dr|shri|smt)\.?$/i.test(w[0]) && w[1] ? 1 : 0, f = w[i];
+  if ((l.business || '').trim().toLowerCase().split(/\s+/)[0] === w[0].toLowerCase()) return '';
+  return (i && /^dr/i.test(w[0]) ? 'Dr ' : '') + f; }
 const bal = l => Math.max(0, num(l.amount) - num(l.advance));
 /* review page link for one lead: prefills name + property, saves the answer against this lead in the Reviews tab */
 function reviewLink(l){ const q = []; if (l.id) q.push('l=' + encodeURIComponent(l.id)); const n = realName(l.name); if (n) q.push('n=' + encodeURIComponent(n));
@@ -681,8 +698,8 @@ function reviewLink(l){ const q = []; if (l.id) q.push('l=' + encodeURIComponent
 const tplTextFor = k => { const t = tplText(k); if (k !== 'review' || /\{review\}/i.test(t)) return t;
   const at = t.indexOf('\n\n{me}'); const line = '\n\nReview link (1 minute): {review}'; return at >= 0 ? t.slice(0, at) + line + t.slice(at) : t + line; };
 function fill(k, l){
-  const n = realName(l.name), prop = (l.business || '').trim();
-  const v = { hi: n ? `Namaste ${n.split(/\s+/)[0]} ji,` : 'Namaste,', property: prop || 'your property', amount: num(l.amount) ? rs(num(l.amount)) : '',
+  const n = firstName(l), prop = (l.business || '').trim();
+  const v = { hi: n ? `Namaste ${n} ji,` : 'Namaste,', property: prop || (['deliver','repeat'].includes(k) ? 'aapki property' : 'your property'), baaki: bal(l) > 0 ? `Balance payment ${rs(bal(l))} baaki hai. Jab convenient ho, bhej dijiye.` : '', amount: num(l.amount) ? rs(num(l.amount)) : '',
     balance: rs(bal(l)), date: l.shootDate ? fmtDate(l.shootDate) : 'the shoot day', link: LINKS.quote, site: LINKS.site, review: reviewLink(l), me: S.name, brand: S.brand };
   return tplTextFor(k).replace(/\{(\w+)\}/g, (m, w) => { const key = w.toLowerCase(); if (!(key in v)) return m; const s = String(v[key]); return w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase() ? cap(s) : s; })
     .replace(/[ \t]*\(\s*\)/g, '').replace(/\n{3,}/g, '\n\n');
@@ -694,9 +711,35 @@ function tplFor(l){
   if (s === 'New') return qp ? 'qpage' : 'price';
   if (s === 'Quoted') return fc >= 2 ? 'last' : qp && fc === 0 ? 'qpage' : 'fu1';
   if (s === 'Advance paid') return l.shootDate ? 'nudge' : 'date';
-  if (['Shoot done','Delivered'].includes(s) && bal(l) > 0) return 'balance';
-  if (s === 'Delivered') return 'review';
+  if (s === 'Shoot done') return 'deliver';
+  if (s === 'Delivered') return bal(l) > 0 ? 'balance' : l.reviewAsked || repeatOn(l) || noRep(l) ? 'repeat' : 'review';
   return 'nudge';
+}
+/* ---------- photos to deliver, and old clients ---------- */
+const gap = k => num(S[k]) >= 1 ? Math.round(num(S[k])) : GAPS[k];
+/* "Don't ask again" is kept as a line in Notes, so it reaches every device through the sheet */
+const NO_REP = 'No repeat reminder';
+const noRep = l => String(l.notes || '').includes(NO_REP);
+function setNoRep(l, on){ const rest = String(l.notes || '').split('\n').filter(x => x.trim() !== NO_REP).join('\n'); l.notes = on ? (rest ? rest + '\n' : '') + NO_REP : rest; }
+/* the day an old client comes back. It lives in Next follow-up, which the sheet already syncs.
+   A follow-up left over from before the shoot is not a repeat date. */
+function repeatOn(l){
+  if (l.status !== 'Delivered' || noRep(l)) return '';
+  if (l.nextFU && (l.reviewAsked || l.nextFU > (l.shootDate ? plusDays(l.shootDate, 14) : l.dateIn ? plusDays(l.dateIn, 30) : ''))) return l.nextFU;
+  if (/^\d{4}-\d\d-\d\d$/.test(l.reviewAsked || '')) return plusDays(l.reviewAsked, gap('rep1'));   // review asked before this version
+  if (l.reviewAsked) return plusDays(l.shootDate || l.dateIn || today(), gap('rep1'));
+  return '';
+}
+function deliverItem(l){
+  const t = today(); if (l.dlvNext && l.dlvNext > t && !isDue(l)) return null;
+  const due = l.shootDate ? plusDays(l.shootDate, gap('dlvDays')) : '', late = due ? Math.round((pd(t) - pd(due)) / 864e5) : -1;
+  const why = !due ? 'Photos to deliver' : late > 0 ? `Photos ${late} day${late > 1 ? 's' : ''} late` : late === 0 ? 'Photos due today' : `Photos due ${fmtShort(due)}`;
+  return { kind: late > 0 ? 'dlv k-late' : 'dlv', p: late > 0 ? .5 : late === 0 ? 1.5 : 3.5, tpl: 'deliver', why: why + (bal(l) > 0 ? `, ${rs(bal(l))} to collect` : ''), act: 'Send "photos ready"', late: Math.max(0, late) };
+}
+/* an old client wants another shoot: a new lead, so the old shoot and its money stay as they are */
+function repeatLead(l){
+  const n = { id: uid(), dateIn: today(), name: l.name || '', business: l.business || '', area: l.area || '', source: 'WhatsApp', phone: l.phone || '', email: l.email || '', pkg: '', amount: '', status: 'Replied', advance: '', shootDate: '', nextFU: addDays(1), notes: 'Old client' + (l.shootDate ? ', last shoot ' + fmtDate(l.shootDate) : '') + '.' };
+  leads.unshift(n); return n;
 }
 /* one item per lead, most urgent first */
 function workItem(l){
@@ -705,6 +748,7 @@ function workItem(l){
   if (s === 'Lost') return null;
   if (soon(l) && !['Shoot done','Delivered'].includes(s) && l.confirmed !== l.shootDate)
     return { kind: 'shoot', p: 0, tpl: 'confirm', why: l.shootDate === t ? 'Shoot today' : 'Shoot tomorrow', act: 'Confirm shoot' };
+  if (s === 'Shoot done') return deliverItem(l);   // photos first; the balance shows on the same card
   /* only a brand-new quote-page lead (last 2 days) or a New lead with no message yet; leads that only came over from the sheet are not new work */
   if ((l.fresh && /^Quote page:/.test(l.pkg || '') && (l.dateIn || '') >= addDays(-2) && ['New','Replied','Quoted'].includes(s)) || (s === 'New' && !l.lastFU && (!l.nextFU || l.nextFU <= t)))
     return { kind: 'new', p: 1, tpl: tplFor(l), why: l.fresh && s !== 'New' ? 'New quote-page lead, reply first' : 'New lead, send the price', act: tplFor(l) === 'price' ? 'Send price + link' : 'Send message' };
@@ -712,10 +756,13 @@ function workItem(l){
     const d = Math.round((pd(t) - pd(l.nextFU)) / 864e5), k = tplFor(l);
     return { kind: d > 0 ? 'over' : 'fu', p: d > 0 ? 2 : 3, tpl: k, why: d > 0 ? `Follow-up ${d} day${d > 1 ? 's' : ''} late` : 'Follow-up today', act: k === 'last' ? 'Send last message' : 'Send follow-up', late: d };
   }
-  if (['Shoot done','Delivered'].includes(s) && bal(l) > 0 && (!l.balNext || l.balNext <= t))
+  if (s === 'Delivered' && bal(l) > 0 && (!l.balNext || l.balNext <= t))
     return { kind: 'money', p: 4, tpl: 'balance', why: `${rs(bal(l))} to collect`, act: 'Ask for balance' };
-  if (s === 'Delivered' && !l.reviewAsked)
+  const rep = repeatOn(l);
+  if (s === 'Delivered' && !l.reviewAsked && !rep && !noRep(l) && (!l.deliveredOn || l.deliveredOn <= addDays(-2)))   // 2 days to look at the photos first
     return { kind: 'review', p: 5, tpl: 'review', why: 'Ask for a review and referral', act: 'Ask for review' };
+  if (rep && rep <= t && !(bal(l) > 0))
+    return { kind: 'rep', p: 6, tpl: 'repeat', why: 'Old client, ask about a new shoot', act: 'Send message' };
   return null;
 }
 /* Today's 10: cold Replied/Quoted leads with no follow-up date, 10 a day */
@@ -737,15 +784,17 @@ function setPend(l, k, how){ l.pend = { k: k || tplFor(l), how, at: Date.now() }
 function outcome(l, o){
   const k = l.pend ? l.pend.k : tplFor(l), who = realName(l.name) || l.business || 'Lead';
   if (o === 'cancel') { delete l.pend; saveLeads(); flash('OK, nothing changed'); }
-  else if (o === 'noreply') { markSent(l, k, (TPL[k] ? TPL[k][0] : 'Message') + ' sent, no reply yet'); flash(l.nextFU && NEXT[k] != null ? `Next follow-up ${fmtShort(l.nextFU)}` : 'Marked as done'); }
-  else if (o === 'replied') { markSent(l, k, 'They replied'); if (l.status === 'New') l.status = 'Replied'; l.nextFU = addDays(1); l.updated = Date.now(); saveLeads(); openLead(l.id); flash('Add what they said in Notes'); }
+  else if (o === 'noreply') { markSent(l, k, (TPL[k] ? TPL[k][0] : 'Message') + ' sent, no reply yet'); flash(k === 'deliver' && l.status === 'Delivered' ? 'Photos sent. Status: Delivered' : ['review','repeat'].includes(k) && repeatOn(l) ? `Done. Ask again ${fmtShort(repeatOn(l))}` : l.nextFU && NEXT[k] != null ? `Next follow-up ${fmtShort(l.nextFU)}` : 'Marked as done'); }
+  else if (o === 'later') { markSent(l, k, 'Not now'); flash(`${who}: ask again ${fmtShort(l.nextFU)}`); }
+  else if (o === 'again') { markSent(l, k, 'Wants a new shoot'); const n = repeatLead(l); l.undo.made = n.id; saveLeads(); openLead(n.id); flash('New lead made. The old shoot stays as it is'); }
+  else if (o === 'replied') { markSent(l, k, 'They replied'); if (l.status === 'New') l.status = 'Replied'; if (l.status !== 'Delivered') l.nextFU = addDays(1); else if (k === 'repeat') l.nextFU = addDays(3); l.updated = Date.now(); saveLeads(); openLead(l.id); flash('Add what they said in Notes'); }
   else if (o === 'booked') { markSent(l, k, 'Booked'); if (['New','Replied','Quoted','On hold'].includes(l.status)) l.status = 'Advance paid'; l.nextFU = ''; l.updated = Date.now(); saveLeads(); openLead(l.id); flash('Booked. Add the advance and shoot date'); }
   else if (o === 'hold') { markSent(l, k, 'Not now, on hold'); l.status = 'On hold'; l.nextFU = addDays(14); l.updated = Date.now(); saveLeads(); flash(`${who}: on hold, check again ${fmtShort(l.nextFU)}`); }
   else if (o === 'lost') { markSent(l, k, 'Marked Lost'); l.status = 'Lost'; l.nextFU = ''; l.updated = Date.now(); saveLeads(); openLead(l.id); flash('Lost. Pick the reason.'); }
   renderHome(); renderLeads();
 }
 /* what a sent message changes; snapshot kept so Undo puts it back */
-const UNDO_KEYS = ['nextFU','status','fuCount','lastFU','confirmed','balNext','reviewAsked','fresh','actOn','actWhat','advance','advanceOn','lostReason'];
+const UNDO_KEYS = ['nextFU','status','fuCount','lastFU','confirmed','balNext','reviewAsked','fresh','actOn','actWhat','advance','advanceOn','lostReason','dlvNext','deliveredOn'];
 function snap(l){ const o = {}; UNDO_KEYS.forEach(k => o[k] = l[k]); return o; }
 function markSent(l, k, what){
   l.undo = snap(l);
@@ -753,12 +802,17 @@ function markSent(l, k, what){
   delete l.fresh;
   if (k === 'confirm') l.confirmed = l.shootDate;
   else if (k === 'balance') l.balNext = addDays(3);
-  else if (k === 'review') l.reviewAsked = today();
+  else if (k === 'review') { l.reviewAsked = today(); if (l.status === 'Delivered') l.nextFU = addDays(gap('rep1')); }
+  else if (k === 'repeat') { if (l.status === 'Delivered') l.nextFU = addDays(gap('rep2')); }
+  else if (k === 'deliver') { if (['Advance paid','Shoot done'].includes(l.status)) { l.status = 'Delivered'; l.nextFU = ''; l.deliveredOn = today(); delete l.dlvNext; if (bal(l) > 0) l.balNext = addDays(2); } }
   else if (NEXT[k] != null && !CLOSED.includes(l.status)) l.nextFU = addDays(NEXT[k]);
   l.actOn = today(); l.actWhat = what || (TPL[k] ? TPL[k][0] + ' sent' : 'Done');
   l.updated = Date.now(); saveLeads();
 }
-function undoLead(l){ if (!l || !l.undo) return; const u = l.undo; UNDO_KEYS.forEach(k => { if (u[k] === undefined) delete l[k]; else l[k] = u[k]; }); delete l.undo; l.updated = Date.now(); saveLeads(); }
+function undoLead(l){ if (!l || !l.undo) return; const u = l.undo; UNDO_KEYS.forEach(k => { if (u[k] === undefined) delete l[k]; else l[k] = u[k]; });
+  if (u.norep) setNoRep(l, false);
+  if (u.made) { const n = leads.find(x => x.id === u.made); if (n && !n.updated && !n.lastFU) leads = leads.filter(x => x !== n); }   // the new lead goes too, unless you already worked on it
+  delete l.undo; l.updated = Date.now(); saveLeads(); }
 
 /* ---------- tabs ---------- */
 function show(t){
@@ -786,6 +840,7 @@ function leadCard(l, opts = {}){
   if (l.status === 'Lost' && l.lostReason) info.push('Lost: ' + l.lostReason.replace(/^Other:\s*/, ''));
   let fu = '';
   if (l.nextFU && !CLOSED.includes(l.status)) fu = l.nextFU < today() ? `<span class="due">Follow-up ${fmtShort(l.nextFU)} overdue</span>` : l.nextFU === today() ? `<span class="due">Follow-up today</span>` : `Follow-up ${fmtShort(l.nextFU)}`;
+  if (repeatOn(l)) fu = `Ask again ${fmtShort(repeatOn(l))}`;
   return `<div class="lead"><div class="top" data-open="${esc(l.id)}" role="button" tabindex="0"><div>${l.pend ? '<span class="tag new">Update pending</span>' : ''}${l.fresh ? '<span class="tag new">New</span>' : ''}${/^Quote page/.test(l.pkg || '') ? '<span class="tag">Quote page</span>' : ''}<b>${esc(l.name || 'No name')}</b><small>${esc(sub)}</small>${info.length ? `<small>${esc(info.join(' · '))}</small>` : ''}${fu ? `<small>${fu}</small>` : ''}</div>${badge(l.status || 'New')}</div>
   ${opts.actions ? `<div class="btnrow"><a class="gold sm" ${wa ? `href="${esc(wa)}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>WhatsApp</a><a class="ghost sm" ${tel ? `href="tel:${esc(tel)}"` : 'aria-disabled="true"'}>Call</a><button type="button" class="ghost sm" data-fdone="${esc(l.id)}">Done, next in 3 days</button></div>${!tel ? '<small>No number yet. Open the lead to add it.</small>' : ''}` : ''}</div>`;
 }
@@ -795,7 +850,9 @@ function pendCard(l, w){
   const n = waNum(l.phone), id = esc(l.id);
   const how = l.pend.how === 'call' ? 'You called' : 'You opened WhatsApp';
   return `<div class="qi k-pend"><div class="top" data-open="${id}" role="button" tabindex="0"><div><span class="why">Waiting for your update</span><b>${esc(realName(l.name) || l.business || 'No name')}</b><small>${esc(how)} at ${new Date(l.pend.at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}. What happened?</small></div>${badge(l.status || 'New')}</div>
-  <div class="outs"><button type="button" class="gold sm" data-out="${id}|noreply">Sent, no reply yet</button><button type="button" class="ghost sm" data-out="${id}|replied">They replied</button><button type="button" class="ghost sm" data-out="${id}|booked">Booked</button><button type="button" class="ghost sm" data-out="${id}|hold">Not now</button><button type="button" class="ghost sm" data-out="${id}|lost" style="color:var(--red)">Lost</button></div>
+  <div class="outs">${l.pend.k === 'deliver' ? `<button type="button" class="gold sm" data-out="${id}|noreply">Photos sent</button>`
+    : l.pend.k === 'repeat' ? `<button type="button" class="gold sm" data-out="${id}|noreply">Sent, no reply yet</button><button type="button" class="ghost sm" data-out="${id}|again">Wants a new shoot</button><button type="button" class="ghost sm" data-out="${id}|replied">They replied</button><button type="button" class="ghost sm" data-out="${id}|later">Not now</button>`
+    : `<button type="button" class="gold sm" data-out="${id}|noreply">Sent, no reply yet</button><button type="button" class="ghost sm" data-out="${id}|replied">They replied</button><button type="button" class="ghost sm" data-out="${id}|booked">Booked</button><button type="button" class="ghost sm" data-out="${id}|hold">Not now</button><button type="button" class="ghost sm" data-out="${id}|lost" style="color:var(--red)">Lost</button>`}</div>
   <div class="outs2">${n ? `<a class="ghost sm" data-again="${id}" href="${esc(waUrl(n, fill(w.tpl, l)))}" target="_blank" rel="noopener">Open WhatsApp again</a>` : ''}<button type="button" class="ghost sm" data-out="${id}|cancel">I did not send it</button></div></div>`;
 }
 function workCard(l, w){
@@ -810,6 +867,8 @@ function workCard(l, w){
   const main = n ? `<a class="gold" data-send="${esc(l.id)}" data-k="${esc(w.tpl)}" href="${esc(waUrl(n, fill(w.tpl, l)))}" target="_blank" rel="noopener">${esc(w.act)}</a>`
                  : `<button type="button" class="gold" data-open="${esc(l.id)}">Add number</button>`;
   const later = w.kind === 'money' ? `<button type="button" class="ghost sm" data-paid="${esc(l.id)}">Paid in full</button><button type="button" class="ghost sm" data-bal="${esc(l.id)}|3">Ask in 3 days</button><button type="button" class="ghost sm" data-bal="${esc(l.id)}|7">In 1 week</button>`
+    : w.tpl === 'deliver' ? `<button type="button" class="ghost sm" data-dlv="${esc(l.id)}|0">Already sent</button><button type="button" class="ghost sm" data-dlv="${esc(l.id)}|1">Tomorrow</button><button type="button" class="ghost sm" data-dlv="${esc(l.id)}|2">In 2 days</button>${bal(l) > 0 ? `${n ? `<a class="ghost sm" data-send="${esc(l.id)}" data-k="balance" href="${esc(waUrl(n, fill('balance', l)))}" target="_blank" rel="noopener">Ask for balance</a>` : ''}<button type="button" class="ghost sm" data-paid="${esc(l.id)}">Paid in full</button>` : ''}`
+    : w.kind === 'rep' ? `<button type="button" class="ghost sm" data-rep="${esc(l.id)}|30">In 1 month</button><button type="button" class="ghost sm" data-rep="${esc(l.id)}|90">In 3 months</button><button type="button" class="ghost sm" data-rep="${esc(l.id)}|0">Don't ask again</button>`
     : w.kind === 'review' ? `<button type="button" class="ghost sm" data-skip="${esc(l.id)}">Don't ask</button><button type="button" class="ghost sm" data-open="${esc(l.id)}">Open lead</button>`
     : w.kind === 'shoot' ? `<button type="button" class="ghost sm" data-conf="${esc(l.id)}">Already confirmed</button><button type="button" class="ghost sm" data-open="${esc(l.id)}">Open lead</button>`
     : `<button type="button" class="ghost sm" data-snooze="${esc(l.id)}|1">Tomorrow</button><button type="button" class="ghost sm" data-snooze="${esc(l.id)}|3">3 days</button><button type="button" class="ghost sm" data-snooze="${esc(l.id)}|7">1 week</button><button type="button" class="ghost sm" data-lost="${esc(l.id)}" style="color:var(--red)">Lost</button>`;
@@ -893,8 +952,17 @@ document.addEventListener('click', e => {
   if (bl) { const [id, d] = bl.dataset.bal.split('|'); const l = leads.find(x => x.id === id); if (l) { l.undo = snap(l); l.balNext = addDays(+d); l.actOn = today(); l.actWhat = 'Balance ask on ' + fmtShort(l.balNext); saveLeads(); renderHome(); } return; }
   const pf = e.target.closest('[data-paid]');
   if (pf) { const l = leads.find(x => x.id === pf.dataset.paid); if (l) { l.undo = snap(l); l.advance = num(l.amount); l.actOn = today(); l.actWhat = 'Paid in full'; l.updated = Date.now(); saveLeads(); flash('Marked paid in full'); renderHome(); renderLeads(); } return; }
+  const dv = e.target.closest('[data-dlv]');
+  if (dv) { const [id, d] = dv.dataset.dlv.split('|'); const l = leads.find(x => x.id === id); if (l) {
+    if (d === '0') { markSent(l, 'deliver', 'Photos sent'); flash('Photos sent. Status: Delivered'); }
+    else { l.undo = snap(l); l.dlvNext = addDays(+d); if (l.nextFU && l.nextFU < l.dlvNext) l.nextFU = l.dlvNext; l.actOn = today(); l.actWhat = 'Photos: remind ' + fmtShort(l.dlvNext); l.updated = Date.now(); saveLeads(); flash('Reminder ' + fmtShort(l.dlvNext)); }
+    renderHome(); renderLeads(); } return; }
+  const rp = e.target.closest('[data-rep]');
+  if (rp) { const [id, d] = rp.dataset.rep.split('|'); const l = leads.find(x => x.id === id); if (l) { l.undo = snap(l);
+    if (d === '0') { setNoRep(l, true); l.undo.norep = 1; l.nextFU = ''; l.actWhat = 'Will not ask again'; } else { l.nextFU = addDays(+d); l.actWhat = 'Ask again ' + fmtShort(l.nextFU); }
+    l.actOn = today(); l.updated = Date.now(); saveLeads(); flash(l.actWhat); renderHome(); renderLeads(); } return; }
   const sk = e.target.closest('[data-skip]');
-  if (sk) { const l = leads.find(x => x.id === sk.dataset.skip); if (l) { l.undo = snap(l); l.reviewAsked = 'skip'; l.actOn = today(); l.actWhat = 'Review skipped'; saveLeads(); renderHome(); } return; }
+  if (sk) { const l = leads.find(x => x.id === sk.dataset.skip); if (l) { l.undo = snap(l); l.reviewAsked = 'skip'; if (l.status === 'Delivered') l.nextFU = addDays(gap('rep1')); l.actOn = today(); l.actWhat = 'Review skipped'; saveLeads(); renderHome(); } return; }
   const cf = e.target.closest('[data-conf]');
   if (cf) { const l = leads.find(x => x.id === cf.dataset.conf); if (l) { l.undo = snap(l); l.confirmed = l.shootDate; l.actOn = today(); l.actWhat = 'Shoot confirmed'; saveLeads(); renderHome(); } return; }
   const ls = e.target.closest('[data-lost]');
@@ -977,6 +1045,7 @@ $('led').addEventListener('input', e => {
   const i = e.target, f = i.dataset.f; if (!f || !editing) return;
   const prevAdv = num(editing.advance);
   editing[f] = i.type === 'number' ? (i.value === '' ? '' : num(i.value)) : i.value;
+  if (f === 'nextFU') fuNote();
   if (f === 'advance' && !prevAdv && num(editing.advance)) { editing.advanceOn = today(); if (['New','Replied','Quoted','On hold'].includes(editing.status)) { editing.status = 'Advance paid'; } }
   editing.updated = Date.now(); saveLeads(); drawLeadBits();
 });
@@ -990,8 +1059,9 @@ $('l-status').onclick = e => {
   flash(editing.status === 'Lost' && !editing.lostReason ? 'Status: Lost. Pick the reason below.' : 'Status: ' + editing.status);
   if (editing.status === 'Lost') $('l-lostbox').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 };
+function fuNote(){ if (editing && editing.status === 'Delivered' && noRep(editing) !== !editing.nextFU) { setNoRep(editing, !editing.nextFU); $('l-notes').value = editing.notes; } }
 document.querySelectorAll('[data-fu]').forEach(b => b.onclick = () => {
-  editing.nextFU = b.dataset.fu === '-' ? '' : addDays(+b.dataset.fu); $('l-nextFU').value = editing.nextFU;
+  editing.nextFU = b.dataset.fu === '-' ? '' : addDays(+b.dataset.fu); $('l-nextFU').value = editing.nextFU; fuNote();
   saveLeads(); flash(editing.nextFU ? 'Follow-up ' + fmtShort(editing.nextFU) : 'Follow-up removed');
 });
 
@@ -1217,6 +1287,7 @@ function buildSheet(no){
 function drawTpl(){
   $('tplbody').innerHTML = Object.entries(TPL).map(([k, [name]]) => `<div class="tplbox"><b>${esc(name)}</b><textarea data-tpl="${k}" aria-label="${esc(name)} message">${esc(tplText(k))}</textarea></div>`).join('');
   $('s-target').value = S.target || '';
+  document.querySelectorAll('[data-gap]').forEach(i => { i.value = gap(i.dataset.gap); });
   const sa = matchMedia('(display-mode: standalone)').matches;
   $('appstate').textContent = sa ? 'Installed. You are using Studio Desk as an app.' : 'Open Studio Desk from your home screen for the fastest start.';
   $('instbtn2').hidden = sa || !instEvt;
@@ -1224,6 +1295,7 @@ function drawTpl(){
 $('tplbody').addEventListener('input', e => { const k = e.target.dataset.tpl; if (!k) return; S.tpl[k] = e.target.value === TPL[k][1] ? undefined : e.target.value; if (S.tpl[k] === undefined) delete S.tpl[k]; store(KP + 'settings', S); });
 $('tplreset').onclick = () => { const b = $('tplreset'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Sure? Tap again'; return; } S.tpl = {}; store(KP + 'settings', S); b.dataset.sure = ''; b.textContent = 'Put messages back to the starting text'; drawTpl(); flash('Messages reset'); };
 $('s-target').oninput = () => { S.target = num($('s-target').value); store(KP + 'settings', S); };
+document.querySelectorAll('[data-gap]').forEach(i => { i.oninput = () => { S[i.dataset.gap] = num(i.value); store(KP + 'settings', S); }; i.onblur = () => { i.value = gap(i.dataset.gap); }; });
 /* ---------- settings: rates ---------- */
 function drawSettings(){
   let h = `<div class="grid2">
