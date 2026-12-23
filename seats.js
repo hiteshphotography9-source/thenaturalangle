@@ -1,7 +1,7 @@
 /* Seats per batch. Number = people who have signed up (0 to 4). Leave a batch out if the number is not known. */
 (function () {
   var SIGNED = {
-    /* 'Bharatpur 2027-01-17': 2 */
+    'Bikaner + Khichan 2027-01-26': 3
   };
   if (window.__seatsPreview) SIGNED = window.__seatsPreview;
   var MAX = 4, RUN = 3;
