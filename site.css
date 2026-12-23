@@ -124,3 +124,12 @@ body{padding-bottom:calc(80px + env(safe-area-inset-bottom)) !important}
 #amb .eq{display:none}#amb.on .eq{display:flex}#amb .ambi{width:20px;height:20px;flex:none;position:static;opacity:1}#amb.on .ambi{display:none}
 @media (max-width:899px){#amb{left:auto;right:12px}}
 @media (max-width:379px){#tnaNav a{font-size:11px !important;letter-spacing:0 !important}#tnaNav .in{padding-left:2px !important;padding-right:2px !important}}
+
+/* menu: Portfolio on computers, phones keep six tabs and find it in the footer */
+@media (max-width:899px){#tnaNav a[href="Portfolio.html"]{display:none !important}}
+@media (min-width:900px){body #tnaNav .ic{display:none !important}body #tnaNav a{letter-spacing:.12em !important;padding:0 16px !important}
+/* booking bar sits flat on the bottom edge and hides nothing */
+body.tna-cta{padding-bottom:88px !important}
+body.tna-cta .cta{bottom:0 !important;max-width:none !important;padding:14px max(28px,calc(50% - 562px)) !important;background:#13201A !important;border-top:1px solid #2F4A3A !important;box-sizing:border-box}
+body.tna-cta .cta .btn{flex:0 0 260px !important}}
+@media (min-width:900px) and (max-width:1120px){body #tnaNav a{padding:0 11px !important;font-size:16px !important;letter-spacing:.07em !important}}

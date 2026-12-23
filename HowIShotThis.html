@@ -66,8 +66,17 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 button[aria-label^="Search"],button[aria-label="Settings"]{display:none !important}
 a,button{touch-action:manipulation}
 </style>
-<link rel="stylesheet" href="site.css?v=8">
-</head>
+<link rel="stylesheet" href="site.css?v=9">
+<style>@media (max-width:899px){.s #tnaFoot{display:none}.s .closed-ui{bottom:104px !important}.s .sheet{height:478px;padding-bottom:96px;box-sizing:border-box}}
+@media (min-width:900px){
+.s{height:auto !important;overflow:visible !important;padding-top:752px}
+.s .pf,.s .pf.open{left:28px;top:28px;width:calc(52% - 28px);height:700px;border-radius:18px;transform:none}.s .pf.open .sc{opacity:1}
+.s .bar,.s .callout,.s .grab,.s .closed-ui .btn{display:none}
+.s>div[style*="top: 22px"]{left:46px !important;right:auto !important;top:46px !important;width:calc(52% - 64px)}
+.s .closed-ui,.s .closed-ui.hide{left:52px !important;right:auto !important;top:548px;bottom:auto !important;width:calc(52% - 76px);opacity:1}
+.s .sheet,.s .sheet.open{left:calc(52% + 28px);right:28px;top:28px;bottom:auto;height:700px;box-sizing:border-box;transform:none;border-radius:18px;padding:36px 32px;gap:26px;box-shadow:none;justify-content:center}
+.s .sheet>.btn{margin-top:8px !important}.s .sheet p{font-size:26px !important}.s .ex{grid-template-columns:repeat(2,minmax(0,1fr))}.s .ex{flex:none}.s .ex .w2{grid-column:span 1}.s .ex>div{padding:14px 16px}.s .ex span{font-size:13px}.s .ex b{font-size:16px;white-space:normal}
+.s #tnaFoot{margin-top:0}}</style></head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQWHFRJ2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -149,7 +158,7 @@ class Component extends DCLogic {
 
 DC.mount(Component, {"showBreakdown": false}, null);
 </script>
-<script src="app.js?v=1.1.4"></script>
+<script src="app.js?v=1.1.5"></script>
 <script src="site.js?v=7" defer></script>
 </body>
 </html>
