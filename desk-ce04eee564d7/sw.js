@@ -1,5 +1,5 @@
 /* TNA Studio Desk: always opens the newest version when online, the saved copy when offline. Sheet sync calls are never cached. */
-const CACHE = 'tna-desk-v8';
+const CACHE = 'tna-desk-v9';
 const SHELL = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

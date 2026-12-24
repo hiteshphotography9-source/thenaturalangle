@@ -397,7 +397,7 @@ nav.tabs button{position:relative}
 <p class="mini" id="c-state"></p>
 <button type="button" class="ghost" id="c-qr" style="width:100%;margin-top:6px" hidden>Connect your phone with a QR code</button>
 <div class="qrbox" id="qrbox" hidden><div class="qrimg" id="qrimg" aria-label="QR code to connect a phone"></div><p><b>Scan this with your phone camera or Google Lens.</b> Studio Desk opens already connected. Scan only with your own phone: this code holds your key.</p><p class="mini" id="qrleft"></p><button type="button" class="ghost" id="qrhide">Hide code</button></div>
-<p class="mini" style="opacity:.6">App version: 24 Dec, v2.11 (31 December offer, new message texts)</p>
+<p class="mini" style="opacity:.6">App version: 24 Dec, v2.12 (offer line: January slots)</p>
 </section>
 <section aria-labelledby="h-app">
 <h2 id="h-app">App</h2>
@@ -589,7 +589,7 @@ const NEXT = { price: 1, qpage: 2, fu1: 2, final: 3, last: 14, nudge: 3, date: 2
 const GAPS = { dlvDays: 3, rep1: 60, rep2: 180 };
 /* offer line added to the follow-up messages below, up to and including the last day (India time). It goes away by itself after that. */
 const OFFER = { last: '2026-12-31', in: ['qpage','fu1','nudge','revive','final','last'], skip: 'No 31 Dec offer', has: /31(st)?\s*dec/i,
-  en: 'Book by 31 December and get an extra 10% off.', hi: '31 December tak book karte hain toh extra 10% off milega.' };
+  en: 'Book by 31st December for January slots and get an extra 10% off.', hi: 'January slots ke liye 31st December tak book karte hain toh extra 10% off milega.' };
 /* ===== END MESSAGES ===== */
 /* ===== CITIES: add a city here, e.g. { name: 'Goa', travel: 2000 } (travel = charge for shoots outside that city) ===== */
 const CITIES = [ { name: 'Delhi NCR', travel: 1500 } ];
