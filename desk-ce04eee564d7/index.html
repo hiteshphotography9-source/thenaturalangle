@@ -397,7 +397,7 @@ nav.tabs button{position:relative}
 <p class="mini" id="c-state"></p>
 <button type="button" class="ghost" id="c-qr" style="width:100%;margin-top:6px" hidden>Connect your phone with a QR code</button>
 <div class="qrbox" id="qrbox" hidden><div class="qrimg" id="qrimg" aria-label="QR code to connect a phone"></div><p><b>Scan this with your phone camera or Google Lens.</b> Studio Desk opens already connected. Scan only with your own phone: this code holds your key.</p><p class="mini" id="qrleft"></p><button type="button" class="ghost" id="qrhide">Hide code</button></div>
-<p class="mini" style="opacity:.6">App version: 24 Dec, v2.12 (offer line: January slots)</p>
+<p class="mini" style="opacity:.6">App version: 24 Dec, v2.13 (Review received button)</p>
 </section>
 <section aria-labelledby="h-app">
 <h2 id="h-app">App</h2>
@@ -479,6 +479,7 @@ nav.tabs button{position:relative}
 <div><label for="l-shootDate">Shoot date</label><input id="l-shootDate" data-f="shootDate" type="date"></div>
 </div>
 <button type="button" class="ghost sm paid" id="l-paid" hidden>Paid in full</button>
+<button type="button" class="ghost sm paid" id="l-rev" hidden>Review received</button>
 <label for="l-notes">Notes</label><textarea id="l-notes" data-f="notes"></textarea>
 <details><summary>More details</summary>
 <div class="grid2">
@@ -813,7 +814,7 @@ function tplFor(l){
   if (soon(l) && !['Shoot done','Delivered','Lost'].includes(s) && l.confirmed !== l.shootDate) return 'confirm';
   if (CHAT.includes(s)) return nextMsg(l) || 'revive';
   if (s === 'Shoot done') return 'deliver';
-  if (s === 'Delivered') return bal(l) > 0 ? 'balance' : l.reviewAsked || repeatOn(l) || noRep(l) ? 'repeat' : 'review';
+  if (s === 'Delivered') return bal(l) > 0 ? 'balance' : l.reviewAsked || gotRev(l) || repeatOn(l) || noRep(l) ? 'repeat' : 'review';
   return 'nudge';
 }
 /* ---------- photos to deliver, and old clients ---------- */
@@ -822,13 +823,22 @@ const gap = k => num(S[k]) >= 1 ? Math.round(num(S[k])) : GAPS[k];
 const NO_REP = 'No repeat reminder';
 const noRep = l => String(l.notes || '').includes(NO_REP);
 function setNoRep(l, on){ const rest = String(l.notes || '').split('\n').filter(x => x.trim() !== NO_REP).join('\n'); l.notes = on ? (rest ? rest + '\n' : '') + NO_REP : rest; }
+/* "Review received" is also a line in Notes: every device knows it, and the review is never asked for again */
+const GOT_REV = 'Review received', REV_LINE = /(^|\n)[ \t]*Review received[ \t]*(?=\n|\||$)/;
+const gotRev = l => REV_LINE.test(String(l.notes || ''));
+function setGotRev(l, on){ const n = String(l.notes || ''); if (on === gotRev(l)) return;
+  l.notes = on ? (n ? n + '\n' : '') + GOT_REV : n.replace(REV_LINE, '').replace(/^\n/, ''); if (editing === l) $('l-notes').value = l.notes; }
+/* from the card, from "what happened?" or inside the lead: next is the normal old-client reminder */
+function revReceived(l){ l.undo = snap(l); l.undo.rev = 1; const rep = repeatOn(l); delete l.pend; setGotRev(l, true);
+  if (!rep && !noRep(l)) l.nextFU = addDays(gap('rep1'));
+  l.actOn = today(); l.actWhat = 'Review received'; l.updated = Date.now(); saveLeads(); flash(repeatOn(l) ? `Review received. Next message ${fmtShort(repeatOn(l))}` : 'Review received'); }
 /* the day an old client comes back. It lives in Next follow-up, which the sheet already syncs.
    A follow-up left over from before the shoot is not a repeat date. */
 function repeatOn(l){
   if (l.status !== 'Delivered' || noRep(l)) return '';
-  if (l.nextFU && (l.reviewAsked || l.nextFU > (l.shootDate ? plusDays(l.shootDate, 14) : l.dateIn ? plusDays(l.dateIn, 30) : ''))) return l.nextFU;
+  if (l.nextFU && (l.reviewAsked || gotRev(l) || l.nextFU > (l.shootDate ? plusDays(l.shootDate, 14) : l.dateIn ? plusDays(l.dateIn, 30) : ''))) return l.nextFU;
   if (/^\d{4}-\d\d-\d\d$/.test(l.reviewAsked || '')) return plusDays(l.reviewAsked, gap('rep1'));   // review asked before this version
-  if (l.reviewAsked) return plusDays(l.shootDate || l.dateIn || today(), gap('rep1'));
+  if (l.reviewAsked || gotRev(l)) return plusDays(l.shootDate || l.dateIn || today(), gap('rep1'));
   return '';
 }
 function deliverItem(l){
@@ -861,7 +871,7 @@ function workItem(l){
   if (s === 'Delivered' && bal(l) > 0 && (!l.balNext || l.balNext <= t))
     return { kind: 'money', p: 4, tpl: 'balance', why: `${rs(bal(l))} to collect`, act: 'Ask for balance' };
   const rep = repeatOn(l);
-  if (s === 'Delivered' && !l.reviewAsked && !rep && !noRep(l) && (!l.deliveredOn || l.deliveredOn <= addDays(-2)))   // 2 days to look at the photos first
+  if (s === 'Delivered' && !l.reviewAsked && !gotRev(l) && !rep && !noRep(l) && (!l.deliveredOn || l.deliveredOn <= addDays(-2)))   // 2 days to look at the photos first
     return { kind: 'review', p: 5, tpl: 'review', why: 'Ask for a review and referral', act: 'Ask for review' };
   if (rep && rep <= t && !(bal(l) > 0))
     return { kind: 'rep', p: 6, tpl: 'repeat', why: 'Old client, ask about a new shoot', act: 'Send message' };
@@ -932,6 +942,7 @@ function markSent(l, k, what){
 function undoLead(l){ if (!l || !l.undo) return; const u = l.undo; UNDO_KEYS.forEach(k => { if (u[k] === undefined) delete l[k]; else l[k] = u[k]; });
   if ('mark' in u) setMark(l, u.mark);
   if (u.norep) setNoRep(l, false);
+  if (u.rev) setGotRev(l, false);
   if (u.made) { const n = leads.find(x => x.id === u.made); if (n && !n.updated && !n.lastFU) leads = leads.filter(x => x !== n); }   // the new lead goes too, unless you already worked on it
   delete l.undo; l.updated = Date.now(); saveLeads(); }
 
@@ -972,6 +983,7 @@ function pendCard(l, w){
   const how = l.pend.how === 'call' ? 'You called' : 'You opened WhatsApp';
   return `<div class="qi k-pend"><div class="top" data-open="${id}" role="button" tabindex="0"><div><span class="why">Waiting for your update</span><b>${esc(realName(l.name) || l.business || 'No name')}</b><small>${esc(how)} at ${new Date(l.pend.at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}. What happened?</small></div>${badge(l.status || 'New')}</div>
   <div class="outs">${l.pend.k === 'deliver' ? `<button type="button" class="gold sm" data-out="${id}|noreply">Photos sent</button>`
+    : l.pend.k === 'review' ? `<button type="button" class="gold sm" data-out="${id}|noreply">Sent, no reply yet</button><button type="button" class="ghost sm" data-rev="${id}">Review received</button><button type="button" class="ghost sm" data-out="${id}|replied">They replied</button>`
     : l.pend.k === 'repeat' ? `<button type="button" class="gold sm" data-out="${id}|noreply">Sent, no reply yet</button><button type="button" class="ghost sm" data-out="${id}|again">Wants a new shoot</button><button type="button" class="ghost sm" data-out="${id}|replied">They replied</button><button type="button" class="ghost sm" data-out="${id}|later">Not now</button>`
     : `<button type="button" class="gold sm" data-out="${id}|noreply">Sent, no reply yet</button><button type="button" class="ghost sm" data-out="${id}|replied">They replied</button><button type="button" class="ghost sm" data-out="${id}|booked">Booked</button><button type="button" class="ghost sm" data-out="${id}|hold">Not now</button><button type="button" class="ghost sm" data-out="${id}|lost" style="color:var(--red)">Lost</button>`}</div>
   <div class="outs2">${n ? `<a class="ghost sm" data-again="${id}" href="${esc(waUrl(n, fill(w.tpl, l)))}" target="_blank" rel="noopener">Open WhatsApp again</a>` : ''}<button type="button" class="ghost sm" data-out="${id}|cancel">I did not send it</button></div></div>`;
@@ -997,7 +1009,7 @@ function workCard(l, w){
     : `<button type="button" class="ghost sm" data-snooze="${esc(l.id)}|1">Tomorrow</button><button type="button" class="ghost sm" data-snooze="${esc(l.id)}|3">3 days</button><button type="button" class="ghost sm" data-snooze="${esc(l.id)}|7">1 week</button><button type="button" class="ghost sm" data-lost="${esc(l.id)}" style="color:var(--red)">Lost</button>`;
   return `<div class="qi k-${w.kind}"><div class="top" data-open="${esc(l.id)}" role="button" tabindex="0"><div><span class="why">${esc(w.why)}${w.end ? ', all messages sent' : ''}</span><b>${esc(realName(l.name) || l.business || 'No name')}</b>${sub && realName(l.name) ? `<small>${esc(sub)}</small>` : ''}${info.length ? `<small>${esc(info.join(' · '))}</small>` : ''}</div>${badge(l.status || 'New')}</div>
   <div class="qa">${main}<a class="ic" data-call="${esc(l.id)}" data-k="${esc(w.tpl)}" ${tel ? `href="tel:${esc(tel)}"` : 'aria-disabled="true"'} aria-label="Call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><button type="button" class="ic" data-later="${esc(l.id)}" aria-label="Later or other options" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></button></div>
-  <div class="later" id="lt-${esc(l.id)}" hidden>${later}</div></div>`;
+  ${w.kind === 'review' ? `<div class="outs"><button type="button" class="ghost sm" data-rev="${esc(l.id)}">Review received</button></div>` : ''}<div class="later" id="lt-${esc(l.id)}" hidden>${later}</div></div>`;
 }
 function moneyNow(){
   const m = today().slice(0, 7);
@@ -1084,8 +1096,10 @@ document.addEventListener('click', e => {
   if (rp) { const [id, d] = rp.dataset.rep.split('|'); const l = leads.find(x => x.id === id); if (l) { l.undo = snap(l);
     if (d === '0') { setNoRep(l, true); l.undo.norep = 1; l.nextFU = ''; l.actWhat = 'Will not ask again'; } else { l.nextFU = addDays(+d); l.actWhat = 'Ask again ' + fmtShort(l.nextFU); }
     l.actOn = today(); l.updated = Date.now(); saveLeads(); flash(l.actWhat); renderHome(); renderLeads(); } return; }
+  const rv = e.target.closest('[data-rev]');
+  if (rv) { const l = leads.find(x => x.id === rv.dataset.rev); if (l) { revReceived(l); if (editing === l) drawLeadBits(); renderHome(); renderLeads(); } return; }
   const sk = e.target.closest('[data-skip]');
-  if (sk) { const l = leads.find(x => x.id === sk.dataset.skip); if (l) { l.undo = snap(l); l.reviewAsked = 'skip'; if (l.status === 'Delivered') l.nextFU = addDays(gap('rep1')); l.actOn = today(); l.actWhat = 'Review skipped'; saveLeads(); renderHome(); } return; }
+  if (sk) { const l = leads.find(x => x.id === sk.dataset.skip); if (l) { l.undo = snap(l); l.reviewAsked = 'skip'; if (l.status === 'Delivered') l.nextFU = addDays(gap('rep1')); l.actOn = today(); l.actWhat = 'Review skipped'; l.updated = Date.now(); saveLeads(); renderHome(); } return; }
   const cf = e.target.closest('[data-conf]');
   if (cf) { const l = leads.find(x => x.id === cf.dataset.conf); if (l) { l.undo = snap(l); l.confirmed = l.shootDate; l.actOn = today(); l.actWhat = 'Shoot confirmed'; saveLeads(); renderHome(); } return; }
   const ls = e.target.closest('[data-lost]');
@@ -1138,6 +1152,7 @@ function drawLeadBits(){
   setLink($('l-call'), telNum(l.phone) ? 'tel:' + telNum(l.phone) : '');
   drawMsg();
   $('l-paid').hidden = !(num(l.amount) && bal(l) > 0 && ['Advance paid','Shoot done','Delivered'].includes(l.status));
+  $('l-rev').hidden = l.status !== 'Delivered'; $('l-rev').textContent = gotRev(l) ? 'Review received ✓ (tap to undo)' : 'Review received'; $('l-rev').setAttribute('aria-pressed', gotRev(l));
   $('l-paid').textContent = `Paid in full (${rs(num(l.amount))})`;
   drawLost();
   if (typeof drawLeadBills === 'function') drawLeadBills();
@@ -1210,6 +1225,9 @@ let offerWas = offerLive();
 function offerTick(){ if (offerLive() === offerWas) return; offerWas = offerLive(); renderHome(); renderLeads(); if (editing) drawLeadBits(); if (tab === 'set') offerNote(); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) offerTick(); }); addEventListener('focus', offerTick); setInterval(offerTick, 20000);
 $('l-msgcp').onclick = async () => { try { await navigator.clipboard.writeText($('l-msg').textContent); flash('Message copied'); } catch(e) { const rg = document.createRange(); rg.selectNodeContents($('l-msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); flash('Text selected, now copy it'); } };
+$('l-rev').onclick = () => { const l = editing; if (!l) return;
+  if (!gotRev(l)) revReceived(l); else if (l.undo && l.undo.rev) { undoLead(l); flash('Undone'); } else { setGotRev(l, false); l.updated = Date.now(); saveLeads(); flash('Removed'); }
+  $('l-nextFU').value = l.nextFU || ''; $('l-notes').value = l.notes || ''; drawLeadBits(); renderHome(); renderLeads(); };
 $('l-paid').onclick = () => { if (!editing) return; editing.undo = snap(editing); editing.advance = num(editing.amount); if (!editing.advanceOn) editing.advanceOn = today(); editing.actOn = today(); editing.actWhat = 'Paid in full'; editing.updated = Date.now(); $('l-advance').value = editing.advance; saveLeads(); drawLeadBits(); flash('Marked paid in full'); };
 function phoneFrom(t){ const m = String(t || '').replace(/[\s().-]/g, '').match(/(?:\+?91|0)?([6-9]\d{9})(?!\d)/); return m ? m[1] : ''; }
 $('l-paste').onclick = async () => {
