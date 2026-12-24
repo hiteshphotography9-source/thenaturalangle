@@ -397,7 +397,7 @@ nav.tabs button{position:relative}
 <p class="mini" id="c-state"></p>
 <button type="button" class="ghost" id="c-qr" style="width:100%;margin-top:6px" hidden>Connect your phone with a QR code</button>
 <div class="qrbox" id="qrbox" hidden><div class="qrimg" id="qrimg" aria-label="QR code to connect a phone"></div><p><b>Scan this with your phone camera or Google Lens.</b> Studio Desk opens already connected. Scan only with your own phone: this code holds your key.</p><p class="mini" id="qrleft"></p><button type="button" class="ghost" id="qrhide">Hide code</button></div>
-<p class="mini" style="opacity:.6">App version: 23 Dec, v2.10 (your change stays, also with two copies open)</p>
+<p class="mini" style="opacity:.6">App version: 24 Dec, v2.11 (31 December offer, new message texts)</p>
 </section>
 <section aria-labelledby="h-app">
 <h2 id="h-app">App</h2>
@@ -415,6 +415,7 @@ nav.tabs button{position:relative}
 <section aria-labelledby="h-tpl">
 <h2 id="h-tpl">Messages</h2>
 <p class="hint" style="margin-top:0">Words in curly brackets fill in by themselves: {hi} greeting, {property}, {amount}, {balance}, {date}, {link} quote page, {site} portfolio page, {review} review link for that client, {me}, {brand}.</p>
+<p class="hint" id="offernote" hidden></p>
 <div id="tplbody"></div>
 <button type="button" class="ghost" id="tplreset" style="width:100%;margin-top:12px">Put messages back to the starting text</button>
 </section>
@@ -461,7 +462,7 @@ nav.tabs button{position:relative}
 <span class="lbl">Message to send</span>
 <div class="msgs" id="l-msgs"></div>
 <pre id="l-msg" aria-label="Message preview" style="margin:8px 0"></pre>
-<div class="btnrow"><a class="gold sm" id="l-msgwa" target="_blank" rel="noopener" href="#">Send this on WhatsApp</a><button type="button" class="ghost sm" id="l-msgcp">Copy</button></div>
+<div class="btnrow"><a class="gold sm" id="l-msgwa" target="_blank" rel="noopener" href="#">Send this on WhatsApp</a><button type="button" class="ghost sm" id="l-msgcp">Copy</button><button type="button" class="ghost sm" id="l-offer" hidden></button></div>
 <span class="lbl">Status</span>
 <div class="seg" id="l-status"></div>
 <div class="lostbox" id="l-lostbox" hidden>
@@ -571,21 +572,24 @@ const TPL = {
   price:   ['Price + link', '{hi}\n\nThanks for your enquiry. You can check the shoot price for your property here: {link}\n\nShare the property type and the number of rooms or BHK, and I will send you the final quote.\n\n{me}\n{brand}'],
   qpage:   ['Saw price', '{hi}\n\nYou checked the shoot price for {property} ({amount}). Happy to answer any questions. If you want to fix a date, just share a day and I will hold the slot for you.\n\n{me}\n{brand}'],
   fu1:     ['Follow-up', '{hi}\n\nI had sent you the quote for the {property} shoot ({amount}). Have you decided on a date? Share a day that suits you and I will block the slot.\n\n{me}\n{brand}'],
-  final:   ['Final reminder', '{hi}\n\n{Property} ke shoot ke baare mein yeh final reminder hai. Agar shoot karwana hai toh koi ek din bata dijiye, main date hold kar dunga. Rate ya package par koi sawal ho toh yahin pooch lijiye.\n\n{me}\n{brand}'],
-  last:    ['Closing message', '{hi}\n\nLagta hai abhi shoot ka plan nahi hai, isliye main {property} ki enquiry abhi ke liye close kar raha hoon. Jab bhi photos ki zaroorat ho, yahin message kar dijiye. Mera kaam yahan dekh sakte hain: {site}\n\n{me}\n{brand}'],
+  final:   ['Final reminder', '{hi}\n\nThis is the final reminder for the {property} shoot. Guests see your photos first, and then they decide to book.\n\nShould I hold a weekday or a weekend for you? Bas ek word mein reply kar dijiye, and I will share the available dates.\n\n{me}\n{brand}'],
+  last:    ['Closing message', '{hi}\n\nLagta hai abhi shoot ka plan nahi hai, so I am closing the enquiry for {property} for now.\n\nIf you still want the shoot, just reply YES and I will share the available dates. You can see my work here: {site}\n\n{me}\n{brand}'],
   nudge:   ['Check in', '{hi}\n\nFollowing up on the {property} shoot. Should I hold a date for you?\n\n{me}\n{brand}'],
   date:    ['Fix date', '{hi}\n\nThank you for the advance. Let us fix the date for the {property} shoot. Which day works best for you?\n\n{me}\n{brand}'],
   confirm: ['Confirm shoot', '{hi}\n\nThe {property} shoot is confirmed for {date}. Could you share the location pin and the number of the person at the property on the day? Please keep the rooms ready before the shoot: beds made, lights on, extra items cleared.\n\n{me}\n{brand}'],
   balance: ['Balance', '{hi}\n\nThank you for the {property} shoot. The balance payment of {balance} is pending. Please send it whenever convenient.\n\n{me}\n{brand}'],
   review:  ['Review ask', '{hi}\n\nHope you liked the photos. Could you share a quick review here? It takes about 1 minute: {review}\n\nIf the new photos brought more bookings or enquiries, please mention that too. And if you know any property owner who needs a shoot, please share my number.\n\n{me}\n{brand}'],
-  deliver: ['Photos ready', '{hi}\n\n{Property} ke edited photos taiyaar hain. Folder ka link main agle message mein bhej raha hoon.\n\n{baaki}\n\nKuch poochhna ho toh yahin message kar dijiye.\n\n{me}\n{brand}'],
-  repeat:  ['Old client', '{hi}\n\nUmmeed hai {property} ke photos achhe se kaam aa rahe hain. Naye room, nayi property ya naye season ke liye fresh photos chahiye hon toh bata dijiye, main price aur available dates bhej dunga.\n\nAur agar aapke jaanne mein kisi hotel ya Airbnb owner ko shoot chahiye, toh mera number share kar dijiye.\n\n{me}\n{brand}'],
+  deliver: ['Photos ready', '{hi}\n\nGood news, the edited photos of {property} are ready. Folder ka link main next message mein bhej raha hoon.\n\nPlease update your listing with them first, kyunki guests sabse pehle wahi dekhte hain.\n\n{baaki}\n\nIf you have any questions, just message me here.\n\n{me}\n{brand}'],
+  repeat:  ['Old client', '{hi}\n\nHope the photos of {property} are working well for you.\n\nHas anything changed since the shoot, like a new room, new furniture or a new property? Bas ek message kar dijiye, and I will send you the price and available dates.\n\n{me}\n{brand}'],
   revive:  ['Check-in (cold lead)', '{hi}\n\nChecking in on the photos for {property}. Are you still planning the shoot? If yes, share a day and I will hold the slot. Some recent work: {site}\n\n{me}\n{brand}']
 };
 /* days to the next follow-up after each message is sent */
 const NEXT = { price: 1, qpage: 2, fu1: 2, final: 3, last: 14, nudge: 3, date: 2, revive: 4 };
 /* reminder gaps in days, also in Settings > Reminders: photos due after the shoot, first ask to an old client after the review ask, then again every */
 const GAPS = { dlvDays: 3, rep1: 60, rep2: 180 };
+/* offer line added to the follow-up messages below, up to and including the last day (India time). It goes away by itself after that. */
+const OFFER = { last: '2026-12-31', in: ['qpage','fu1','nudge','revive','final','last'], skip: 'No 31 Dec offer', has: /31(st)?\s*dec/i,
+  en: 'Book by 31 December and get an extra 10% off.', hi: '31 December tak book karte hain toh extra 10% off milega.' };
 /* ===== END MESSAGES ===== */
 /* ===== CITIES: add a city here, e.g. { name: 'Goa', travel: 2000 } (travel = charge for shoots outside that city) ===== */
 const CITIES = [ { name: 'Delhi NCR', travel: 1500 } ];
@@ -743,12 +747,24 @@ function reviewLink(l){ const q = []; if (l.id) q.push('l=' + encodeURIComponent
 /* an older edited Review message without {review}: add the link line before the signature */
 const tplTextFor = k => { const t = tplText(k); if (k !== 'review' || /\{review\}/i.test(t)) return t;
   const at = t.indexOf('\n\n{me}'); const line = '\n\nReview link (1 minute): {review}'; return at >= 0 ? t.slice(0, at) + line + t.slice(at) : t + line; };
+const HINDI = /\b(hai|hain|aap|aapk[aei]|toh|nahi|mein|dijiye|kar)\b|[\u0900-\u097f]/i, inHindi = s => HINDI.test(s) && !/\b(the|you|your|is|are|will|and|for)\b/i.test(s);   // a few Hindi words in an English message do not count
+/* the offer: added when a message is made, never saved into your own texts. Not for clients who paid, and a line in Notes leaves it out for one lead */
+const offerEnd = Date.parse(OFFER.last + 'T23:59:59.999+05:30'), offerLive = () => Date.now() <= offerEnd;
+const noOffer = l => String(l.notes || '').includes(OFFER.skip);
+const offerFits = (k, l) => offerLive() && OFFER.in.includes(k) && !num(l.advance) && !['Advance paid','Shoot done','Delivered'].includes(l.status);
+function setNoOffer(l, on){ const rest = String(l.notes || '').split('\n').filter(x => x.trim() !== OFFER.skip).join('\n'); l.notes = on ? (rest ? rest + '\n' : '') + OFFER.skip : rest; }
+function withOffer(t){
+  if (OFFER.has.test(t)) return t;   // you already wrote it yourself
+  const line = inHindi(t) ? OFFER.hi : OFFER.en;
+  let at = t.search(/\s*\n\s*\{(me|brand)\}/i); if (at < 0 && S.name) at = t.lastIndexOf('\n' + S.name);
+  return at >= 0 ? t.slice(0, at).trimEnd() + '\n\n' + line + '\n\n' + t.slice(at).trimStart() : t.trimEnd() + '\n\n' + line; }
 function fill(k, l){
   const n = firstName(l), prop = (l.business || '').trim();
-  const v = { hi: n ? `Namaste ${n} ji,` : 'Namaste,', property: prop || (['final','last','deliver','repeat'].includes(k) ? 'aapki property' : 'your property'), baaki: bal(l) > 0 ? `Balance payment ${rs(bal(l))} baaki hai. Jab convenient ho, bhej dijiye.` : '', amount: num(l.amount) ? rs(num(l.amount)) : '',
+  const v = { hi: n ? `Namaste ${n} ji,` : 'Namaste,', property: prop || (['final','last','deliver','repeat'].includes(k) && inHindi(tplText(k)) ? 'aapki property' : 'your property'), baaki: bal(l) > 0 ? `Balance payment ${rs(bal(l))} baaki hai. Jab convenient ho, bhej dijiye.` : '', amount: num(l.amount) ? rs(num(l.amount)) : '',
     balance: rs(bal(l)), date: l.shootDate ? fmtDate(l.shootDate) : 'the shoot day', link: LINKS.quote, site: LINKS.site, review: reviewLink(l), me: S.name, brand: S.brand };
-  return tplTextFor(k).replace(/\{(\w+)\}/g, (m, w) => { const key = w.toLowerCase(); if (!(key in v)) return m; const s = String(v[key]); return w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase() ? cap(s) : s; })
-    .replace(/[ \t]*\(\s*\)/g, '').replace(/\n{3,}/g, '\n\n');
+  const text = tplTextFor(k);
+  return (offerFits(k, l) && !noOffer(l) ? withOffer(text) : text).replace(/\{(\w+)\}/g, (m, w) => { const key = w.toLowerCase(); if (!(key in v)) return m; const s = String(v[key]); return w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase() ? cap(s) : s; })
+    .replace(/\bthe your property\b/g, 'your property').replace(/[ \t]*\(\s*\)/g, '').replace(/\n{3,}/g, '\n\n');
 }
 const soon = l => l.shootDate && (l.shootDate === today() || l.shootDate === addDays(1));
 /* ---------- follow-up steps: first message > final reminder > closing message, never the same one again ----------
@@ -1184,9 +1200,15 @@ function drawMsg(){
   const n = waNum(l.phone);
   setLink($('l-msgwa'), n ? waUrl(n, t) : '');
   $('l-msgwa').textContent = n ? 'Send this on WhatsApp' : 'Add a number to send';
+  $('l-offer').hidden = !offerFits(msgK, l) || OFFER.has.test(tplText(msgK)); $('l-offer').textContent = noOffer(l) ? 'Add 10% offer' : 'Leave out 10% offer';
 }
 $('l-msgs').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { msgK = b.dataset.m; drawMsg(); } };
 $('l-msgwa').onclick = () => { if (!editing) return; markSent(editing, msgK, TPL[msgK][0] + ' sent'); $('l-nextFU').value = editing.nextFU || ''; setTimeout(() => { if (editing) drawLeadBits(); renderHome(); renderLeads(); }, 300); flash(editing.nextFU && NEXT[msgK] != null ? `Sent. Next follow-up ${fmtShort(editing.nextFU)}` : 'Sent'); };
+$('l-offer').onclick = () => { const l = editing; if (!l) return; const off = !noOffer(l); setNoOffer(l, off); $('l-notes').value = l.notes; l.updated = Date.now(); saveLeads(); drawLeadBits(); renderHome(); renderLeads(); flash(off ? '10% offer left out for this lead' : '10% offer is back in the message'); };
+/* a page left open past the last day: make the messages again without the offer */
+let offerWas = offerLive();
+function offerTick(){ if (offerLive() === offerWas) return; offerWas = offerLive(); renderHome(); renderLeads(); if (editing) drawLeadBits(); if (tab === 'set') offerNote(); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) offerTick(); }); addEventListener('focus', offerTick); setInterval(offerTick, 20000);
 $('l-msgcp').onclick = async () => { try { await navigator.clipboard.writeText($('l-msg').textContent); flash('Message copied'); } catch(e) { const rg = document.createRange(); rg.selectNodeContents($('l-msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); flash('Text selected, now copy it'); } };
 $('l-paid').onclick = () => { if (!editing) return; editing.undo = snap(editing); editing.advance = num(editing.amount); if (!editing.advanceOn) editing.advanceOn = today(); editing.actOn = today(); editing.actWhat = 'Paid in full'; editing.updated = Date.now(); $('l-advance').value = editing.advance; saveLeads(); drawLeadBits(); flash('Marked paid in full'); };
 function phoneFrom(t){ const m = String(t || '').replace(/[\s().-]/g, '').match(/(?:\+?91|0)?([6-9]\d{9})(?!\d)/); return m ? m[1] : ''; }
@@ -1395,7 +1417,10 @@ function buildSheet(no){
 }
 
 
+function offerNote(){ $('offernote').hidden = !offerLive();
+  $('offernote').textContent = `Until 31 December these messages also get one more line: ${OFFER.in.map(k => TPL[k][0]).join(', ')}. "${OFFER.en}" A message you wrote yourself in Hindi gets: "${OFFER.hi}" Clients who paid an advance do not get it. To leave it out for one client, open the lead and tap "Leave out 10% offer".`; }
 function drawTpl(){
+  offerNote();
   $('tplbody').innerHTML = Object.entries(TPL).map(([k, [name]]) => `<div class="tplbox"><b>${esc(name)}</b><textarea data-tpl="${k}" aria-label="${esc(name)} message">${esc(tplText(k))}</textarea></div>`).join('');
   $('s-target').value = S.target || '';
   document.querySelectorAll('[data-gap]').forEach(i => { i.value = gap(i.dataset.gap); });
