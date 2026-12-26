@@ -746,6 +746,14 @@ addEventListener('popstate', (ev) => {
   const st = ev.state || {}; S.tab = st.tab || 'tours'; S.sel = st.sel || null; draw(); scrollTo(0, 0);
 });
 
+// ?tour=<id> (a tap in the home screen widget) opens that tour once
+let want = new URLSearchParams(location.search).get('tour');
+function jump() {
+  if (!want || !S.db || !S.db.tours.some((t) => t.id === want)) return;
+  const id = want; want = null; try { history.replaceState(null, '', location.pathname + location.hash); } catch { /* fine without it */ }
+  go('tours', id);
+}
+
 /* forms */
 const commas = (v) => { const s = String(v ?? '').replace(/[^\d]/g, ''); return s ? inr(Number(s)).slice(1) : ''; };
 const amountBox = (id, label, v, extra) => `<div class="f"><label for="${id}">${label}</label><input class="amount" id="${id}" inputmode="numeric" autocomplete="off" placeholder="₹" value="${v === '' || v === undefined || v === null ? '' : commas(v)}">${extra || ''}</div>`;
@@ -987,6 +995,7 @@ const load = async (quiet) => {
     keepBase(); derive();
     if (seen() === null) markSeen(); // first time on this phone: nothing is "new" yet
     if (!quiet || JSON.stringify(S.base) !== before || S.tab !== 'x') { if (!$('dlg').open) draw(); }
+    jump();
   } catch (x) {
     if (x.net) S.net = false;
     if (x.gone) { S.db = null; STORE.put('cache', null); }
@@ -1001,6 +1010,7 @@ const load = async (quiet) => {
   if (c && c.base) { S.base = c.base; S.names = c.names; S.role = c.role; S.at = c.at; derive(); draw(); }
 }
 if (history.state) hist('replaceState', null);
+jump();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && STORE.live) load(true); });
 addEventListener('online', () => load(true));
 addEventListener('hashchange', () => { if (STORE.live) location.reload(); }); // another private link opened in the same tab
