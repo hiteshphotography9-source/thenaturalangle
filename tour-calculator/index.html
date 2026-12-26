@@ -150,6 +150,7 @@ dialog h2{font-size:27px}
 .end{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:var(--panel);padding:10px 0 18px;margin-bottom:-18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:10px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));pointer-events:none;background:var(--ink);color:#16241c;font-weight:600;border-radius:12px;padding:12px 18px;max-width:calc(100vw - 32px);z-index:5}
 .wait{padding:80px 16px;text-align:center}
+.lock{max-width:460px;margin:0 auto;padding-top:48px;text-align:left}.lock h2{margin-bottom:8px}.lock .f{margin:22px 0 8px}.lock .btn{width:100%}
 @media(min-width:900px){
  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:start}
  .back{display:none}
@@ -472,6 +473,8 @@ const STORE = (() => {
     live: true,
     get(n) { try { return JSON.parse(localStorage.getItem(box() + n)); } catch { return null; } },
     put(n, v) { try { v === null ? localStorage.removeItem(box() + n) : localStorage.setItem(box() + n, JSON.stringify(v)); return true; } catch { return false; } },
+    // the link, or only its last part, as pasted into the box: opens it here and remembers it on this phone
+    unlock(text) { const m = /(?:^|#)([a-z0-9]{40})(?![a-z0-9])/.exec(String(text).trim()); if (m) { if (location.hash === '#' + m[1]) location.reload(); else location.hash = m[1]; } return !!m; },
     async load() { if (!key()) throw Object.assign(new Error('This page opens only from your own private link.'), { gone: true }); const r = await call(); return { base: r.db, role: r.role, names: r.names }; },
     async send(item) { return (await call(item.act)).db; }
   };
@@ -1000,10 +1003,21 @@ const load = async (quiet) => {
     if (x.net) S.net = false;
     if (x.gone) { S.db = null; STORE.put('cache', null); }
     if (S.db) { strips(); if (!x.net) toast(x.message); return; }
+    if (x.gone && STORE.unlock) { locked(x.message); return; }
     $('main').innerHTML = `<div class="wait"><p>${esc(x.message)}</p><p style="margin-top:18px"><button class="btn" id="again">Try again</button></p></div>`; $('dock').hidden = true; $('again').onclick = () => load(); return;
   }
   if (waiting().length) { await flush(); if (!$('dlg').open) draw(); }
 };
+// No link on this phone yet, or an old one: a box to paste it into
+function locked(why) {
+  if ($('lock')) return; // keep what is being typed
+  $('dock').hidden = true; $('strips').innerHTML = '';
+  $('main').innerHTML = `<form class="wait lock" id="lock"><h2>Paste your private link</h2><p>${esc(why)} Paste it here one time, and this phone will remember it.</p>
+    <div class="f"><label for="f-link">Your private link</label><input id="f-link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://thenaturalangle.com/tour-calculator/#..."></div>
+    <p class="err" id="lockerr" role="alert"></p><button class="btn main">Open Tour Calculator</button></form>`;
+  $('lock').onsubmit = (ev) => { ev.preventDefault(); if (!STORE.unlock($('f-link').value)) $('lockerr').textContent = 'That is not the full link. Copy the whole link, up to its last letter'; };
+  $('f-link').addEventListener('paste', () => setTimeout(() => STORE.unlock($('f-link').value), 0));
+}
 // Open at once with what this phone saw last, then bring in what is new.
 {
   const c = STORE.get('cache'); S.q = STORE.get('q') || [];
