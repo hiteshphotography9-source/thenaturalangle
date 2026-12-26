@@ -242,7 +242,7 @@ details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px
 .money button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .money span{display:block;color:var(--mute);font-size:13px;line-height:1.3}.money b{display:block;font:500 clamp(17px,4.6vw,26px)/1.2 var(--disp);font-size:clamp(13px,17cqi,26px);color:var(--hi);margin:4px 0 2px;white-space:nowrap}
 .money .c b{color:var(--ok)}
-.tgt{margin-top:12px}.tgt .pbar{margin:6px 0 0;height:8px}.tgt p{margin:0;font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:10px}
+.adsl{display:block;width:100%;margin-top:12px;text-align:left;min-height:48px;border:1px solid var(--line);border-radius:4px;background:var(--tint);color:var(--ink);padding:10px 12px;font:15px var(--body);cursor:pointer}.adsl[hidden]{display:none}.adsl span{display:block;font-size:13px;color:var(--soft);margin-top:2px}.tgt{margin-top:12px}.tgt .pbar{margin:6px 0 0;height:8px}.tgt p{margin:0;font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:10px}
 .msgs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.msgs .chip{flex:none;min-height:44px;font-size:15px}
 .paid{margin-top:8px;width:100%}
 nav.tabs button{position:relative}
@@ -293,6 +293,7 @@ nav.tabs button{position:relative}
 <h2 id="h-money">Money</h2>
 <div class="money" id="money"></div>
 <div class="tgt" id="tgt" hidden></div>
+<button type="button" class="adsl" id="adsl" data-pf="@ads" hidden></button>
 <span class="lbl">Leads by status (tap to open)</span>
 <div class="filters" id="pipe"></div>
 <details style="margin-top:6px"><summary>This month in detail</summary><div class="stats" id="stats" style="margin-top:6px"></div></details>
@@ -397,7 +398,7 @@ nav.tabs button{position:relative}
 <p class="mini" id="c-state"></p>
 <button type="button" class="ghost" id="c-qr" style="width:100%;margin-top:6px" hidden>Connect your phone with a QR code</button>
 <div class="qrbox" id="qrbox" hidden><div class="qrimg" id="qrimg" aria-label="QR code to connect a phone"></div><p><b>Scan this with your phone camera or Google Lens.</b> Studio Desk opens already connected. Scan only with your own phone: this code holds your key.</p><p class="mini" id="qrleft"></p><button type="button" class="ghost" id="qrhide">Hide code</button></div>
-<p class="mini" style="opacity:.6">App version: 24 Dec, v2.13 (Review received button)</p>
+<p class="mini" style="opacity:.6">App version: 26 Dec, v2.14 (Meta ad spend from the sheet)</p>
 </section>
 <section aria-labelledby="h-app">
 <h2 id="h-app">App</h2>
@@ -1024,8 +1025,16 @@ const SPECIAL = {
   '@coll': ['To collect', l => ['Advance paid','Shoot done','Delivered'].includes(l.status) && bal(l) > 0],
   '@book': ['Booked this month', l => moneyNow().booked.includes(l)],
   '@qm': ['Quoted this month', l => num(l.amount) && monthOf(l.quotedOn || l.dateIn) === today().slice(0, 7)],
+  '@ads': ['Booked from Meta ads', l => fromAds(l)],
   '@am': ['Advance this month', l => num(l.advance) && monthOf(l.advanceOn || l.dateIn) === today().slice(0, 7)]
 };
+/* Meta ad spend: the newest running total from the sheet's "Ad spend" tab, kept on this phone only (never in this file) */
+const fromAds = l => ['Advance paid','Shoot done','Delivered'].includes(l.status) && /meta/i.test(l.source || '');
+function adsLine(ad, list){
+  if (!ad || !(num(ad.total) > 0)) return null;
+  const n = list.filter(fromAds).length, per = n ? rs(num(ad.total) / n) : '';
+  return { top: `Meta ads so far ${rs(num(ad.total))}${per ? ` · ${per} per booked shoot` : ''} ›`, sub: `${n} shoot${n === 1 ? '' : 's'} booked from ads${ad.on ? ` · total up to ${fmtShort(ad.on)}` : ''}` };
+}
 const inFilter = (l, f) => f === 'All' ? true : f === 'Open' ? !CLOSED.includes(l.status) : SPECIAL[f] ? SPECIAL[f][1](l) : l.status === f;
 function renderHome(){
   const work = todayWork(), done = leads.filter(l => l.actOn === today());
@@ -1050,6 +1059,9 @@ function renderHome(){
   const tg = num(S.target), bk = mn.sum(mn.booked, l => num(l.amount));
   $('tgt').hidden = !tg;
   if (tg) $('tgt').innerHTML = `<p><span>Month target ${rs(tg)}</span><span>${Math.min(100, Math.round(bk / tg * 100))}%</span></p><div class="pbar"><i style="width:${Math.min(100, bk / tg * 100)}%"></i></div>`;
+  const al = adsLine(load(KP + 'ads', null), leads);
+  $('adsl').hidden = !al;
+  if (al) $('adsl').innerHTML = `${esc(al.top)}<span>${esc(al.sub)}</span>`;
   const m = today().slice(0, 7);
   const q = leads.filter(l => num(l.amount) && monthOf(l.quotedOn || l.dateIn) === m);
   const a = leads.filter(l => num(l.advance) && monthOf(l.advanceOn || l.dateIn) === m);
@@ -1069,7 +1081,7 @@ function renderHome(){
 }
 $('h-new').onclick = () => { newQuote(); show('quote'); };
 const openFilter = e => { const b = e.target.closest('[data-pf]'); if (b) { filter = b.dataset.pf; $('search').value = ''; show('leads'); scrollTo(0, 0); } };
-$('pipe').onclick = openFilter; $('stats').onclick = openFilter; $('money').onclick = openFilter;
+$('pipe').onclick = openFilter; $('stats').onclick = openFilter; $('money').onclick = openFilter; $('adsl').onclick = openFilter;
 document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]'); if (o && !e.target.closest('[data-send],[data-later]')) { openLead(o.dataset.open); return; }
   const s = e.target.closest('[data-send]');
@@ -1650,6 +1662,7 @@ async function sync(quiet){
     drawSync('Getting leads from the sheet…');
     const r = await jsonp({ action: 'list' });
     if (!r || !r.ok) throw new Error(r && r.error === 'key' ? 'key' : 'list');
+    if (r.ads && num(r.ads.total) > 0) store(KP + 'ads', { total: num(r.ads.total), on: /^\d{4}-\d{2}-\d{2}$/.test(r.ads.on || '') ? r.ads.on : '' });   // a script without the Ad spend tab sends none: keep what we had
     pullLeads();   // another copy may have saved something while the sheet was answering
     const byId = new Map(leads.map(l => [l.id, l]));
     const fresh = [], merged = [], snapNow = {}, sheetFp = sl => { const o = {}; SYNC_FIELDS.forEach(k => o[k] = sl[k] == null ? '' : sl[k]); if (o.amount === 0) o.amount = ''; if (o.advance === 0) o.advance = ''; return fp(o); };
