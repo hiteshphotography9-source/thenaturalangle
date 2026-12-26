@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tour Calculator</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#10291e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#10291e;--panel:#173729;--lift:#1f4635;--rule:#3a604d;--ink:#f6eedc;--soft:#cfd3c0;--mute:#a9b8a6;--gold:#e0b95c;--gold-ink:#1d1a0c;--spend:#f19a78;--bad:#ffb0a0;
+--disp:"Newsreader",Georgia,serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--body);overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.08;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.btn{min-height:50px;padding:0 20px;border-radius:12px;font-weight:600;font-size:18px;text-align:center;border:1.5px solid var(--gold);color:var(--gold)}
+.btn.main{background:var(--gold);color:var(--gold-ink)}
+.btn.small{min-height:44px;font-size:16px;padding:0 14px;border-color:var(--rule);color:var(--ink);font-weight:500}
+.btn[disabled]{opacity:.55;cursor:default}
+.mute{color:var(--mute)}.gold{color:var(--gold)}.spend{color:var(--spend)}
+
+/* preview strip */
+.pv{background:#0a1c14;border-bottom:1px solid var(--rule)}
+.pv .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-top:10px;padding-bottom:10px}
+.pv p{font-size:15px;color:var(--soft);flex:1 1 190px}
+.seg{display:flex;border:1.5px solid var(--gold);border-radius:12px;overflow:hidden;flex:1 1 230px;max-width:360px}
+.seg button{flex:1;min-height:44px;text-align:center;font-weight:600;color:var(--gold);font-size:16px}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--gold-ink)}
+
+header .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:22px;padding-bottom:14px}
+h1{font-size:clamp(28px,8.4vw,34px);white-space:nowrap;flex:none}
+@media(max-width:430px){.who span{display:none}}h1 em{color:var(--gold);font-weight:600}
+.who{font-size:15px;color:var(--mute);text-align:end;line-height:1.3}
+nav{border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:26px}
+nav button{min-height:48px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--gold)}
+
+/* the summary: a small ledger that adds up */
+.ledger{padding:22px 0 6px}
+.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fig b{display:block;font-family:var(--disp);font-size:clamp(30px,9.4vw,46px);line-height:1.05;font-weight:700;letter-spacing:-.01em}
+.fig span{font-size:16px;color:var(--soft)}
+.sum{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:16px;padding-top:12px;border-top:2px solid var(--ink)}
+.sum b{font-size:24px;font-weight:700;white-space:nowrap}
+.note{font-size:14.5px;color:var(--mute);margin-top:4px}
+.bar{height:16px;border-radius:5px;background:repeating-linear-gradient(135deg,#2b5341 0 6px,#214434 6px 12px);overflow:hidden;margin:20px 0 8px}
+.bar i{display:block;height:100%;background:var(--gold)}
+.keys{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:16px}
+.keys b{font-weight:600;white-space:nowrap}
+
+.cols{display:block;padding-bottom:120px}
+.sec{font-family:var(--body);font-size:16px;font-weight:600;color:var(--mute);padding:26px 0 6px}
+.tour{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;padding:14px 0;border-top:1px solid var(--rule)}
+.tour h3{font-size:22px;overflow-wrap:anywhere}
+.tour .d{font-size:15.5px;color:var(--soft)}
+.tour .r{text-align:end;white-space:nowrap;font-size:19px;font-weight:600;line-height:1.3}
+.tour .r small{font-size:14.5px;font-weight:400;color:var(--mute)}
+.tour .r .spend{font-size:17px}
+.tour.off h3{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}
+.tour .bar{grid-column:1/-1;height:7px;margin:8px 0 0}
+.tour[aria-current=true]{background:var(--panel);margin:0 -12px;padding-left:12px;padding-right:12px;width:calc(100% + 24px);border-radius:10px;border-color:transparent}
+
+.back{min-height:48px;color:var(--gold);font-weight:600}
+.detail h2{font-size:34px;margin-top:2px}
+.detail .when{color:var(--soft);margin-top:6px}
+.price{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px;color:var(--soft)}
+.price b{font-size:22px;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:16px 0 0;background:var(--panel);border-radius:14px;padding:14px 16px}
+.facts div span{display:block;font-size:14.5px;color:var(--mute)}
+.facts div b{font-weight:600}
+.facts .full{grid-column:1/-1}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.acts .btn{flex:1 1 150px}
+.bk{background:var(--panel);border-radius:14px;padding:14px 16px;margin-top:10px}
+.bk .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:600}
+.bk .keys{margin-top:6px}
+.bk .bar{height:7px;margin:10px 0 0}
+.bk .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bk .row .btn{flex:1 1 90px}
+.bk.off{opacity:.8}
+
+.h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:12px 0;border-top:1px solid var(--rule)}
+.h b{font-weight:600}
+.h .amt{font-weight:600;white-space:nowrap;text-align:end}
+.h small{font-size:15px;color:var(--soft);grid-column:1/2}
+.h small.by{color:var(--mute)}
+.h .rm{grid-column:2;grid-row:2/span 2;align-self:end;justify-self:end;min-height:44px;padding:0 0 0 12px;color:var(--mute);text-decoration:underline;font-size:15px}
+.h.void b,.h.void .amt{text-decoration:line-through;color:var(--mute);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border:1.5px solid var(--rule);border-radius:22px;font-size:16px}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:600}
+.empty{color:var(--soft);padding:14px 0}
+
+.dock{position:fixed;inset:auto 0 0 0;background:linear-gradient(transparent,var(--bg) 26%);padding:26px 0 calc(14px + env(safe-area-inset-bottom))}
+.dock .wrap{display:flex;gap:10px}
+.dock .btn{flex:1}
+
+dialog{border:0;padding:0;color:var(--ink);background:var(--panel);width:100%;max-width:520px;max-height:92dvh;margin:auto auto 0;border-radius:20px 20px 0 0;overflow:auto}
+dialog::backdrop{background:#04100bcc}
+dialog form{padding:20px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:16px}
+dialog h2{font-size:27px}
+.f{display:grid;gap:6px}
+.f>label,.f>.lb{font-size:16px;color:var(--soft)}
+.f input:not([type=checkbox]),.f select,.f textarea{width:100%;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--rule);background:var(--bg);font-size:18px}
+.f textarea{min-height:84px;resize:vertical}
+.f input.amount{font-size:28px;font-weight:600;min-height:62px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tick{display:flex;align-items:center;gap:12px;min-height:44px;font-size:17px}
+.tick input{width:26px;height:26px;margin:0;flex:none;accent-color:var(--gold)}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:52px;height:52px;border-radius:12px;border:1.5px solid var(--rule);text-align:center;font-size:26px;flex:none}
+.step input{text-align:center;font-weight:600}
+.hint{font-size:15px;color:var(--mute)}
+.err{color:var(--bad);font-weight:500}
+.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:14px;background:var(--ink);color:#16241c;font-weight:600;border-radius:12px;padding:12px 18px;max-width:calc(100vw - 32px);z-index:5}
+.wait{padding:80px 16px;text-align:center}
+@media(min-width:900px){
+ .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:start}
+ .back{display:none}
+ dialog{margin:auto;border-radius:20px}
+ .detail{padding-top:22px}
+ .fig b{font-size:42px}
+}
+@media(max-width:899px){.cols[data-show=home] .detail,.cols[data-show=detail] .home{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .35s}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><h1>Tour <em>Calculator</em></h1><p class="who" id="who"></p></div></header>
+<nav aria-label="Views"><div class="wrap"><button id="tab-tours">Tours</button><button id="tab-history">History</button></div></nav>
+<main class="wrap" id="main"><p class="wait mute">Loading...</p></main>
+<div class="dock" id="dock" hidden><div class="wrap" id="dockin"></div></div>
+<dialog id="dlg" aria-labelledby="dlg-t"><form id="form" novalidate></form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+// Tour Calculator core. The same file runs in the page and in Apps Script (Core.gs), so both follow one set of rules.
+// db = { tours:[{id,location,start,end,dbl,sgl,seats,info,status}], entries:[...] }
+// entry = { id, ts, by, type, tour, booking, no, people, amount, from, date, to, text, voided }
+// A spend covers the days the ad ran: `from` to `date`.
+// Entries are only ever added. A wrong one is marked `voided` (time) and stays visible.
+var CALC = (function () {
+  var OWNER = 'hitesh', FRIEND = 'friend';
+  var MAX = 10000000;
+  // [reason, does the booking usually end with it]
+  var REASONS = [['Client backed out', 1], ['Did not get the permit', 1], ['Batch cancelled by us', 1], ['Park closed or bad weather', 1],
+    ['Date change', 1], ['Extra or double payment', 0], ['Other', 0]];
+
+  function fail(m) { throw new Error(m); }
+  function money(v, label, min) {
+    var n = Math.round(Number(v));
+    if (v === '' || v === null || v === undefined || !isFinite(n)) fail('Enter the ' + label.toLowerCase());
+    if (n < (min || 0)) fail(label + (min ? ' must be more than 0' : ' cannot be less than 0'));
+    if (n > MAX) fail(label + ' looks too big, please check it');
+    return n;
+  }
+  function day(v, label) {
+    var s = String(v || '');
+    if (!/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s)) fail('Choose the ' + (label || 'date'));
+    return s;
+  }
+  function pastDay(v, today) {
+    var s = day(v);
+    if (s > today) fail('That date is in the future. Use the day the money moved');
+    return s;
+  }
+  // Client details never belong here: refuse anything that looks like a phone number or an email.
+  function clean(v, max) {
+    var s = String(v || '').replace(/\s+/g, ' ').trim().slice(0, max);
+    if (/\d(?:[\s-]?\d){7,}/.test(s) || /\S+@\S+/.test(s)) fail('Please do not write a phone number or email here');
+    return s;
+  }
+  function find(a, id) { for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
+  function inr(n) {
+    var s = String(Math.abs(Math.round(n))), last = s.slice(-3), rest = s.slice(0, -3);
+    return (n < 0 ? '-' : '') + '\u20B9' + (rest ? rest.replace(/\B(?=(\d\d)+$)/g, ',') + ',' : '') + last;
+  }
+
+  function bookings(db) {
+    var map = {}, list = [];
+    db.entries.forEach(function (e) {
+      if (e.voided) return;
+      if (e.type === 'booking') {
+        map[e.id] = { id: e.id, no: e.no, tour: e.tour, people: e.people, total: e.amount, paid: 0, refund: 0, cancelled: false, date: e.date };
+        list.push(map[e.id]); return;
+      }
+      var b = e.booking && map[e.booking]; if (!b) return;
+      if (e.type === 'payment') b.paid += e.amount;
+      else if (e.type === 'total') b.total = e.amount;
+      else if (e.type === 'move') b.tour = e.to;
+      else if (e.type === 'refund') b.refund += e.amount;
+      else if (e.type === 'cancel') { b.cancelled = true; b.refund += e.amount; }
+    });
+    list.forEach(function (b) {
+      b.net = b.paid - b.refund;
+      b.due = b.cancelled ? 0 : Math.max(0, b.total - b.net);
+      b.extra = b.cancelled ? 0 : Math.max(0, b.net - b.total);
+    });
+    return list;
+  }
+
+  function serial(s) { var p = String(s).split('-'); return Date.UTC(+p[0], p[1] - 1, +p[2]) / 864e5; }
+  function span(e) { return serial(e.date) - serial(e.from || e.date) + 1; }
+  // Days on which an ad ran for this tour. Two entries for the same day count that day once.
+  function adDays(db, tourId) {
+    var seen = {}, n = 0;
+    db.entries.forEach(function (e) {
+      if (e.voided || e.type !== 'spend' || e.tour !== tourId) return;
+      for (var d = serial(e.from || e.date); d <= serial(e.date); d++) if (!seen[d]) { seen[d] = 1; n++; }
+    });
+    return n;
+  }
+
+  // All figures for one tour, or for every tour when tourId is empty.
+  function sums(db, tourId) {
+    var r = { bookings: 0, people: 0, amount: 0, received: 0, due: 0, spend: 0, kept: 0, refund: 0, cancelled: 0, entries: 0 };
+    bookings(db).forEach(function (b) {
+      if (tourId && b.tour !== tourId) return;
+      r.received += b.net; r.refund += b.refund; r.entries++;
+      if (b.cancelled) { r.cancelled++; r.kept += b.net; return; }
+      r.bookings++; r.people += b.people; r.amount += b.total; r.due += b.due;
+    });
+    db.entries.forEach(function (e) {
+      if (e.voided || e.type !== 'spend' || (tourId && e.tour !== tourId)) return;
+      r.spend += e.amount; r.entries++;
+    });
+    r.diff = r.received - r.spend;
+    return r;
+  }
+
+  // Checks one action and returns the new db. Throws a readable message when it is not allowed.
+  // ctx = { role, now: ISO time, today: 'YYYY-MM-DD' }
+  function apply(db, action, ctx) {
+    var a = action || {}, role = ctx.role;
+    if (role !== OWNER && role !== FRIEND) fail('This link is not valid');
+    var id = String(a.id || '');
+    if (!/^[a-z0-9]{8,24}$/.test(id)) fail('Please try again');
+    var out = { tours: db.tours.slice(), entries: db.entries.slice() };
+    if (out.entries.some(function (e) { return e.id === id; })) return out; // same tap sent twice
+
+    function add(e, suffix) {
+      e.id = id + (suffix || ''); e.ts = ctx.now; e.by = role; e.voided = '';
+      out.entries.push(e); return e;
+    }
+    function tourOf(tid, open) {
+      var t = find(out.tours, tid); if (!t) fail('Choose a tour');
+      if (open && t.status === 'cancelled') fail('This tour is cancelled');
+      return t;
+    }
+    function bookingOf(bid, ended) {
+      var b = find(bookings(out), bid); if (!b) fail('Choose a booking');
+      if (b.cancelled && !ended) fail('This booking is already cancelled');
+      return b;
+    }
+    function only(r) {
+      if (role !== r) fail(r === OWNER ? 'Only Hitesh can make this entry' : 'Only Sachin can add ad spend');
+    }
+
+    if (a.type === 'spend') {
+      only(FRIEND);
+      var ids = (a.tours || []).filter(function (x, i, l) { return l.indexOf(x) === i; });
+      if (!ids.length) fail('Choose at least one tour');
+      if (ids.length > 20) fail('That is too many tours at once');
+      var total = money(a.amount, 'Ad spend', 1), from = day(a.from, 'date the ad started'), d = day(a.date, 'last date of the ad');
+      if (d > ctx.today) fail('The last date is in the future. If the ad is still running, enter the spend up to today');
+      if (from > d) fail('The start date is after the last date');
+      if (serial(d) - serial(from) > 180) fail('One entry cannot cover more than 180 days');
+      if (total < ids.length) fail('That amount is too small');
+      var each = Math.floor(total / ids.length), left = total - each * ids.length;
+      ids.forEach(function (t, i) {
+        tourOf(t);
+        add({ type: 'spend', tour: t, amount: each + (i < left ? 1 : 0), from: from, date: d,
+          text: ids.length > 1 ? inr(total) + ' split equally across ' + ids.length + ' tours' : '' }, i ? 'x' + i : '');
+      });
+    } else if (a.type === 'booking') {
+      only(OWNER);
+      tourOf(a.tour, true);
+      var ppl = Math.round(Number(a.people));
+      if (!(ppl >= 1 && ppl <= 60)) fail('Enter how many people');
+      var amt = money(a.amount, 'Total amount', 1), adv = money(a.advance || 0, 'Advance');
+      if (adv > amt) fail('The advance is more than the total amount');
+      var bd = pastDay(a.date, ctx.today);
+      var no = out.entries.filter(function (e) { return e.type === 'booking'; }).length + 1;
+      add({ type: 'booking', tour: a.tour, no: no, people: ppl, amount: amt, date: bd });
+      if (adv) add({ type: 'payment', tour: a.tour, booking: id, no: no, amount: adv, date: bd, text: 'Advance' }, 'p');
+    } else if (a.type === 'payment') {
+      only(OWNER);
+      var b = bookingOf(a.booking), p = money(a.amount, 'Payment', 1);
+      if (p > b.due && a.extra !== true) fail('Only ' + inr(b.due) + ' is left to pay on this booking');
+      add({ type: 'payment', tour: b.tour, booking: b.id, no: b.no, amount: p, date: pastDay(a.date, ctx.today), text: p > b.due ? inr(p - b.due) + ' extra received' : '' });
+    } else if (a.type === 'total') {
+      only(OWNER);
+      var c = bookingOf(a.booking), nt = money(a.amount, 'Total amount', 1);
+      if (nt < c.net) fail(inr(c.net) + ' has already come in, so the total cannot be lower');
+      if (nt === c.total) fail('The amount is the same as before');
+      add({ type: 'total', tour: c.tour, booking: c.id, no: c.no, amount: nt, date: ctx.today, text: 'Was ' + inr(c.total) });
+    } else if (a.type === 'move') {
+      only(OWNER);
+      var m = bookingOf(a.booking), to = tourOf(a.to, true);
+      if (to.id === m.tour) fail('Choose a different tour');
+      add({ type: 'move', tour: m.tour, to: to.id, booking: m.id, no: m.no, date: ctx.today });
+    } else if (a.type === 'refund') { // money back to a client; `cancel` also ends the booking
+      only(OWNER);
+      var ends = a.cancel === true, x = bookingOf(a.booking, !ends), rf = money(a.amount, 'Refund', ends ? 0 : 1);
+      if (rf > x.net) fail('Only ' + inr(x.net) + ' came in, so the refund cannot be more');
+      if (!REASONS.some(function (r) { return r[0] === a.reason; })) fail('Choose a reason');
+      var why = a.reason === 'Other' ? clean(a.other, 80) : a.reason;
+      if (!why) fail('Write the reason');
+      add({ type: ends ? 'cancel' : 'refund', tour: x.tour, booking: x.id, no: x.no, amount: rf, date: pastDay(a.date, ctx.today), text: why });
+    } else if (a.type === 'tour') {
+      only(OWNER);
+      var old = a.tour ? tourOf(a.tour) : null;
+      var t = {
+        id: old ? old.id : 't' + id, location: clean(a.location, 60), start: day(a.start, 'start date'), end: day(a.end, 'end date'),
+        dbl: money(a.dbl || 0, 'Package price'), sgl: money(a.sgl || 0, 'Single room'),
+        seats: Math.min(99, Math.max(0, Math.round(Number(a.seats) || 0))), info: clean(a.info, 300),
+        status: a.status === 'cancelled' ? 'cancelled' : 'open'
+      };
+      if (!t.location) fail('Enter the location');
+      if (t.end < t.start) fail('The end date is before the start date');
+      if (old && t.status === 'cancelled' && old.status !== 'cancelled') {
+        var n = bookings(out).filter(function (q) { return q.tour === t.id && !q.cancelled; }).length;
+        if (n) fail('First cancel or move the ' + (n === 1 ? 'booking' : n + ' bookings') + ' on this tour');
+      }
+      var ch = [];
+      if (old) {
+        if (old.location !== t.location) ch.push('Location: ' + old.location + ' to ' + t.location);
+        if (old.start !== t.start || old.end !== t.end) ch.push('Dates changed, were ' + old.start + ' to ' + old.end);
+        if (old.dbl !== t.dbl || old.sgl !== t.sgl) ch.push('Package price: ' + inr(old.dbl) + ' / ' + inr(old.sgl) + ' to ' + inr(t.dbl) + ' / ' + inr(t.sgl));
+        if (old.seats !== t.seats) ch.push('Seats: ' + (old.seats || 'not set') + ' to ' + (t.seats || 'not set'));
+        if (old.status !== t.status) ch.push(t.status === 'cancelled' ? 'Tour cancelled' : 'Tour reopened');
+        if (old.info !== t.info) ch.push('Details changed');
+        if (!ch.length) fail('Nothing has changed');
+        out.tours = out.tours.map(function (q) { return q.id === t.id ? t : q; });
+      } else { out.tours.push(t); ch.push('New tour added'); }
+      add({ type: 'tour', tour: t.id, date: ctx.today, text: ch.join('. ') });
+    } else if (a.type === 'void') {
+      var v = find(out.entries, a.entry);
+      if (!v) fail('Entry not found');
+      if (v.voided) return out;
+      if (v.by !== role) fail('You can only remove your own entries');
+      if (v.type === 'tour') fail('Use Edit tour to change this');
+      var kill = {}; kill[v.id] = 1;
+      if (v.type === 'booking') out.entries.forEach(function (e) { if (e.booking === v.id) kill[e.id] = 1; });
+      out.entries = out.entries.map(function (e) {
+        if (!kill[e.id] || e.voided) return e;
+        var k = {}; for (var f in e) k[f] = e[f]; k.voided = ctx.now; return k;
+      });
+      // Removing an entry must leave totals that still adds up.
+      bookings(out).forEach(function (q) {
+        var qt = find(out.tours, q.tour);
+        if (!q.cancelled && qt && qt.status === 'cancelled') fail('This tour is cancelled, so reopen the tour first');
+        if (q.net < 0) fail('This booking has a refund, so remove the refund entry first');
+      });
+    } else fail('That is not possible here');
+    return out;
+  }
+
+  return { apply: apply, bookings: bookings, sums: sums, adDays: adDays, span: span, inr: inr, REASONS: REASONS, OWNER: OWNER, FRIEND: FRIEND };
+})();
+if (typeof module !== 'undefined') module.exports = CALC;
+
+</script>
+<script>
+// Live: the private key sits after # in each person's own link, so it never reaches the website's server.
+const STORE = (() => {
+  const URL_ = 'https://script.google.com/macros/s/AKfycbx8v-l7TJ7vIncgVnawhtl_mBRdojwwYM9GBg7Lx7znjRWc7TrkX7D-49vjGSAY1n0KeQ/exec', K = 'tna-tour-calculator-key';
+  const key = () => {
+    const h = location.hash.slice(1);
+    if (/^[a-z0-9]{24,64}$/.test(h)) { try { localStorage.setItem(K, h); } catch { /* link still works */ } return h; }
+    try { return localStorage.getItem(K) || ''; } catch { return ''; }
+  };
+  const call = async (act) => {
+    let r;
+    try {
+      const res = await fetch(URL_, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ k: key(), a: act || null }) });
+      r = await res.json();
+    } catch { throw new Error(act ? 'The internet looks weak. Press Save again, it will not be saved twice' : 'Could not load. Check the internet and try again'); }
+    if (!r.ok) throw new Error(r.error || 'Please try again');
+    return r;
+  };
+  return {
+    live: true,
+    async load() { if (!key()) throw new Error('This page opens only from your own private link.'); const r = await call(); return { db: r.db, role: r.role, names: r.names }; },
+    async save(act) { return (await call(act)).db; }
+  };
+})();
+
+</script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const inr = CALC.inr;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const pad = (n) => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const parts = (s) => String(s).split('-').map(Number);
+const dm = (s) => { const [y, m, d] = parts(s); return `${d} ${MON[m - 1]}${y !== new Date().getFullYear() && y !== new Date().getFullYear() + 1 ? ' ' + y : ''}`; };
+const range = (t) => { const [y, m, d] = parts(t.start), [y2, m2, d2] = parts(t.end); return m === m2 && y === y2 ? `${d} to ${d2} ${MON[m - 1]} ${y}` : `${d} ${MON[m - 1]} to ${d2} ${MON[m2 - 1]} ${y2}`; };
+const days = (t) => Math.round((Date.UTC(...ymd(t.end)) - Date.UTC(...ymd(t.start))) / 864e5) + 1;
+const ymd = (s) => { const [y, m, d] = parts(s); return [y, m - 1, d]; };
+const stamp = (iso) => { const d = new Date(iso); let h = d.getHours(); const ap = h < 12 ? 'AM' : 'PM'; h = h % 12 || 12; return `${d.getDate()} ${MON[d.getMonth()]}, ${h}:${pad(d.getMinutes())} ${ap}`; };
+const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => (b % 36).toString(36)).join('');
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const pct = (a, b) => (b > 0 ? Math.min(100, Math.max(0, a / b * 100)) : 0).toFixed(1);
+
+const S = { db: null, role: null, names: {}, tab: 'tours', sel: null, filter: 'all', busy: false };
+const own = () => S.role === CALC.OWNER;
+const name = (r) => S.names[r] || r;
+const tour = (id) => S.db.tours.find((t) => t.id === id);
+const isDone = (t) => t.status !== 'cancelled' && t.end < today();
+const byDate = (a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : a.location < b.location ? -1 : 1;
+
+function ledger(s, all) {
+  const rf = s.refund ? `<p class="note">${inr(s.refund)} in refunds already taken off.</p>` : '';
+  const k = s.kept ? `<p class="note">Includes ${inr(s.kept)} kept from cancelled bookings.</p>` : '';
+  return `<section class="ledger" aria-label="${all ? 'Totals for all tours' : 'Totals for this tour'}">
+  <div class="big"><div class="fig"><b class="gold">${inr(s.received)}</b><span>Received from clients</span></div>
+  <div class="fig"><b class="spend">${inr(s.spend)}</b><span>Meta ad spend${all || !s.days ? '' : `, ${plural(s.days, 'day')}`}</span></div></div>
+  <div class="sum"><span>Received minus ad spend</span><b>${inr(s.diff)}</b></div>
+  <p class="note">This is not profit, only money received minus ad spend.</p>${rf}${k}
+  <div class="bar" role="img" aria-label="${Math.round(pct(s.amount - s.due, s.amount))}% of the booking amount received"><i style="width:${pct(s.amount - s.due, s.amount)}%"></i></div>
+  <div class="keys"><span>Total booking amount <b>${inr(s.amount)}</b></span><span>Still to come <b>${inr(s.due)}</b></span></div>
+  <p class="note">${plural(s.bookings, 'booking')}, ${plural(s.people, 'person').replace('persons', 'people')}${s.cancelled ? `, ${s.cancelled} cancelled` : ''}</p>
+  </section>`;
+}
+
+function tourRow(t) {
+  const s = CALC.sums(S.db, t.id), off = t.status === 'cancelled';
+  const bits = [range(t)];
+  if (off) bits.push('Cancelled');
+  const price = t.dbl ? `<div class="d">Package ${inr(t.dbl)}</div>` : '';
+  if (s.bookings) bits.push(plural(s.bookings, 'booking'));
+  const money = s.entries
+    ? `<div class="r"><small>Received</small> <span class="gold">${inr(s.received)}</span><br><small>Ad spend</small> <span class="spend">${inr(s.spend)}</span></div>`
+    : '<div class="r"><small>No entry yet</small></div>';
+  return `<button class="tour${off ? ' off' : ''}" data-tour="${esc(t.id)}" ${S.sel === t.id ? 'aria-current="true"' : ''}><div><h3>${esc(t.location)}</h3><div class="d">${esc(bits.join(' · '))}</div>${price}</div>${money}${s.amount ? `<div class="bar"><i style="width:${pct(s.amount - s.due, s.amount)}%"></i></div>` : ''}</button>`;
+}
+
+function homeView() {
+  const T = [...S.db.tours].sort(byDate);
+  const g = [['Upcoming tours', T.filter((t) => t.status !== 'cancelled' && !isDone(t))], ['Tours done', T.filter(isDone).reverse()], ['Cancelled tours', T.filter((t) => t.status === 'cancelled')]];
+  return `${ledger(CALC.sums(S.db), true)}${g.map(([h, l]) => l.length ? `<h2 class="sec">${h}</h2>${l.map(tourRow).join('')}` : '').join('')}
+  ${own() ? '<div class="acts"><button class="btn" data-do="tour">Add a tour</button></div>' : ''}`;
+}
+
+const LABEL = {
+  spend: (e) => `Meta ad spend, ${plural(CALC.span(e), 'day')}`, payment: (e) => e.text === 'Advance' ? `Advance, booking ${e.no}` : `Payment, booking ${e.no}`,
+  booking: (e) => `Booking ${e.no}, ${e.people} ${e.people === 1 ? 'person' : 'people'}`, total: (e) => `Booking ${e.no}, total changed`,
+  move: (e) => `Booking ${e.no} moved to ${tour(e.to)?.location || ''} ${tour(e.to) ? dm(tour(e.to).start) : ''}`,
+  refund: (e) => `Refund, booking ${e.no}`, cancel: (e) => `Booking ${e.no} cancelled${e.amount ? ', refund' : ', no refund'}`, tour: () => 'Tour details'
+};
+function entryRow(e, withTour) {
+  const t = tour(e.tour), sub = [];
+  if (withTour && t) sub.push(`${t.location}, ${dm(t.start)}`);
+  if (e.type === 'spend') sub.push(e.from && e.from !== e.date ? `Ad ran ${dm(e.from)} to ${dm(e.date)}` : `Ad ran ${dm(e.date)}`);
+  if (e.text && e.text !== 'Advance') sub.push((e.type === 'refund' || e.type === 'cancel' ? 'Reason: ' : '') + e.text);
+  const amt = e.type === 'move' || e.type === 'tour' || (e.type === 'cancel' && !e.amount) ? '' : (e.type === 'cancel' || e.type === 'refund' ? '-' : '') + inr(e.amount);
+  const cls = e.type === 'spend' ? 'spend' : e.type === 'payment' ? 'gold' : '';
+  const w = new Date(e.ts), same = !e.date || e.type === 'spend' || e.date === `${w.getFullYear()}-${pad(w.getMonth() + 1)}-${pad(w.getDate())}`;
+  const when = `${esc(name(e.by))}, ${stamp(e.ts)}${same ? '' : `. Money dated ${dm(e.date)}`}`;
+  return `<div class="h${e.voided ? ' void' : ''}"><b>${esc(LABEL[e.type](e))}</b><span class="amt ${cls}">${amt}</span>
+  ${sub.length ? `<small>${esc(sub.join('. '))}</small>` : ''}<small class="by">${when}${e.voided ? `. Removed ${stamp(e.voided)}` : ''}</small>
+  ${!e.voided && e.by === S.role && e.type !== 'tour' ? `<button class="rm" data-void="${esc(e.id)}" aria-label="Remove ${esc(LABEL[e.type](e))}">Remove</button>` : ''}</div>`;
+}
+const newest = (l) => l.map((e, i) => [e, i]).sort((a, b) => a[0].ts < b[0].ts ? 1 : a[0].ts > b[0].ts ? -1 : b[1] - a[1]).map((x) => x[0]);
+
+function detailView() {
+  const t = tour(S.sel);
+  if (!t) return '<p class="empty">Choose a tour to see its full account here.</p>';
+  const s = CALC.sums(S.db, t.id), off = t.status === 'cancelled';
+  s.days = CALC.adDays(S.db, t.id);
+  const B = CALC.bookings(S.db).filter((b) => b.tour === t.id), ids = new Set(B.map((b) => b.id));
+  const H = newest(S.db.entries.filter((e) => e.tour === t.id || e.to === t.id || ids.has(e.booking)));
+  const facts = [['Days', plural(days(t), 'day')], ['Seats', t.seats ? `${s.people} of ${t.seats} booked` : '']];
+  const acts = own()
+    ? (off ? '' : '<button class="btn main" data-do="booking">Add booking</button>') + (s.bookings ? '<button class="btn" data-do="payment">Add payment</button>' : '')
+    : '<button class="btn main" data-do="spend">Add ad spend</button>';
+  return `<button class="back" data-back>&lsaquo; All tours</button><h2>${esc(t.location)}</h2><p class="when">${range(t)}${off ? ', <b class="spend">Cancelled</b>' : isDone(t) ? ', done' : ''}</p>
+  ${t.dbl || t.sgl ? `<div class="price">${t.dbl ? `<span><b>${inr(t.dbl)}</b> package, per person</span>` : ''}${t.sgl ? `<span><b>${inr(t.sgl)}</b> single room</span>` : ''}</div>` : ''}
+  ${ledger(s)}<div class="acts">${acts}</div>
+  <h3 class="sec">Tour information</h3><div class="facts" style="margin-top:0">${facts.filter((f) => f[1]).map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}${t.info ? `<div class="full"><span>Details</span>${esc(t.info)}</div>` : ''}${own() ? '<div class="full"><button class="btn small" data-do="edit">Edit tour</button></div>' : ''}</div>
+  ${B.length ? `<h3 class="sec">Bookings</h3>${B.map((b) => `<div class="bk${b.cancelled ? ' off' : ''}"><div class="top"><span>Booking ${b.no}, ${b.people} ${b.people === 1 ? 'person' : 'people'}</span><span>${b.cancelled ? 'Cancelled' : inr(b.total)}</span></div>
+   <div class="keys"><span>${b.cancelled ? 'Refund' : 'Received'} <b class="${b.cancelled ? '' : 'gold'}">${inr(b.cancelled ? b.refund : b.net)}</b></span><span>${b.cancelled ? `Kept <b>${inr(b.net)}</b>` : b.due ? `Still to come <b>${inr(b.due)}</b>` : b.extra ? `Extra received <b>${inr(b.extra)}</b>` : '<b>Fully paid</b>'}</span></div>
+   ${b.cancelled ? '' : `<div class="bar"><i style="width:${pct(b.net, b.total)}%"></i></div>`}
+   ${!b.cancelled && b.refund ? `<p class="note">${inr(b.refund)} refunded</p>` : ''}
+   ${own() ? `<div class="row">${b.due ? `<button class="btn small" data-do="payment" data-b="${esc(b.id)}">Payment</button>` : ''}${b.net ? `<button class="btn small" data-do="refund" data-b="${esc(b.id)}">Refund</button>` : ''}${b.cancelled ? '' : `<button class="btn small" data-do="more" data-b="${esc(b.id)}">Change</button>`}</div>` : ''}</div>`).join('')}` : ''}
+  <h3 class="sec">History</h3>${H.length ? H.map((e) => entryRow(e)).join('') : '<p class="empty">No entries yet.</p>'}`;
+}
+
+function historyView() {
+  const F = [['all', 'All'], ['spend', 'Ad spend'], ['money', 'Payments'], ['back', 'Refunds'], ['other', 'Bookings and tours']];
+  const pick = { all: () => 1, spend: (e) => e.type === 'spend', money: (e) => e.type === 'payment', back: (e) => (e.type === 'refund' || e.type === 'cancel') && e.amount > 0, other: (e) => !['spend', 'payment', 'refund'].includes(e.type) };
+  const L = newest(S.db.entries.filter(pick[S.filter])).slice(0, 300);
+  return `<section style="padding:20px 0 0"><div class="chips">${F.map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${S.filter === k}">${l}</button>`).join('')}</div>
+  <p class="note" style="margin:14px 0">Every entry stays here. A removed entry is shown crossed out.</p>${L.length ? L.map((e) => entryRow(e, true)).join('') : '<p class="empty">Nothing in this list yet.</p>'}</section>`;
+}
+
+function draw() {
+  $('who').innerHTML = `You: <b style="color:var(--ink)">${esc(name(S.role))}</b><span><br>${own() ? 'Bookings and payments' : 'Ad spend'}</span>`;
+  for (const t of ['tours', 'history']) S.tab === t ? $('tab-' + t).setAttribute('aria-current', 'page') : $('tab-' + t).removeAttribute('aria-current');
+  document.querySelectorAll('[data-role]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.role === S.role));
+  const wide = matchMedia('(min-width:900px)').matches;
+  if (S.tab === 'tours') {
+    if (wide && !S.sel) S.sel = ([...S.db.tours].sort(byDate).find((t) => t.status !== 'cancelled' && !isDone(t)) || {}).id || null;
+    $('main').innerHTML = `<div class="cols" data-show="${S.sel ? 'detail' : 'home'}"><div class="home">${homeView()}</div><div class="detail">${detailView()}</div></div>`;
+  } else $('main').innerHTML = `<div style="padding-bottom:120px;max-width:720px">${historyView()}</div>`;
+  const home = S.tab === 'tours' && (!S.sel || wide);
+  $('dock').hidden = !home || wide;
+  $('dockin').innerHTML = own() ? `<button class="btn main" data-do="booking">Add booking</button>${CALC.sums(S.db).bookings ? '<button class="btn" data-do="payment">Add payment</button>' : ''}` : '<button class="btn main" data-do="spend">Add ad spend</button>';
+}
+
+/* forms */
+const amountBox = (id, label, v, extra) => `<div class="f"><label for="${id}">${label}</label><input class="amount" id="${id}" inputmode="numeric" autocomplete="off" placeholder="₹" value="${v ?? ''}">${extra || ''}</div>`;
+const dateBox = (label) => `<div class="f"><label for="f-date">${label}</label><input id="f-date" type="date" max="${today()}" value="${today()}"></div>`;
+const val = (id) => $(id) ? $(id).value.trim() : '';
+const num = (id) => { const s = val(id).replace(/[₹,\s]/g, ''); return s === '' ? '' : Number(s); };
+const openTours = () => [...S.db.tours].filter((t) => t.status !== 'cancelled').sort(byDate);
+const tourLabel = (t) => `${t.location}, ${range(t).replace(/ 20\d\d$/, '')}`;
+let build = null;
+
+function sheet(title, body, save, make, note) {
+  build = make;
+  $('form').innerHTML = `<h2 id="dlg-t">${title}</h2>${body}<p class="err" id="err" role="alert" hidden></p><div class="end"><button type="button" class="btn" data-close>Close</button><button class="btn main" id="save">${save}</button></div>${note ? `<p class="hint">${note}</p>` : ''}`;
+  $('dlg').showModal(); $('dlg').scrollTop = 0;
+}
+
+const FORMS = {
+  spend() {
+    const on = new Set(S.tab === 'tours' && S.sel ? [S.sel] : []);
+    const list = [...S.db.tours].sort(byDate).filter((t) => !isDone(t) || on.has(t.id));
+    sheet('Meta ad spend', `<div class="f"><span class="lb">Which tours was it for?</span><div class="chips" id="f-tours">${list.map((t) => `<button type="button" class="chip" data-pick="${esc(t.id)}" aria-pressed="${on.has(t.id)}">${esc(t.location)}, ${dm(t.start)}${t.status === 'cancelled' ? ' (cancelled)' : ''}</button>`).join('')}</div></div>
+    ${amountBox('f-amount', 'How much was spent?', '', '<span class="hint" id="split">If one ad covered several tours, choose them all.</span>')}
+    <div class="f"><div class="two"><div class="f"><label for="f-from">Ad started</label><input id="f-from" type="date" max="${today()}"></div><div class="f"><label for="f-date">Ad ran until</label><input id="f-date" type="date" max="${today()}" value="${today()}"></div></div><span class="hint" id="ran"></span></div>`, 'Save', () => ({ type: 'spend', tours: [...on], amount: num('f-amount'), from: val('f-from'), date: val('f-date') }));
+    const hint = () => { const n = num('f-amount'); $('split').textContent = on.size > 1 && n ? `Split equally across ${on.size} tours, about ${inr(n / on.size)} each` : 'If one ad covered several tours, choose them all.'; };
+    const ran = () => { const a = val('f-from'), b = val('f-date'), n = a && b ? CALC.span({ from: a, date: b }) : 0; $('ran').textContent = n > 0 ? `The ad ran for ${plural(n, 'day')}` : 'If the ad is still running, enter the spend up to today.'; };
+    $('f-from').onchange = $('f-date').onchange = ran; ran();
+    $('f-tours').onclick = (ev) => { const c = ev.target.closest('[data-pick]'); if (!c) return; const k = c.dataset.pick; on.has(k) ? on.delete(k) : on.add(k); c.setAttribute('aria-pressed', on.has(k)); hint(); };
+    $('f-amount').oninput = hint;
+  },
+  booking() {
+    const L = openTours().filter((t) => !isDone(t) || t.id === S.sel), cur = tour(S.sel) && tour(S.sel).status !== 'cancelled' ? S.sel : '';
+    sheet('New booking', `<div class="f"><label for="f-tour">Tour</label><select id="f-tour"><option value="">Choose a tour</option>${L.map((t) => `<option value="${esc(t.id)}" ${t.id === cur ? 'selected' : ''}>${esc(tourLabel(t))}</option>`).join('')}</select></div>
+    <div class="f"><label for="f-people">How many people?</label><div class="step"><button type="button" data-step="-1" aria-label="One less">&minus;</button><input id="f-people" inputmode="numeric" value="2"><button type="button" data-step="1" aria-label="One more">+</button></div></div>
+    ${amountBox('f-amount', 'Total booking amount', '', '<span class="hint" id="calc"></span>')}
+    ${amountBox('f-adv', 'Advance received', '', '<div class="chips"><button type="button" class="chip" data-adv="25">25%</button><button type="button" class="chip" data-adv="100">Full</button><button type="button" class="chip" data-adv="0">Not yet</button></div>')}
+    ${dateBox('Booking date')}`, 'Save booking', () => ({ type: 'booking', tour: val('f-tour'), people: num('f-people'), amount: num('f-amount'), advance: num('f-adv') || 0, date: val('f-date') }), 'No client name is needed. Each booking gets its own number.');
+    let typed = false;
+    const calc = () => { const t = tour(val('f-tour')), n = Math.max(1, num('f-people') || 1); if (t && t.dbl) { if (!typed) $('f-amount').value = t.dbl * n; $('calc').textContent = `Package: ${n} × ${inr(t.dbl)} = ${inr(t.dbl * n)}. Change it if the price was different.`; } else $('calc').textContent = ''; };
+    $('f-tour').onchange = $('f-people').oninput = calc; $('f-amount').oninput = () => { typed = true; };
+    $('form').querySelectorAll('[data-step]').forEach((b) => b.onclick = () => { $('f-people').value = Math.min(60, Math.max(1, (num('f-people') || 1) + Number(b.dataset.step))); calc(); });
+    $('form').querySelectorAll('[data-adv]').forEach((b) => b.onclick = () => { $('f-adv').value = Math.round((num('f-amount') || 0) * b.dataset.adv / 100); });
+    calc();
+  },
+  payment(bid) {
+    const L = CALC.bookings(S.db).filter((b) => !b.cancelled && (!(S.tab === 'tours' && S.sel) || b.tour === S.sel || b.id === bid));
+    let on = bid || (L.length === 1 ? L[0].id : '');
+    sheet('Payment received', `<div class="f"><span class="lb">Which booking?</span><div class="chips" id="f-bk">${L.map((b) => `<button type="button" class="chip" data-pick="${esc(b.id)}" aria-pressed="${on === b.id}">Booking ${b.no}${S.sel ? '' : ', ' + esc(tour(b.tour).location) + ' ' + dm(tour(b.tour).start)}, ${b.due ? inr(b.due) + ' left' : 'fully paid'}</button>`).join('')}</div></div>
+    ${amountBox('f-amount', 'How much came in?', '', '<div class="chips"><button type="button" class="chip" id="f-full">Full amount left</button></div><label class="tick" id="f-xrow" hidden><input type="checkbox" id="f-extra"> <span></span></label>')}${dateBox('Date received')}`, 'Save payment', () => ({ type: 'payment', booking: on, amount: num('f-amount'), date: val('f-date'), extra: !$('f-xrow').hidden && $('f-extra').checked }));
+    const over = () => { const b = L.find((x) => x.id === on), n = num('f-amount') || 0; $('f-xrow').hidden = !b || n <= b.due; if (b) $('f-xrow').lastElementChild.textContent = `The client paid ${inr(n - b.due)} extra`; };
+    $('f-amount').oninput = over;
+    $('f-bk').onclick = (ev) => { const c = ev.target.closest('[data-pick]'); if (!c) return; on = c.dataset.pick; $('f-bk').querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === c)); over(); };
+    $('f-full').onclick = () => { const b = L.find((x) => x.id === on); if (b) { $('f-amount').value = b.due; over(); } else error('Choose a booking first'); };
+  },
+  more(bid) {
+    const b = CALC.bookings(S.db).find((x) => x.id === bid);
+    build = null;
+    $('form').innerHTML = `<h2 id="dlg-t">Booking ${b.no}</h2><button type="button" class="btn" data-do="total" data-b="${esc(bid)}">Change total amount</button><button type="button" class="btn" data-do="move" data-b="${esc(bid)}">Move to another tour</button><button type="button" class="btn" data-do="cancel" data-b="${esc(bid)}">Cancel booking</button><button type="button" class="btn small" data-close>Close</button>`;
+    $('dlg').showModal();
+  },
+  total(bid) {
+    const b = CALC.bookings(S.db).find((x) => x.id === bid);
+    sheet(`Booking ${b.no}, new total`, amountBox('f-amount', `It is ${inr(b.total)} now. New total?`, b.total), 'Save', () => ({ type: 'total', booking: bid, amount: num('f-amount') }));
+  },
+  move(bid) {
+    const b = CALC.bookings(S.db).find((x) => x.id === bid);
+    sheet(`Booking ${b.no}, move`, `<div class="f"><label for="f-to">Move to which tour?</label><select id="f-to"><option value="">Choose a tour</option>${openTours().filter((t) => t.id !== b.tour && !isDone(t)).map((t) => `<option value="${esc(t.id)}">${esc(tourLabel(t))}</option>`).join('')}</select></div>`, 'Move', () => ({ type: 'move', booking: bid, to: val('f-to') }), `The ${inr(b.net)} already received moves with it.`);
+  },
+  cancel(bid) { FORMS.refund(bid, true); },
+  refund(bid, ending) {
+    const b = CALC.bookings(S.db).find((x) => x.id === bid), pct_ = (n) => Math.round(b.net * n / 100);
+    let why = '';
+    sheet(ending ? `Booking ${b.no}, cancel` : `Booking ${b.no}, refund`, `${amountBox('f-amount', `${inr(b.net)} received on this booking. How much to refund?`, b.net ? '' : 0, b.net ? `<div class="chips"><button type="button" class="chip" data-rf="50">50%</button><button type="button" class="chip" data-rf="100">Full</button>${b.extra ? `<button type="button" class="chip" data-rx="${b.extra}">Extra ${inr(b.extra)}</button>` : ''}${b.cancelled ? '' : '<button type="button" class="chip" data-rf="0">No refund</button>'}</div>` : '')}
+    <div class="f"><span class="lb">Reason</span><div class="chips" id="f-why">${CALC.REASONS.map(([r]) => `<button type="button" class="chip" data-why="${r}" aria-pressed="false">${r}</button>`).join('')}</div><input id="f-other" maxlength="80" placeholder="Write the reason, no client name" aria-label="Reason" hidden></div>
+    ${b.cancelled ? '' : `<label class="tick"><input type="checkbox" id="f-end" ${ending ? 'checked' : ''}> Cancel the booking too</label>`}<p class="hint" id="after"></p>
+    ${dateBox('Refund date')}`, 'Save', () => ({ type: 'refund', booking: bid, amount: num('f-amount'), reason: why, other: val('f-other'), cancel: !!$('f-end')?.checked, date: val('f-date') }), 'This app only records the refund. It does not send money.');
+    const after = () => {
+      const n = num('f-amount') || 0, left = b.net - n;
+      $('after').textContent = b.cancelled || $('f-end').checked ? `${b.cancelled ? '' : 'The booking leaves the count. '}${inr(Math.max(0, left))} stays with you.` : `The booking stays. ${inr(Math.max(0, b.total - left))} will show as still to come.`;
+    };
+    $('f-why').onclick = (ev) => {
+      const c = ev.target.closest('[data-why]'); if (!c) return; why = c.dataset.why;
+      $('f-why').querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === c));
+      $('f-other').hidden = why !== 'Other'; if (why === 'Other') $('f-other').focus();
+      if ($('f-end') && !ending && why !== 'Other') $('f-end').checked = !!CALC.REASONS.find((r) => r[0] === why)[1];
+      after();
+    };
+    $('form').querySelectorAll('[data-rf],[data-rx]').forEach((x) => x.onclick = () => { $('f-amount').value = x.dataset.rx || pct_(x.dataset.rf); after(); });
+    $('f-amount').oninput = after; if ($('f-end')) $('f-end').onchange = after;
+    after();
+  },
+  tour(id) {
+    const t = tour(id) || { location: '', start: '', end: '', dbl: '', sgl: '', seats: '', info: '', status: 'open' };
+    sheet(id ? 'Edit tour' : 'New tour', `<div class="f"><label for="f-loc">Location</label><input id="f-loc" maxlength="60" value="${esc(t.location)}"></div>
+    <div class="two"><div class="f"><label for="f-start">Start</label><input id="f-start" type="date" value="${t.start}"></div><div class="f"><label for="f-end">End</label><input id="f-end" type="date" value="${t.end}"></div></div>
+    <div class="two"><div class="f"><label for="f-dbl">Package price</label><input id="f-dbl" inputmode="numeric" value="${t.dbl || ''}"></div><div class="f"><label for="f-sgl">Single room</label><input id="f-sgl" inputmode="numeric" value="${t.sgl || ''}"></div></div>
+    <div class="two"><div class="f"><label for="f-seats">Seats</label><input id="f-seats" inputmode="numeric" value="${t.seats || ''}"></div><div class="f"><label for="f-status">Status</label><select id="f-status"><option value="open">Open</option><option value="cancelled" ${t.status === 'cancelled' ? 'selected' : ''}>Cancelled</option></select></div></div>
+    <div class="f"><label for="f-info">Tour details</label><textarea id="f-info" maxlength="300">${esc(t.info)}</textarea><span class="hint">Safaris, pickup, stay. No client names or numbers.</span></div>`, 'Save tour',
+      () => ({ type: 'tour', tour: id || '', location: val('f-loc'), start: val('f-start'), end: val('f-end'), dbl: num('f-dbl') || 0, sgl: num('f-sgl') || 0, seats: num('f-seats') || 0, info: val('f-info'), status: val('f-status') }));
+  },
+  edit() { FORMS.tour(S.sel); },
+  void(eid) {
+    const e = S.db.entries.find((x) => x.id === eid);
+    sheet('Remove this entry?', `<p>${esc(LABEL[e.type](e))}${e.amount ? ', ' + inr(e.amount) : ''}</p>${e.type === 'booking' ? '<p>All payments on this booking will be removed too.</p>' : ''}<p class="mute">It will no longer count, but it stays in History, crossed out. Enter the right amount as a new entry.</p>`, 'Remove', () => ({ type: 'void', entry: eid }));
+  }
+};
+
+const error = (m) => { const e = $('err'); if (!e) return toast(m); e.textContent = m; e.hidden = false; e.scrollIntoView({ block: 'nearest' }); };
+let tt; const toast = (m) => { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, 3200); };
+
+let actionId = null; // the same id on a retry, so a weak network can never save one entry twice
+$('form').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  if (!build || S.busy) return;
+  $('err').hidden = true;
+  let act;
+  try {
+    act = { ...build(), id: actionId || (actionId = newId()) };
+    CALC.apply(S.db, act, { role: S.role, now: new Date().toISOString(), today: today() });
+  } catch (x) { return error(x.message); }
+  S.busy = true; const b = $('save'), was = b.textContent; b.disabled = true; b.textContent = 'Saving...';
+  try { S.db = await STORE.save(act, S); $('dlg').close(); draw(); toast('Saved'); }
+  catch (x) { error(x.message); b.disabled = false; b.textContent = was; }
+  S.busy = false;
+});
+$('form').addEventListener('input', () => { if (!S.busy) { actionId = null; if ($('err')) $('err').hidden = true; } });
+$('form').addEventListener('click', (ev) => { if (!S.busy && ev.target.closest('button') && ev.target.id !== 'save') { actionId = null; if ($('err')) $('err').hidden = true; } });
+$('dlg').addEventListener('close', () => { actionId = null; });
+$('dlg').addEventListener('click', (ev) => { if (ev.target === $('dlg') && !S.busy) $('dlg').close(); });
+
+document.addEventListener('click', (ev) => {
+  const q = (s) => ev.target.closest(s); let x;
+  if (q('[data-close]')) return $('dlg').close();
+  if ((x = q('[data-do]'))) { const k = x.dataset.do; if ($('dlg').open) $('dlg').close(); return FORMS[k](x.dataset.b); }
+  if ((x = q('[data-void]'))) return FORMS.void(x.dataset.void);
+  if ((x = q('[data-tour]'))) { S.sel = x.dataset.tour; draw(); if (!matchMedia('(min-width:900px)').matches) scrollTo(0, 0); return; }
+  if (q('[data-back]')) { S.sel = null; draw(); return scrollTo(0, 0); }
+  if ((x = q('[data-f]'))) { S.filter = x.dataset.f; return draw(); }
+  if ((x = q('[data-role]'))) { S.role = x.dataset.role; draw(); return toast(`Now showing ${name(S.role)}'s phone`); }
+  if (q('[data-reset]')) { STORE.reset(S); S.sel = null; draw(); return toast('Sample is back'); }
+});
+$('tab-tours').onclick = () => { if (!S.db) return; S.tab = 'tours'; S.sel = null; draw(); scrollTo(0, 0); };
+$('tab-history').onclick = () => { if (!S.db) return; S.tab = 'history'; S.sel = null; draw(); scrollTo(0, 0); };
+matchMedia('(min-width:900px)').addEventListener('change', () => S.db && draw());
+
+const load = async (quiet) => {
+  try { Object.assign(S, await STORE.load(S)); if (!$('dlg').open) draw(); }
+  catch (x) { if (quiet && S.db) return; $('main').innerHTML = `<div class="wait"><p>${esc(x.message)}</p><p style="margin-top:18px"><button class="btn" id="again">Try again</button></p></div>`; $('again').onclick = () => load(); }
+};
+document.addEventListener('visibilitychange', () => { if (!document.hidden && STORE.live && S.db && !$('dlg').open && !S.busy) load(true); });
+load();
+}
+</script>
+</body>
+</html>
