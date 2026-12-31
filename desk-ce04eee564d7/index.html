@@ -398,7 +398,7 @@ nav.tabs button{position:relative}
 <p class="mini" id="c-state"></p>
 <button type="button" class="ghost" id="c-qr" style="width:100%;margin-top:6px" hidden>Connect your phone with a QR code</button>
 <div class="qrbox" id="qrbox" hidden><div class="qrimg" id="qrimg" aria-label="QR code to connect a phone"></div><p><b>Scan this with your phone camera or Google Lens.</b> Studio Desk opens already connected. Scan only with your own phone: this code holds your key.</p><p class="mini" id="qrleft"></p><button type="button" class="ghost" id="qrhide">Hide code</button></div>
-<p class="mini" style="opacity:.6">App version: 26 Dec, v2.14 (Meta ad spend from the sheet)</p>
+<p class="mini" style="opacity:.6">App version: 31 Dec, v2.15 (last day 15% and 10% messages)</p>
 </section>
 <section aria-labelledby="h-app">
 <h2 id="h-app">App</h2>
@@ -585,8 +585,11 @@ const TPL = {
   repeat:  ['Old client', '{hi}\n\nHope the photos of {property} are working well for you.\n\nHas anything changed since the shoot, like a new room, new furniture or a new property? Bas ek message kar dijiye, and I will send you the price and available dates.\n\n{me}\n{brand}'],
   revive:  ['Check-in (cold lead)', '{hi}\n\nChecking in on the photos for {property}. Are you still planning the shoot? If yes, share a day and I will hold the slot. Some recent work: {site}\n\n{me}\n{brand}']
 };
+/* last day of the offer: two messages of their own, only on 31 December (India time). See DEAL below */
+const DEALTXT = n => `{hi}\n\nJust a quick follow-up on your property shoot. Today is the last chance to save ${n}% on the quote I shared with you.\n\nPay just Rs 1,000 today as the booking amount and choose any available January date for the shoot. It will be adjusted in your final bill. Kal se regular rate lagega.\n\nWould you like me to block a January date for you?\n\nRegards,\nHitesh Chawla`;
+TPL.d15 = ['Last day 15%', DEALTXT(15)]; TPL.d10 = ['Last day 10%', DEALTXT(10)];
 /* days to the next follow-up after each message is sent */
-const NEXT = { price: 1, qpage: 2, fu1: 2, final: 3, last: 14, nudge: 3, date: 2, revive: 4 };
+const NEXT = { d15: 3, d10: 3, price: 1, qpage: 2, fu1: 2, final: 3, last: 14, nudge: 3, date: 2, revive: 4 };
 /* reminder gaps in days, also in Settings > Reminders: photos due after the shoot, first ask to an old client after the review ask, then again every */
 const GAPS = { dlvDays: 3, rep1: 60, rep2: 180 };
 /* offer line added to the follow-up messages below, up to and including the last day (India time). It goes away by itself after that. */
@@ -754,6 +757,9 @@ const HINDI = /\b(hai|hain|aap|aapk[aei]|toh|nahi|mein|dijiye|kar)\b|[\u0900-\u0
 const offerEnd = Date.parse(OFFER.last + 'T23:59:59.999+05:30'), offerLive = () => Date.now() <= offerEnd;
 const noOffer = l => String(l.notes || '').includes(OFFER.skip);
 const offerFits = (k, l) => offerLive() && OFFER.in.includes(k) && !num(l.advance) && !['Advance paid','Shoot done','Delivered'].includes(l.status);
+/* the last-day messages: for a lead with a quoted amount that is not booked, whatever step it is on. One per lead */
+const DEAL = ['d15','d10'], DEAL_DAY = '2026-12-31', dealDay = () => new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10) === DEAL_DAY;
+const dealFits = l => dealDay() && ['New','Replied','Quoted','On hold'].includes(l.status || 'New') && num(l.amount) > 0 && !num(l.advance) && !l.shootDate && !noOffer(l) && !sentLog(l).some(k => DEAL.includes(k));
 function setNoOffer(l, on){ const rest = String(l.notes || '').split('\n').filter(x => x.trim() !== OFFER.skip).join('\n'); l.notes = on ? (rest ? rest + '\n' : '') + OFFER.skip : rest; }
 function withOffer(t){
   if (OFFER.has.test(t)) return t;   // you already wrote it yourself
@@ -773,7 +779,7 @@ const soon = l => l.shootDate && (l.shootDate === today() || l.shootDate === add
    What was already sent is one line in Notes, "[Msgs sent: Follow-up, Final reminder · 23 Dec]", so the sheet carries it to
    every device. A "/" starts a new round: the client replied, or a new quote went out. */
 const CHAT = ['New','Replied','Quoted','On hold','Advance paid'];
-const MSG = { price: 'Price', qpage: 'Saw price', fu1: 'Follow-up', nudge: 'Check in', revive: 'Cold check-in', date: 'Fix date', final: 'Final reminder', last: 'Closing' };
+const MSG = { price: 'Price', qpage: 'Saw price', fu1: 'Follow-up', nudge: 'Check in', revive: 'Cold check-in', date: 'Fix date', final: 'Final reminder', last: 'Closing', d15: 'Last day 15%', d10: 'Last day 10%' };
 const MARK = /\n?\[Msgs sent: ([^\]]*?) · [^\]·]*\]/;
 const getMark = l => { const m = String(l.notes || '').match(MARK); return m ? m[0] : ''; };
 function setMark(l, s){ const n = String(l.notes || ''), at = n.search(MARK);   // changed in place, the rest of Notes stays as it is
@@ -796,7 +802,7 @@ function putLog(l, log){
 function newRound(l){ const log = sentLog(l).filter(k => !['final','last','/'].includes(k)); if (log.length) putLog(l, [...log, '/']); }
 function logSent(l, k){
   if (!MSG[k]) return;
-  if (!['final','last'].includes(k) && thisRound(l).some(x => ['final','last'].includes(x))) newRound(l);
+  if (!['final','last',...DEAL].includes(k) && thisRound(l).some(x => ['final','last'].includes(x))) newRound(l);
   const log = sentLog(l); if (!thisRound(l).includes(k)) log.push(k); putLog(l, log);
 }
 const thisRound = l => { const g = sentLog(l); return g.slice(g.lastIndexOf('/') + 1); };
@@ -928,7 +934,7 @@ function setStatus(l, s){
 function markSent(l, k, what){
   l.undo = snap(l);
   const called = l.pend && l.pend.how === 'call' && l.pend.k === k; if (!called) logSent(l, k);   // a call is not a message
-  delete l.pend; l.lastFU = today(); l.fuCount = (l.fuCount || 0) + (!called && ['qpage','fu1','final','last','nudge','price','date','revive'].includes(k) ? 1 : 0);
+  delete l.pend; l.lastFU = today(); l.fuCount = (l.fuCount || 0) + (!called && ['qpage','fu1','final','last','nudge','price','date','revive',...DEAL].includes(k) ? 1 : 0);
   delete l.fresh;
   if (k === 'confirm') l.confirmed = l.shootDate;
   else if (k === 'balance') l.balNext = addDays(3);
@@ -987,7 +993,7 @@ function pendCard(l, w){
     : l.pend.k === 'review' ? `<button type="button" class="gold sm" data-out="${id}|noreply">Sent, no reply yet</button><button type="button" class="ghost sm" data-rev="${id}">Review received</button><button type="button" class="ghost sm" data-out="${id}|replied">They replied</button>`
     : l.pend.k === 'repeat' ? `<button type="button" class="gold sm" data-out="${id}|noreply">Sent, no reply yet</button><button type="button" class="ghost sm" data-out="${id}|again">Wants a new shoot</button><button type="button" class="ghost sm" data-out="${id}|replied">They replied</button><button type="button" class="ghost sm" data-out="${id}|later">Not now</button>`
     : `<button type="button" class="gold sm" data-out="${id}|noreply">Sent, no reply yet</button><button type="button" class="ghost sm" data-out="${id}|replied">They replied</button><button type="button" class="ghost sm" data-out="${id}|booked">Booked</button><button type="button" class="ghost sm" data-out="${id}|hold">Not now</button><button type="button" class="ghost sm" data-out="${id}|lost" style="color:var(--red)">Lost</button>`}</div>
-  <div class="outs2">${n ? `<a class="ghost sm" data-again="${id}" href="${esc(waUrl(n, fill(w.tpl, l)))}" target="_blank" rel="noopener">Open WhatsApp again</a>` : ''}<button type="button" class="ghost sm" data-out="${id}|cancel">I did not send it</button></div></div>`;
+  <div class="outs2">${n && (!DEAL.includes(w.tpl) || dealDay()) ? `<a class="ghost sm" data-again="${id}" href="${esc(waUrl(n, fill(w.tpl, l)))}" target="_blank" rel="noopener">Open WhatsApp again</a>` : ''}<button type="button" class="ghost sm" data-out="${id}|cancel">I did not send it</button></div></div>`;
 }
 function workCard(l, w){
   if (w.kind === 'pend') return pendCard(l, w);
@@ -1010,7 +1016,7 @@ function workCard(l, w){
     : `<button type="button" class="ghost sm" data-snooze="${esc(l.id)}|1">Tomorrow</button><button type="button" class="ghost sm" data-snooze="${esc(l.id)}|3">3 days</button><button type="button" class="ghost sm" data-snooze="${esc(l.id)}|7">1 week</button><button type="button" class="ghost sm" data-lost="${esc(l.id)}" style="color:var(--red)">Lost</button>`;
   return `<div class="qi k-${w.kind}"><div class="top" data-open="${esc(l.id)}" role="button" tabindex="0"><div><span class="why">${esc(w.why)}${w.end ? ', all messages sent' : ''}</span><b>${esc(realName(l.name) || l.business || 'No name')}</b>${sub && realName(l.name) ? `<small>${esc(sub)}</small>` : ''}${info.length ? `<small>${esc(info.join(' · '))}</small>` : ''}</div>${badge(l.status || 'New')}</div>
   <div class="qa">${main}<a class="ic" data-call="${esc(l.id)}" data-k="${esc(w.tpl)}" ${tel ? `href="tel:${esc(tel)}"` : 'aria-disabled="true"'} aria-label="Call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><button type="button" class="ic" data-later="${esc(l.id)}" aria-label="Later or other options" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></button></div>
-  ${w.kind === 'review' ? `<div class="outs"><button type="button" class="ghost sm" data-rev="${esc(l.id)}">Review received</button></div>` : ''}<div class="later" id="lt-${esc(l.id)}" hidden>${later}</div></div>`;
+  ${['fu','over','cold'].includes(w.kind) && n && dealFits(l) ? `<div class="outs">${DEAL.map(k => `<a class="ghost sm" data-send="${esc(l.id)}" data-k="${k}" href="${esc(waUrl(n, fill(k, l)))}" target="_blank" rel="noopener">${esc(TPL[k][0])} off</a>`).join('')}</div>` : ''}${w.kind === 'review' ? `<div class="outs"><button type="button" class="ghost sm" data-rev="${esc(l.id)}">Review received</button></div>` : ''}<div class="later" id="lt-${esc(l.id)}" hidden>${later}</div></div>`;
 }
 function moneyNow(){
   const m = today().slice(0, 7);
@@ -1220,9 +1226,9 @@ document.querySelectorAll('[data-fu]').forEach(b => b.onclick = () => {
 let msgK = '';
 function drawMsg(){
   const l = editing; if (!l) return;
-  if (!msgK || !TPL[msgK]) msgK = tplFor(l);
+  if (!msgK || !TPL[msgK] || DEAL.includes(msgK) && !dealFits(l)) msgK = tplFor(l);
   const sent = sentLog(l);
-  $('l-msgs').innerHTML = Object.keys(TPL).map(k => `<button type="button" class="chip" data-m="${k}" aria-pressed="${k === msgK}">${esc(TPL[k][0])}${sent.includes(k) ? ' ✓' : ''}</button>`).join('');
+  $('l-msgs').innerHTML = Object.keys(TPL).filter(k => !DEAL.includes(k) || dealFits(l)).map(k => `<button type="button" class="chip" data-m="${k}" aria-pressed="${k === msgK}">${esc(TPL[k][0])}${sent.includes(k) ? ' ✓' : ''}</button>`).join('');
   const t = fill(msgK, l); $('l-msg').textContent = t;
   const n = waNum(l.phone);
   setLink($('l-msgwa'), n ? waUrl(n, t) : '');
@@ -1233,8 +1239,8 @@ $('l-msgs').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { ms
 $('l-msgwa').onclick = () => { if (!editing) return; markSent(editing, msgK, TPL[msgK][0] + ' sent'); $('l-nextFU').value = editing.nextFU || ''; setTimeout(() => { if (editing) drawLeadBits(); renderHome(); renderLeads(); }, 300); flash(editing.nextFU && NEXT[msgK] != null ? `Sent. Next follow-up ${fmtShort(editing.nextFU)}` : 'Sent'); };
 $('l-offer').onclick = () => { const l = editing; if (!l) return; const off = !noOffer(l); setNoOffer(l, off); $('l-notes').value = l.notes; l.updated = Date.now(); saveLeads(); drawLeadBits(); renderHome(); renderLeads(); flash(off ? '10% offer left out for this lead' : '10% offer is back in the message'); };
 /* a page left open past the last day: make the messages again without the offer */
-let offerWas = offerLive();
-function offerTick(){ if (offerLive() === offerWas) return; offerWas = offerLive(); renderHome(); renderLeads(); if (editing) drawLeadBits(); if (tab === 'set') offerNote(); }
+let offerWas = offerLive(), dealWas = dealDay();
+function offerTick(){ if (offerLive() === offerWas && dealDay() === dealWas) return; offerWas = offerLive(); dealWas = dealDay(); renderHome(); renderLeads(); if (editing) drawLeadBits(); if (tab === 'set') { offerNote(); if (!dealWas) document.querySelectorAll('[data-tpl=d15],[data-tpl=d10]').forEach(e => e.closest('.tplbox').remove()); } }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) offerTick(); }); addEventListener('focus', offerTick); setInterval(offerTick, 20000);
 $('l-msgcp').onclick = async () => { try { await navigator.clipboard.writeText($('l-msg').textContent); flash('Message copied'); } catch(e) { const rg = document.createRange(); rg.selectNodeContents($('l-msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); flash('Text selected, now copy it'); } };
 $('l-rev').onclick = () => { const l = editing; if (!l) return;
@@ -1451,7 +1457,7 @@ function offerNote(){ $('offernote').hidden = !offerLive();
   $('offernote').textContent = `Until 31 December these messages also get one more line: ${OFFER.in.map(k => TPL[k][0]).join(', ')}. "${OFFER.en}" A message you wrote yourself in Hindi gets: "${OFFER.hi}" Clients who paid an advance do not get it. To leave it out for one client, open the lead and tap "Leave out 10% offer".`; }
 function drawTpl(){
   offerNote();
-  $('tplbody').innerHTML = Object.entries(TPL).map(([k, [name]]) => `<div class="tplbox"><b>${esc(name)}</b><textarea data-tpl="${k}" aria-label="${esc(name)} message">${esc(tplText(k))}</textarea></div>`).join('');
+  $('tplbody').innerHTML = Object.entries(TPL).filter(([k]) => !DEAL.includes(k) || dealDay()).map(([k, [name]]) => `<div class="tplbox"><b>${esc(name)}</b><textarea data-tpl="${k}" aria-label="${esc(name)} message">${esc(tplText(k))}</textarea></div>`).join('');
   $('s-target').value = S.target || '';
   document.querySelectorAll('[data-gap]').forEach(i => { i.value = gap(i.dataset.gap); });
   const sa = matchMedia('(display-mode: standalone)').matches;
