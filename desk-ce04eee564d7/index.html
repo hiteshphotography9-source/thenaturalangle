@@ -398,7 +398,7 @@ nav.tabs button{position:relative}
 <p class="mini" id="c-state"></p>
 <button type="button" class="ghost" id="c-qr" style="width:100%;margin-top:6px" hidden>Connect your phone with a QR code</button>
 <div class="qrbox" id="qrbox" hidden><div class="qrimg" id="qrimg" aria-label="QR code to connect a phone"></div><p><b>Scan this with your phone camera or Google Lens.</b> Studio Desk opens already connected. Scan only with your own phone: this code holds your key.</p><p class="mini" id="qrleft"></p><button type="button" class="ghost" id="qrhide">Hide code</button></div>
-<p class="mini" style="opacity:.6">App version: 31 Dec, v2.15 (last day 15% and 10% messages)</p>
+<p class="mini" style="opacity:.6">App version: 31 Dec, v2.16 (New Year greeting on 1 and 2 January)</p>
 </section>
 <section aria-labelledby="h-app">
 <h2 id="h-app">App</h2>
@@ -595,6 +595,8 @@ const GAPS = { dlvDays: 3, rep1: 60, rep2: 180 };
 /* offer line added to the follow-up messages below, up to and including the last day (India time). It goes away by itself after that. */
 const OFFER = { last: '2026-12-31', in: ['qpage','fu1','nudge','revive','final','last'], skip: 'No 31 Dec offer', has: /31(st)?\s*dec/i,
   en: 'Book by 31st December for January slots and get an extra 10% off.', hi: 'January slots ke liye 31st December tak book karte hain toh extra 10% off milega.' };
+/* New Year greeting: its own line right after the greeting, only on these days (India time). It goes away by itself after that. */
+const NY = { days: ['2027-01-01','2027-01-02'], in: ['qpage','fu1','final','last','nudge','revive','date','repeat'], line: 'Wishing you a very Happy New Year 2027.', has: /happy\s+new\s+year|new\s+year\s+(ki|wish|greet)|na(ye|ya|ay)\s*sa+l\s+(ki|mubarak)|हैप्पी\s*न्यू|(नव\s*वर्ष|नए\s*साल|नये\s*साल|नया\s*साल|न्यू\s*(ईयर|इयर))\s*(की|मुबारक)/i };
 /* ===== END MESSAGES ===== */
 /* ===== CITIES: add a city here, e.g. { name: 'Goa', travel: 2000 } (travel = charge for shoots outside that city) ===== */
 const CITIES = [ { name: 'Delhi NCR', travel: 1500 } ];
@@ -766,11 +768,17 @@ function withOffer(t){
   const line = inHindi(t) ? OFFER.hi : OFFER.en;
   let at = t.search(/\s*\n\s*\{(me|brand)\}/i); if (at < 0 && S.name) at = t.lastIndexOf('\n' + S.name);
   return at >= 0 ? t.slice(0, at).trimEnd() + '\n\n' + line + '\n\n' + t.slice(at).trimStart() : t.trimEnd() + '\n\n' + line; }
+/* added when a message is made, never saved into your own texts */
+const nyDay = () => NY.days.includes(new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10));
+function withNY(t){
+  if (NY.has.test(t)) return t;   // you already wrote it yourself
+  const m = t.match(/^\s*\{hi\}[ \t,.!]*/i) || t.match(/^\s*(namaste|namaskar|hi|hello|hey|dear|नमस्ते|नमस्कार)(?=[\s,!])[^\n]{0,40}(?=\n)/i);
+  return m ? m[0].trimEnd() + '\n\n' + NY.line + '\n\n' + t.slice(m[0].length).trimStart() : NY.line + '\n\n' + t.trimStart(); }
 function fill(k, l){
   const n = firstName(l), prop = (l.business || '').trim();
   const v = { hi: n ? `Namaste ${n} ji,` : 'Namaste,', property: prop || (['final','last','deliver','repeat'].includes(k) && inHindi(tplText(k)) ? 'aapki property' : 'your property'), baaki: bal(l) > 0 ? `Balance payment ${rs(bal(l))} baaki hai. Jab convenient ho, bhej dijiye.` : '', amount: num(l.amount) ? rs(num(l.amount)) : '',
     balance: rs(bal(l)), date: l.shootDate ? fmtDate(l.shootDate) : 'the shoot day', link: LINKS.quote, site: LINKS.site, review: reviewLink(l), me: S.name, brand: S.brand };
-  const text = tplTextFor(k);
+  const text = NY.in.includes(k) && nyDay() ? withNY(tplTextFor(k)) : tplTextFor(k);
   return (offerFits(k, l) && !noOffer(l) ? withOffer(text) : text).replace(/\{(\w+)\}/g, (m, w) => { const key = w.toLowerCase(); if (!(key in v)) return m; const s = String(v[key]); return w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase() ? cap(s) : s; })
     .replace(/\bthe your property\b/g, 'your property').replace(/[ \t]*\(\s*\)/g, '').replace(/\n{3,}/g, '\n\n');
 }
@@ -1239,8 +1247,8 @@ $('l-msgs').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { ms
 $('l-msgwa').onclick = () => { if (!editing) return; markSent(editing, msgK, TPL[msgK][0] + ' sent'); $('l-nextFU').value = editing.nextFU || ''; setTimeout(() => { if (editing) drawLeadBits(); renderHome(); renderLeads(); }, 300); flash(editing.nextFU && NEXT[msgK] != null ? `Sent. Next follow-up ${fmtShort(editing.nextFU)}` : 'Sent'); };
 $('l-offer').onclick = () => { const l = editing; if (!l) return; const off = !noOffer(l); setNoOffer(l, off); $('l-notes').value = l.notes; l.updated = Date.now(); saveLeads(); drawLeadBits(); renderHome(); renderLeads(); flash(off ? '10% offer left out for this lead' : '10% offer is back in the message'); };
 /* a page left open past the last day: make the messages again without the offer */
-let offerWas = offerLive(), dealWas = dealDay();
-function offerTick(){ if (offerLive() === offerWas && dealDay() === dealWas) return; offerWas = offerLive(); dealWas = dealDay(); renderHome(); renderLeads(); if (editing) drawLeadBits(); if (tab === 'set') { offerNote(); if (!dealWas) document.querySelectorAll('[data-tpl=d15],[data-tpl=d10]').forEach(e => e.closest('.tplbox').remove()); } }
+let offerWas = offerLive(), dealWas = dealDay(), nyWas = nyDay();
+function offerTick(){ if (offerLive() === offerWas && dealDay() === dealWas && nyDay() === nyWas) return; offerWas = offerLive(); dealWas = dealDay(); nyWas = nyDay(); renderHome(); renderLeads(); if (editing) drawLeadBits(); if (tab === 'set') { offerNote(); if (!dealWas) document.querySelectorAll('[data-tpl=d15],[data-tpl=d10]').forEach(e => e.closest('.tplbox').remove()); } }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) offerTick(); }); addEventListener('focus', offerTick); setInterval(offerTick, 20000);
 $('l-msgcp').onclick = async () => { try { await navigator.clipboard.writeText($('l-msg').textContent); flash('Message copied'); } catch(e) { const rg = document.createRange(); rg.selectNodeContents($('l-msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); flash('Text selected, now copy it'); } };
 $('l-rev').onclick = () => { const l = editing; if (!l) return;
@@ -1453,7 +1461,8 @@ function buildSheet(no){
 }
 
 
-function offerNote(){ $('offernote').hidden = !offerLive();
+function offerNote(){ $('offernote').hidden = !offerLive() && !nyDay();
+  if (nyDay()) { $('offernote').textContent = `On 1 and 2 January these messages also get one more line: ${NY.in.map(k => TPL[k][0]).join(', ')}. "${NY.line}" It goes away by itself on 3 January, no need to change the texts below.`; return; }
   $('offernote').textContent = `Until 31 December these messages also get one more line: ${OFFER.in.map(k => TPL[k][0]).join(', ')}. "${OFFER.en}" A message you wrote yourself in Hindi gets: "${OFFER.hi}" Clients who paid an advance do not get it. To leave it out for one client, open the lead and tap "Leave out 10% offer".`; }
 function drawTpl(){
   offerNote();
