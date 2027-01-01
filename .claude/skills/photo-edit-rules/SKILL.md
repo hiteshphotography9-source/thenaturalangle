@@ -13,6 +13,9 @@ unless every edit is compared with the camera photo.
 1. **Compare with the camera, never with an earlier edit.** Every edited photo is checked against the camera's own photo of the same frame.
 2. **Real colours stay real.** Wood, curtains, sofa, wall paint and tiles keep their colour. Brighten, do not repaint.
    Correct white balance with one setting for the whole photo. Never force every wall to the same white: a cream wall stays cream.
+   Generic RAW converters can turn red-brown wood olive before any editing starts. Learn the colour from the camera's own JPEG
+   inside the RAW file, then brighten. Wood hue must stay within about 5 degrees of the camera.
+   Keep highlights and depth too: under 1% of the photo burnt white, lamp and window detail from the darker bracket, and blacks as deep as the camera's.
 3. **Three samples first.** One bright room, one room with a lot of wood, one with lamps on. Edit the rest only after Hitesh approves the samples.
 4. **Run the check on every photo before upload.** A FAIL is not sent. Fix it, or Hitesh accepts that photo by name.
 5. **Look at the side-by-side sheet, every photo.** The numbers miss things. Check wood, curtains, one shade per wall and ceiling, lamp detail, noise, tilt, leftover cables.
